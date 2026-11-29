@@ -1,6 +1,6 @@
 // State
-// 網址加 ?lang=en|ja|ko|zh 可直接指定語言（主網站預覽圖依語言拍攝用，不會記住）
-function urlLang() { try { const l = new URLSearchParams(location.search).get('lang'); return /^(zh|en|ja|ko)$/.test(l || '') ? l : ''; } catch (e) { return ''; } }
+// 網址加 ?lang=en|ja|ko|zh 可直接指定語言並記住（從平台其他網站點過來時會帶上，選一次語言各站都一樣）
+function urlLang() { try { const l = new URLSearchParams(location.search).get('lang'); if (!/^(zh|en|ja|ko)$/.test(l || '')) return ''; safeStore.setItem('lang', l); return l; } catch (e) { return ''; } }
 var currentLang = urlLang() || (typeof window !== 'undefined' && window.currentLang) || safeStore.getItem('lang') || 'zh';
 let currentPeriod = 'current'; // 'current' or 'next'
 let currentStore = 'All';
