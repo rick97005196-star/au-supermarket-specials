@@ -3,6 +3,12 @@
 網址：https://au-supermarket-specials.pages.dev ｜ GitHub：au-supermarket-specials
 （本機「252 超市」資料夾是刻意保留的舊版，最新版以 GitHub 為準）
 
+## 2026-11-29 站長後台「所有網站」：加小黃屋、權杖改在 Cloudflare 網頁設定
+| 改了什麼 | 為什麼 | 版本 |
+|---|---|---|
+| 後台（/admin.html）「🌐 所有網站」分頁加入小黃屋（au-pharmacy-specials.pages.dev），共 8 個網站的今天／7 天／30 天造訪數 | 使用者要在有密碼的站長後台看各站流量（像 Cloudflare Web Analytics 網站列表） | PR（本次） |
+| 還沒設權杖時的說明改成在 Cloudflare 網頁上設定（Workers 和 Pages → au-supermarket-specials → 設定 → 變數和密碼 → 新增密碼 CF_ANALYTICS_TOKEN），不用在電腦打指令 | 所有設定都要能在雲端完成 | 同上 |
+
 ## 2026-11-28 搜尋：中文／日文／韓文和英文一樣找得到
 | 改了什麼 | 為什麼 | 版本 |
 |---|---|---|

@@ -1,5 +1,5 @@
 /**
- * Cloudflare Pages Function: /api/sites  - browsing statistics of all 7 sites, for the owner page
+ * Cloudflare Pages Function: /api/sites  - browsing statistics of all 8 sites, for the owner page
  *
  *   GET /api/sites   owner reads the statistics   (Authorization: Bearer <password>)
  *
@@ -12,6 +12,7 @@ import { checkOwner, authError } from '../_lib/auth.js';
 const SITES = [
     { code: 'hub', name: '主網站', host: 'au-working-holiday.pages.dev' },
     { code: 'supermarket', name: '超市特價', host: 'au-supermarket-specials.pages.dev' },
+    { code: 'pharmacy', name: '小黃屋', host: 'au-pharmacy-specials.pages.dev' },
     { code: 'qld', name: '集簽職缺', host: 'workingholiday-qld.pages.dev' },
     { code: 'deals', name: '活動優惠', host: 'au-deals-map.pages.dev' },
     { code: 'road', name: '交通法規', host: 'au-road-guide.pages.dev' },

@@ -375,7 +375,7 @@
                 document.getElementById('sitesBody').classList.add('hidden');
                 if (res.status === 401) err.textContent = '密碼不對，請重新登入';
                 else if (res.status === 429) err.textContent = '密碼錯太多次，為了安全已暫時鎖住，請一小時後再試';
-                else if (d.error === 'no_token') err.innerHTML = `還沒設定 Cloudflare 讀取權杖，所以讀不到各網站的數字。設定方法：① 到 <a href="${TOKEN_URL}" target="_blank" rel="noopener">Cloudflare 建立權杖</a>（權限：Account Analytics 讀取）；② 在自己電腦的終端機執行 <code>npx wrangler pages secret put CF_ANALYTICS_TOKEN --project-name au-supermarket-specials</code>，貼上權杖；③ 網站重新上架一次後生效。權杖請勿貼給任何人。`;
+                else if (d.error === 'no_token') err.innerHTML = `還沒設定 Cloudflare 讀取權杖，所以讀不到各網站的數字。設定方法（只要做一次）：① 到 <a href="${TOKEN_URL}" target="_blank" rel="noopener">Cloudflare 建立權杖</a>，權限選「Account Analytics：讀取」，建立後複製權杖；② 在 Cloudflare 的「Workers 和 Pages → au-supermarket-specials → 設定 → 變數和密碼」按「新增」，類型選「密碼／Secret」，名稱填 <code>CF_ANALYTICS_TOKEN</code>，值貼上權杖後儲存；③ 網站下一次自動更新上架後就會出現數字。權杖請勿貼給任何人。`;
                 else if (d.error === 'no_account') err.textContent = '權杖找不到 Cloudflare 帳號。請確認權杖是在這個 Cloudflare 帳號建立的，或另外設定 CF_ACCOUNT_ID。';
                 else if (d.error === 'api') err.textContent = 'Cloudflare 回傳錯誤：' + (d.message || '未知錯誤');
                 else err.textContent = '讀取所有網站統計失敗';
