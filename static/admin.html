@@ -11,34 +11,38 @@
         :root {
             --bg: #f6f5f1; --surface: #ffffff; --surface-2: #efeee9; --ink: #1a1a18; --ink-2: #45443f; --ink-3: #6b6962;
             --line: #e4e2db; --accent: #1d6b47; --accent-soft: #e7f1ea; --sale: #c8321e; --warn: #9a6200; --warn-soft: #fbf1dc;
+            --down-soft: #fbe9e6; --mark: #FFD45C;
         }
         @media (prefers-color-scheme: dark) {
             :root { --bg: #121211; --surface: #1b1b1a; --surface-2: #242422; --ink: #f1f0ea; --ink-2: #cfcdc5; --ink-3: #a3a198;
-                    --line: #2e2e2b; --accent: #5cbf8c; --accent-soft: #17291f; --sale: #ff7a66; --warn: #f0b44c; --warn-soft: #2a2213; }
+                    --line: #2e2e2b; --accent: #5cbf8c; --accent-soft: #17291f; --sale: #ff7a66; --warn: #f0b44c; --warn-soft: #2a2213;
+                    --down-soft: #33201c; --mark: rgba(255,212,92,.38); }
         }
         * { box-sizing: border-box; }
         body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 -apple-system, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", sans-serif; }
-        .wrap { max-width: 760px; margin: 0 auto; padding: calc(20px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom)); }
-        h1 { font-size: 21px; margin: 0; }
+        .wrap { max-width: 1000px; margin: 0 auto; padding: calc(20px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom)); }
+        h1 { font-size: 22px; font-weight: 800; letter-spacing: -.01em; margin: 0; }
+        /* 全站統一標題：重點字黃色螢光筆 */
+        mark.hl { background: linear-gradient(transparent 62%, var(--mark) 62%); color: inherit; padding: 0 .04em; }
         .sub { color: var(--ink-3); font-size: 13px; margin: 2px 0 0; }
         .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
-        .btn { white-space: nowrap; height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+        .btn { white-space: nowrap; height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
         .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
         .btn.small { height: 32px; padding: 0 12px; font-size: 12.5px; font-weight: 500; }
         .btn.danger { color: var(--sale); }
-        .card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
+        .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
         .login { max-width: 380px; margin: 12vh auto 0; }
-        .login input { width: 100%; height: 46px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); padding: 0 14px; font-size: 16px; margin: 12px 0; }
+        .login input { width: 100%; height: 46px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); padding: 0 14px; font-size: 16px; margin: 12px 0; }
         .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
         .stat b { display: block; font-size: 22px; }
         .stat span { font-size: 12px; color: var(--ink-3); }
         .filters { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-        .chip { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 13px; cursor: pointer; color: var(--ink-2); }
+        .chip { padding: 6px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); font-size: 13px; cursor: pointer; color: var(--ink-2); }
         .chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
         .item { margin-bottom: 10px; }
         .item.unread { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
         .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 12px; color: var(--ink-3); margin-bottom: 8px; }
-        .tag { padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--surface-2); color: var(--ink-2); }
+        .tag { padding: 2px 9px; border-radius: 6px; font-size: 12px; font-weight: 600; background: var(--surface-2); color: var(--ink-2); }
         .tag.data_error { background: var(--warn-soft); color: var(--warn); }
         .tag.bug { background: #fde8e4; color: #b3261e; }
         .tag.suggestion { background: var(--accent-soft); color: var(--accent); }
@@ -47,10 +51,10 @@
         .empty { text-align: center; color: var(--ink-3); padding: 40px 0; }
         .err { color: var(--sale); font-size: 13px; min-height: 20px; }
         .hidden { display: none !important; }
-        .tabs { display: flex; gap: 6px; padding: 4px; background: var(--surface-2); border-radius: 999px; margin-bottom: 16px; }
-        .tab { flex: 1; min-width: 0; height: 38px; padding: 0 4px; border: 0; border-radius: 999px; background: transparent; color: var(--ink-3); font: inherit; font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+        .tabs { display: flex; gap: 6px; padding: 4px; background: var(--surface-2); border-radius: 12px; margin-bottom: 16px; }
+        .tab { flex: 1; min-width: 0; height: 38px; padding: 0 4px; border: 0; border-radius: 10px; background: transparent; color: var(--ink-3); font: inherit; font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer; }
         .tab.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
-        .tab .dot { display: inline-block; min-width: 18px; padding: 0 5px; margin-left: 4px; border-radius: 999px; background: var(--sale); color: #fff; font-size: 11px; line-height: 18px; }
+        .tab .dot { display: inline-block; min-width: 18px; padding: 0 5px; margin-left: 4px; border-radius: 6px; background: var(--sale); color: #fff; font-size: 11px; line-height: 18px; }
         /* three tabs on a 320px phone: shrink a little so the unread badge stays on the same line */
         @media (max-width: 360px) { .tab { font-size: 13px; } .tab .dot { margin-left: 2px; padding: 0 4px; min-width: 16px; } }
         #sitesErr:empty { display: none; }
@@ -59,25 +63,28 @@
         @media (prefers-color-scheme: dark) { .viz { --bar: #199e70; --bar-hover: #22b884; } }
         .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
         @media (min-width: 640px) { .kpis { grid-template-columns: repeat(4, 1fr); } }
-        .kpi b { display: block; font-size: 26px; line-height: 1.15; font-variant-numeric: tabular-nums; }
-        .kpi span { font-size: 12.5px; color: var(--ink-3); }
-        .kpi small { display: block; font-size: 11.5px; color: var(--ink-3); margin-top: 2px; }
-        .chart-title { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 10px; }
-        .chart-title h2 { font-size: 15px; margin: 0; }
+        .kpi { padding: 14px 16px; }
+        .kpi > span { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink-3); }
+        .kpi b { display: block; font-size: 28px; font-weight: 700; line-height: 1.2; margin-top: 4px; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+        .kpi small { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; min-height: 20px; font-size: 12px; color: var(--ink-3); margin-top: 4px; }
+        .chart-title { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 12px; margin: 0 0 14px; }
+        .chart-title h2, .chart-title h3 { font-size: 15px; margin: 0; }
         .chart-title span { font-size: 12px; color: var(--ink-3); }
-        .bars { position: relative; display: flex; align-items: flex-end; gap: 2px; height: 160px; border-bottom: 1px solid var(--line); }
-        .bars .col { flex: 1; height: 100%; display: flex; align-items: flex-end; cursor: default; }
+        .bars { position: relative; display: flex; align-items: flex-end; gap: 2px; height: 168px; margin-left: 40px; border-bottom: 1px solid var(--line); }
+        .bars .col { position: relative; z-index: 1; flex: 1; height: 100%; display: flex; align-items: flex-end; cursor: default; }
+        .bars .gl { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--line); pointer-events: none; }
+        .bars .gl em { position: absolute; right: 100%; margin-right: 8px; transform: translateY(-50%); font-size: 11px; font-style: normal; color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
         .bars .col i { display: block; width: 100%; background: var(--bar); border-radius: 4px 4px 0 0; min-height: 2px; transition: background .12s; }
         .bars .col:hover i, .bars .col:focus i { background: var(--bar-hover); }
         .bars .col.zero i { background: var(--line); }
-        .xaxis { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-3); margin-top: 6px; }
+        .xaxis { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-3); margin: 6px 0 0 40px; }
         .tip { position: absolute; pointer-events: none; transform: translate(-50%, -100%); background: var(--ink); color: var(--bg); font-size: 12px; padding: 6px 9px; border-radius: 8px; white-space: nowrap; z-index: 5; }
         .split { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 14px; }
         @media (min-width: 640px) { .split { grid-template-columns: repeat(3, 1fr); } }
         .hb h3 { font-size: 13.5px; margin: 0 0 10px; }
         .hb .row { display: grid; grid-template-columns: 74px 1fr 42px; gap: 8px; align-items: center; font-size: 12.5px; margin-bottom: 7px; }
-        .hb .row .track { height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
-        .hb .row .track i { display: block; height: 100%; background: var(--bar); border-radius: 999px; }
+        .hb .row .track { height: 8px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
+        .hb .row .track i { display: block; height: 100%; background: var(--bar); border-radius: 4px; }
         .hb .row b { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
         details.tbl { margin-top: 12px; font-size: 13px; }
         details.tbl summary { cursor: pointer; color: var(--ink-3); }
@@ -89,13 +96,84 @@
         .hb .row > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .hb.wide .row { grid-template-columns: minmax(0, 1fr) 25% 42px; }
         @media (min-width: 640px) { .split.two { grid-template-columns: repeat(2, 1fr); } .split .wide { grid-column: 1 / -1; } }
-        .srow { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 50px); gap: 4px; align-items: center; width: 100%; min-height: 44px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; color: var(--ink); font: inherit; font-size: 14px; text-align: right; cursor: pointer; }
-        .srow > :first-child { text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .srow b { font-weight: 600; font-variant-numeric: tabular-nums; }
-        .srow.head { min-height: 0; padding-bottom: 4px; font-size: 12px; color: var(--ink-3); cursor: default; }
-        button.srow:hover { background: var(--surface-2); }
-        .srow.on, button.srow.on:hover { background: var(--accent-soft); color: var(--accent); }
-        .stitle { font-size: 16px; margin: 18px 0 10px; }
+        .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+        .eyebrow { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 12px; font-weight: 800; letter-spacing: .14em; color: var(--accent); }
+        .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+        .shead { margin: 8px 0 16px; }
+        .shead h2 { font-size: clamp(20px, 1.2vw + 14px, 26px); font-weight: 800; letter-spacing: -.01em; line-height: 1.3; margin: 0; }
+        .shead .sub { margin-top: 4px; }
+        /* change against the week before: arrow + number, never colour alone */
+        .delta { display: inline-flex; align-items: center; gap: 3px; padding: 0 6px; border-radius: 6px; font-size: 12px; font-weight: 700; font-style: normal; line-height: 20px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+        .delta.up { color: var(--accent); background: var(--accent-soft); }
+        .delta.down { color: var(--sale); background: var(--down-soft); }
+        .delta.na { color: var(--ink-3); padding: 0; font-weight: 500; }
+        .delta [aria-hidden] { font-size: 9px; }
+        /* ranking table: one grid row per site; on phones every row becomes a small card */
+        .tcard { padding: 0; overflow: hidden; }
+        .tcard-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; padding: 14px 16px 12px; }
+        .tcard-head h3 { margin: 0; font-size: 15px; }
+        .tcard-head span { font-size: 12px; color: var(--ink-3); }
+        .st-row { display: grid; grid-template-columns: 22px minmax(150px, 1fr) 100px 72px 56px 64px 76px 80px 124px; column-gap: 14px; align-items: center; width: 100%; min-height: 58px; padding: 8px 16px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink); font: inherit; font-size: 14px; text-align: right; cursor: pointer; }
+        .st-row > *, .st-stats > * { grid-row: 1; min-width: 0; }
+        .st-rank { grid-column: 1; text-align: center; font-size: 12.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+        .st-name { grid-column: 2; text-align: left; }
+        .st-spark { grid-column: 3; }
+        .c-month { grid-column: 4; } .c-today { grid-column: 5; } .c-week { grid-column: 6; } .c-chg { grid-column: 7; } .c-views { grid-column: 8; } .st-share { grid-column: 9; }
+        .st-stats { display: contents; }
+        button.st-row:hover { background: var(--surface-2); }
+        button.st-row.on, button.st-row.on:hover { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+        button.st-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+        .st-head { min-height: 0; padding-top: 0; padding-bottom: 8px; border-top: 0; font-size: 12px; font-weight: 600; color: var(--ink-3); cursor: default; }
+        .st-head .sort { font: inherit; color: inherit; background: none; border: 0; padding: 2px 4px; margin: -2px -4px; border-radius: 6px; cursor: pointer; white-space: nowrap; }
+        .st-head .sort:hover, .st-head .sort.on { color: var(--ink); }
+        .st-head .sort.on::after { content: " ↓"; }
+        .st-head .st-share { display: block; }
+        .st-total { background: var(--surface-2); }
+        .st-total .st-name b, .st-total .c b { font-weight: 800; }
+        .st-name b { display: flex; align-items: center; gap: 6px; min-width: 0; font-weight: 650; }
+        .st-name b > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .st-name small { display: block; margin-top: 1px; font-size: 11.5px; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .tagnew { display: inline-block; margin-right: 6px; font-size: 11px; font-weight: 600; font-style: normal; line-height: 17px; padding: 0 5px; border-radius: 6px; background: var(--warn-soft); color: var(--warn); }
+        .c b { font-weight: 600; font-variant-numeric: tabular-nums; }
+        .c-month b { font-weight: 750; }
+        .c.zero b, .st-row.dim .st-name b { color: var(--ink-3); font-weight: 500; }
+        .st-spark svg { display: block; width: 100%; height: 28px; overflow: visible; }
+        .st-spark .ln { fill: none; stroke: var(--bar); stroke-width: 1.75; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+        .st-spark .ln.flat { stroke: var(--line); }
+        .st-spark .ar { fill: var(--bar); opacity: .14; }
+        .st-share { display: grid; grid-template-columns: minmax(0, 1fr) 34px; gap: 8px; align-items: center; }
+        .st-share em { font-style: normal; font-size: 12.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+        .meter { display: block; height: 6px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+        .meter i { display: block; height: 100%; border-radius: 4px; background: var(--bar); }
+        .st-total .meter { background: var(--line); }
+        .m-only { display: none; }
+        @media (max-width: 879px) {
+            .st-head { display: none; }
+            .st-row { grid-template-columns: 18px minmax(0, 1fr) 72px auto; grid-template-areas: "rank name spark month" "rank stats stats stats"; column-gap: 12px; row-gap: 10px; padding: 12px 14px; }
+            .st-row > * { grid-row: auto; grid-column: auto; }
+            .st-rank { grid-area: rank; align-self: start; padding-top: 2px; }
+            .st-name { grid-area: name; } .st-spark { grid-area: spark; } .c-month { grid-area: month; min-width: 64px; }
+            .st-stats { display: grid; grid-area: stats; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+            .st-stats > * { grid-row: auto; grid-column: auto; text-align: left; }
+            .st-stats .c::before { content: attr(data-l); display: block; margin-bottom: 1px; font-size: 11px; font-weight: 500; color: var(--ink-3); }
+            .c-month b { font-size: 17px; }
+            .c-month .m-only { display: block; font-size: 11px; color: var(--ink-3); }
+            .st-share { display: none; }
+        }
+        /* one site's detail */
+        .dhead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 12px; margin: 32px 0 14px; scroll-margin-top: 16px; }
+        .dhead h2 { font-size: 20px; font-weight: 800; margin: 0; }
+        .dhead a { display: inline-block; margin-top: 2px; font-size: 12.5px; color: var(--ink-3); text-decoration: none; word-break: break-all; }
+        .dhead a[href]:hover { color: var(--accent); text-decoration: underline; }
+        .hint { font-size: 12.5px; line-height: 1.65; color: var(--ink-2); background: var(--warn-soft); border-radius: 10px; padding: 10px 12px; margin: 0 0 12px; }
+        .dtools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+        .seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--surface-2); }
+        .seg button { height: 26px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: var(--ink-3); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+        .seg button.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+        .defs { display: grid; gap: 6px; margin: 18px 0 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; font-size: 12px; line-height: 1.65; color: var(--ink-3); }
+        .defs div { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 10px; }
+        .defs dt { font-weight: 700; color: var(--ink-2); }
+        .defs dd { margin: 0; }
         .err a { color: inherit; }
         .err code { word-break: break-all; background: var(--surface-2); color: var(--ink); padding: 1px 5px; border-radius: 6px; }
     </style>
@@ -104,7 +182,7 @@
 <div class="wrap">
     <!-- login -->
     <div id="loginView" class="login card">
-        <h1>站長後台</h1>
+        <h1>站長<mark class="hl">後台</mark></h1>
         <p class="sub">瀏覽統計與意見箱，只有站長能看。請輸入後台密碼。</p>
         <form onsubmit="event.preventDefault(); login();">
             <input id="pw" type="password" autocomplete="current-password" placeholder="後台密碼" required>
@@ -117,7 +195,7 @@
     <div id="listView" class="hidden">
         <div class="top">
             <div>
-                <h1>站長後台</h1>
+                <h1>站長<mark class="hl">後台</mark></h1>
                 <p class="sub">澳洲超市特價優惠</p>
             </div>
             <div style="display:flex;gap:8px">
@@ -133,10 +211,10 @@
 
         <section id="visitsView" class="viz">
             <div class="kpis">
-                <div class="card kpi"><b id="kToday">-</b><span>今天訪客</span><small id="kTodayViews"></small></div>
-                <div class="card kpi"><b id="kWeek">-</b><span>近 7 天訪客</span></div>
-                <div class="card kpi"><b id="kMonth">-</b><span>近 30 天訪客</span><small id="kMonthViews"></small></div>
-                <div class="card kpi"><b id="kAll">-</b><span>近 90 天訪客</span><small id="kSince"></small></div>
+                <div class="card kpi"><span>今天訪客</span><b id="kToday">-</b><small id="kTodayViews"></small></div>
+                <div class="card kpi"><span>近 7 天訪客</span><b id="kWeek">-</b><small></small></div>
+                <div class="card kpi"><span>近 30 天訪客</span><b id="kMonth">-</b><small id="kMonthViews"></small></div>
+                <div class="card kpi"><span>近 90 天訪客</span><b id="kAll">-</b><small id="kSince"></small></div>
             </div>
             <div class="card">
                 <div class="chart-title"><h2>每天訪客人數（近 30 天）</h2><span>滑過或點長條看數字</span></div>
@@ -174,26 +252,41 @@
         <section id="sitesView" class="viz hidden">
             <p id="sitesErr" class="err"></p>
             <div id="sitesBody" class="hidden">
-                <div class="card" id="siteList"></div>
-                <h2 class="stitle" id="sName"></h2>
-                <div class="kpis">
-                    <div class="card kpi"><b id="wToday">-</b><span>今天造訪</span><small id="wTodayViews"></small></div>
-                    <div class="card kpi"><b id="wWeek">-</b><span>近 7 天造訪</span></div>
-                    <div class="card kpi"><b id="wMonth">-</b><span>近 30 天造訪</span></div>
-                    <div class="card kpi"><b id="wViews">-</b><span>30 天瀏覽</span></div>
+                <div class="shead">
+                    <p class="eyebrow">流量總覽</p>
+                    <h2>所有網站<mark class="hl">流量</mark></h2>
+                    <p class="sub" id="sMeta"></p>
                 </div>
+                <div class="kpis" id="sKpis"></div>
+                <div class="card tcard">
+                    <div class="tcard-head"><h3>各網站排行</h3><span id="sSortNote"></span></div>
+                    <div id="siteList"></div>
+                </div>
+                <div class="dhead" id="sDetail">
+                    <div>
+                        <p class="eyebrow">網站詳細</p>
+                        <h2 id="sName"></h2>
+                        <a id="sLink" target="_blank" rel="noopener"></a>
+                    </div>
+                    <div class="dtools">
+                        <div class="seg" id="sMetric" role="group" aria-label="詳細資料顯示"><button data-m="visits" onclick="setMetric('visits')">造訪</button><button data-m="views" onclick="setMetric('views')">瀏覽</button></div>
+                        <button class="btn small hidden" id="sBack" onclick="pickSite('all')">返回全部網站</button>
+                    </div>
+                </div>
+                <p id="sHint" class="hint hidden"></p>
+                <div class="kpis hidden" id="sKpis2"></div>
                 <div class="card">
-                    <div class="chart-title"><h2>每天造訪（近 30 天）</h2><span>滑過或點長條看數字</span></div>
+                    <div class="chart-title"><h3 id="sChartT">每天造訪（近 30 天）</h3><span>滑過或點選長條可看數字</span></div>
                     <div class="bars" id="sbars" role="img" aria-label="近 30 天每天造訪次數長條圖"></div>
                     <div class="xaxis"><span id="sxFrom"></span><span id="sxMid"></span><span>今天</span></div>
                     <details class="tbl"><summary>表格檢視</summary><table><thead><tr><th>日期</th><th>造訪</th><th>瀏覽次數</th></tr></thead><tbody id="stblBody"></tbody></table></details>
                 </div>
                 <div class="split two">
-                    <div class="card hb"><h3>裝置（近 30 天造訪）</h3><div id="sDevice"></div></div>
-                    <div class="card hb"><h3>國家／地區</h3><div id="sCountry"></div></div>
+                    <div class="card hb"><h3 id="sDeviceT">裝置（近 30 天造訪）</h3><div id="sDevice"></div></div>
+                    <div class="card hb"><h3 id="sCountryT">國家／地區（近 30 天造訪）</h3><div id="sCountry"></div></div>
                     <div class="card hb wide"><h3>熱門頁面（近 30 天瀏覽次數）</h3><div id="sPages"></div></div>
                 </div>
-                <p class="note">「造訪」＝從別的網站、搜尋或直接打開進站的次數（站內換頁不重算），和「📈 瀏覽統計」的「訪客」算法不同，兩邊數字不能直接比較。這裡的數字來自 Cloudflare Web Analytics，是抽樣估算的大約值；只看得到近 30 天，已排除機器人。</p>
+                <dl class="defs" id="sDefs"></dl>
             </div>
         </section>
     </div>
@@ -317,17 +410,25 @@
             drawHB('hbRegion', d.region, REGN);
         } catch (e) { err.textContent = '連線失敗，請檢查網路'; }
     }
-    // pre: id prefix ('' = 瀏覽統計, 's' = 所有網站); field: which number the bars show
-    function drawBars(days, pre = '', label = '訪客', field = 'visitors') {
+    // a round top for the value scale: 10, 20, 40, 50, 60, 80, 100, 200 ... (always even, so the middle line is a whole number)
+    function niceMax(max) {
+        if (max <= 10) return [2, 4, 6, 8, 10].find(m => m >= max) || 10;
+        const e = Math.pow(10, Math.floor(Math.log10(max)));
+        return [1, 2, 4, 5, 6, 8, 10].map(m => m * e).find(m => m >= max);
+    }
+    // pre: id prefix ('' = 瀏覽統計, 's' = 所有網站); field: which number the bars show;
+    // base: the page's main count (訪客 / 造訪, named by label), shown in the tooltip and the table next to 瀏覽
+    function drawBars(days, pre = '', label = '訪客', field = 'visitors', base = field) {
         const box = document.getElementById(pre + 'bars');
-        const max = Math.max(1, ...days.map(x => x[field]));
-        box.innerHTML = days.map((x, i) => `<div class="col ${x[field] ? '' : 'zero'}" tabindex="0" data-i="${i}"><i style="height:${Math.max(1.5, x[field] / max * 100)}%"></i></div>`).join('') + `<div class="tip hidden" id="${pre}tip"></div>`;
+        const top = niceMax(Math.max(0, ...days.map(x => x[field] || 0)));
+        const grid = [top, top / 2, 0].map(v => `<span class="gl" style="bottom:${v / top * 100}%"><em>${fmt(v)}</em></span>`).join('');
+        box.innerHTML = grid + days.map((x, i) => `<div class="col ${x[field] ? '' : 'zero'}" tabindex="0" data-i="${i}"><i style="height:${Math.max(1.5, (x[field] || 0) / top * 100)}%"></i></div>`).join('') + `<div class="tip hidden" id="${pre}tip"></div>`;
         document.getElementById(pre + 'xFrom').textContent = days.length ? md(days[0].day) : '';
         document.getElementById(pre + 'xMid').textContent = days.length > 15 ? md(days[15].day) : '';
         const tip = document.getElementById(pre + 'tip');
         const show = (col) => {
             const x = days[+col.dataset.i];
-            tip.innerHTML = `${md(x.day)}　${label} <b>${fmt(x[field])}</b>　瀏覽 ${fmt(x.views)}`;
+            tip.innerHTML = field === 'views' ? `${md(x.day)}　瀏覽 <b>${fmt(x.views)}</b>　${label} ${fmt(x[base])}` : `${md(x.day)}　${label} <b>${fmt(x[field])}</b>　瀏覽 ${fmt(x.views)}`;
             const r = col.getBoundingClientRect(), b = box.getBoundingClientRect();
             const bar = col.querySelector('i').getBoundingClientRect();
             tip.style.left = Math.min(Math.max(r.left - b.left + r.width / 2, 70), b.width - 70) + 'px';
@@ -340,11 +441,12 @@
             c.addEventListener('click', () => show(c));
         });
         box.onmouseleave = () => tip.classList.add('hidden');
-        document.getElementById(pre + 'tblBody').innerHTML = days.slice().reverse().map(x => `<tr><td>${md(x.day)}</td><td>${fmt(x[field])}</td><td>${fmt(x.views)}</td></tr>`).join('');
+        document.getElementById(pre + 'tblBody').innerHTML = days.slice().reverse().map(x => `<tr><td>${md(x.day)}</td><td>${fmt(x[base])}</td><td>${fmt(x.views)}</td></tr>`).join('');
     }
     function drawHB(id, rows, names) {
         rows = rows || [];
         const total = rows.reduce((s, r) => s + r.n, 0) || 1;
+        if (!rows.some(r => r.n > 0)) rows = [];
         document.getElementById(id).innerHTML = rows.length ? rows.map(r => {
             const pct = Math.round(r.n / total * 100);
             const name = esc(names[r.k] || r.k);     // page paths come from visitors' browsers: never trust them as HTML
@@ -354,7 +456,7 @@
 
     // ---------------- all sites (Cloudflare Web Analytics, via /api/sites) ----------------
     const SDEV = { desktop: '💻 電腦', mobile: '📱 手機', tablet: '平板', other: '其他' };
-    let sites = [], siteSel = 'all', sitesLoaded = false, regionNames = null;
+    let sites = [], siteSel = 'all', sitesLoaded = false, regionNames = null, sortKey = 'month', chartMetric = 'visits';
     try { regionNames = new Intl.DisplayNames(['zh-TW'], { type: 'region' }); } catch (e) {}
     const countryName = (k) => {
         if (k === 'other') return '其他';
@@ -362,6 +464,95 @@
         try { if (regionNames && /^[A-Z]{2}$/.test(k)) return regionNames.of(k); } catch (e) {}
         return k;
     };
+    const SORTS = { month: '近 30 天造訪', today: '今天造訪', week: '近 7 天造訪', chg: '週變化', views: '30 天瀏覽' };
+    const sumDays = (d, from, to, f) => d.slice(from, to).reduce((n, x) => n + (x[f] || 0), 0);
+    const parentOf = (s) => s.path ? sites.find(x => x.host === s.host && !x.path && x.code !== 'all') : null;
+    // statistics for this row began inside the 30 days (a new page, or Web Analytics switched on later)
+    const isNew = (s) => !!(s.since && s.days && s.days.length && s.since > s.days[0].day);
+    // 週變化: the 7 full days up to yesterday against the 7 days before (today is not over yet, so it is left out)
+    function weekChange(s, f = 'visits') {
+        const d = s.days || [];
+        if (d.length < 30) return { na: 'few' };
+        if (s.since && s.since > d[15].day) return { na: 'new' };
+        const cur = sumDays(d, 22, 29, f), prev = sumDays(d, 15, 22, f);
+        if (prev < 50) return { na: 'few' };   // the numbers are estimates in steps of about 10: a small base swings wildly
+        return { pct: (cur - prev) / prev * 100 };
+    }
+    const NA = { new: '統計未滿兩週，暫不比較', few: '數量過少，暫不比較' };
+    function deltaHTML(c, words) {
+        if (c.na) return words ? `<span>${NA[c.na]}</span>` : `<em class="delta na" title="${NA[c.na]}">—</em>`;
+        const p = Math.round(c.pct), up = p >= 0, n = Math.abs(p);
+        return `<em class="delta ${p === 0 ? 'na' : up ? 'up' : 'down'}">${p === 0 ? '' : `<span aria-hidden="true">${up ? '▲' : '▼'}</span>`}${n > 999 ? '999+' : n}%<span class="sr">${p === 0 ? '持平' : up ? '增加' : '減少'}</span></em>` + (words ? '<span>較前一週</span>' : '');
+    }
+    // 30-day line of daily visits; days before the statistics began are left blank
+    function spark(s) {
+        const d = s.days || [], W = 100, H = 28, last = Math.max(1, d.length - 1);
+        const i0 = isNew(s) ? Math.max(0, d.findIndex(x => x.day >= s.since)) : 0;
+        const vals = d.slice(i0).map(x => x.visits || 0), max = Math.max(0, ...vals);
+        if (vals.length < 3) return '';
+        const svg = (inner) => `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${inner}</svg>`;
+        if (!max) return svg(`<polyline class="ln flat" points="${(i0 / last * W).toFixed(1)},${H - 1} ${W},${H - 1}"/>`);
+        const pts = vals.map((v, j) => [+((i0 + j) / last * W).toFixed(2), +(H - 2 - v / max * (H - 4)).toFixed(2)]);
+        const line = pts.map(p => p.join(',')).join(' ');
+        return svg(`<polygon class="ar" points="${pts[0][0]},${H} ${line} ${pts[pts.length - 1][0]},${H}"/><polyline class="ln" points="${line}"/>`);
+    }
+    function sortVal(s, k) {
+        const t = s.totals || {};
+        if (k === 'chg') { const c = weekChange(s); return c.na ? -Infinity : c.pct; }
+        if (k === 'views') return t.monthViews || 0;
+        return t[k] || 0;
+    }
+    function rowHTML(s, rank, total) {
+        const t = s.totals || {}, all = s.code === 'all', parent = parentOf(s);
+        const sub = all ? `${sites.length - 1} 個網站合計` : parent ? `${parent.name}內頁 · ${s.path}/` : s.host;
+        const tag = isNew(s) ? `<i class="tagnew" title="自 ${md(s.since)} 起才開始統計">${md(s.since)} 起</i>` : '';
+        const share = total ? t.month / total * 100 : 0;
+        const z = (n) => n ? '' : ' zero';
+        return `<button class="st-row${all ? ' st-total' : ''}${!all && !t.month && !t.monthViews ? ' dim' : ''}" data-code="${esc(s.code)}" onclick="pickSite(this.dataset.code, true)">
+            <span class="st-rank">${all ? '' : rank}</span>
+            <span class="st-name"><b><span>${esc(s.name)}</span></b><small>${tag}${esc(sub)}</small></span>
+            <span class="st-spark">${spark(s)}</span>
+            <span class="c c-month${z(t.month)}"><b>${fmt(t.month)}</b><small class="m-only">30 天造訪</small></span>
+            <span class="st-stats">
+                <span class="c c-today${z(t.today)}" data-l="今天"><b>${fmt(t.today)}</b></span>
+                <span class="c c-week${z(t.week)}" data-l="近 7 天"><b>${fmt(t.week)}</b></span>
+                <span class="c c-chg" data-l="週變化">${deltaHTML(weekChange(s))}</span>
+                <span class="c c-views${z(t.monthViews)}" data-l="30 天瀏覽"><b>${fmt(t.monthViews)}</b></span>
+            </span>
+            <span class="st-share">${all ? '' : `<span class="meter"><i style="width:${share.toFixed(1)}%"></i></span><em>${share > 0 && share < 1 ? '<1' : Math.round(share)}%</em>`}</span>
+        </button>`;
+    }
+    function renderSiteList() {
+        const all = sites.find(s => s.code === 'all');
+        const rest = sites.filter(s => s.code !== 'all').sort((a, b) =>
+            (sortVal(b, sortKey) - sortVal(a, sortKey)) || (b.totals.month - a.totals.month) || (b.totals.monthViews - a.totals.monthViews));
+        const total = all ? all.totals.month : rest.reduce((n, s) => n + s.totals.month, 0);
+        const th = (k, label, cls) => `<span class="${cls}"><button class="sort${sortKey === k ? ' on' : ''}" onclick="setSort('${k}')" title="依${SORTS[k]}排序">${label}</button></span>`;
+        document.getElementById('siteList').innerHTML =
+            `<div class="st-row st-head"><span class="st-rank">#</span><span class="st-name">網站</span><span class="st-spark">近 30 天走勢</span>${th('month', '30 天造訪', 'c-month')}` +
+            `<span class="st-stats">${th('today', '今天', 'c-today')}${th('week', '7 天', 'c-week')}${th('chg', '週變化', 'c-chg')}${th('views', '30 天瀏覽', 'c-views')}</span><span class="st-share">占比</span></div>` +
+            (all ? rowHTML(all, 0, total) : '') + rest.map((s, i) => rowHTML(s, i + 1, total)).join('');
+        document.getElementById('sSortNote').textContent = `依${SORTS[sortKey]}排序，點選任一列查看該網站詳細`;
+        document.querySelectorAll('#siteList button.st-row').forEach(b => {
+            b.classList.toggle('on', b.dataset.code === siteSel);
+            b.setAttribute('aria-pressed', b.dataset.code === siteSel);
+        });
+    }
+    function setSort(k) { sortKey = k; renderSiteList(); }
+    // four headline tiles; m = 'visits' (造訪 first) or 'views' (瀏覽 first, for a page inside another site)
+    function kpiHTML(s, m = 'visits') {
+        const t = s.totals || {}, d = s.days || [];
+        const k = isNew(s) ? d.findIndex(x => x.day >= s.since) : 0;
+        const days = Math.max(1, d.length - Math.max(0, k));
+        const ppv = t.month ? t.monthViews / t.month : 0;
+        const v = m === 'views', w = v ? '瀏覽' : '造訪', o = v ? '造訪' : '瀏覽';
+        const today = v ? t.todayViews : t.today, todayO = v ? t.today : t.todayViews;
+        const week = sumDays(d, 23, 30, m), month = v ? t.monthViews : t.month, monthO = v ? t.month : t.monthViews;
+        return `<div class="card kpi"><span>今天${w}</span><b>${fmt(today)}</b><small>${o} ${fmt(todayO)} 次</small></div>
+            <div class="card kpi"><span>近 7 天${w}</span><b>${fmt(week)}</b><small>${deltaHTML(weekChange(s, m), true)}</small></div>
+            <div class="card kpi"><span>近 30 天${w}</span><b>${fmt(month)}</b><small>平均每天 ${fmt(Math.round(month / days))}</small></div>
+            <div class="card kpi"><span>近 30 天${o}</span><b>${fmt(monthO)}</b><small>${ppv ? `平均每次造訪 ${ppv.toFixed(1)} 頁` : ''}</small></div>`;
+    }
     const TOKEN_URL = 'https://dash.cloudflare.com/?to=/:account/api-tokens&amp;permissionGroupKeys=%5B%7B%22key%22%3A%22account_analytics%22%2C%22type%22%3A%22read%22%7D%5D&amp;name=Account%20Analytics%20Token';
     async function loadSites() {
         sitesLoaded = true;
@@ -382,31 +573,74 @@
                 return;
             }
             sites = d.sites || [];
-            document.getElementById('siteList').innerHTML = '<div class="srow head"><span>網站</span><span>今天</span><span>7 天</span><span>30 天</span></div>' +
-                sites.map(s => `<button class="srow" data-code="${esc(s.code)}" onclick="pickSite(this.dataset.code)"><span>${esc(s.name)}</span><b>${fmt(s.totals.today)}</b><b>${fmt(s.totals.week)}</b><b>${fmt(s.totals.month)}</b></button>`).join('');
+            const at = new Date().toLocaleTimeString('zh-TW', { timeZone: 'Australia/Brisbane', hour: '2-digit', minute: '2-digit', hour12: false });
+            document.getElementById('sMeta').textContent = `${sites.length - 1} 個網站 · 近 30 天 · ${at} 更新`;
+            const all = sites.find(s => s.code === 'all') || sites[0];
+            document.getElementById('sKpis').innerHTML = all ? kpiHTML(all) : '';
+            const subs = sites.filter(s => parentOf(s));
+            document.getElementById('sDefs').innerHTML = [
+                ['造訪', '由其他網站、搜尋結果或直接開啟而進入網站的次數；在同一網站內換頁不另計。'],
+                ['瀏覽', '頁面被開啟的總次數。'],
+                ['週變化', '昨天為止的 7 天與再前 7 天相比（今天尚未結束，不列入）；統計未滿兩週或數量過少時不計算。'],
+                subs.length ? ['內頁', [...new Set(subs.map(s => parentOf(s).name))].map(p => subs.filter(s => parentOf(s).name === p).map(s => s.name).join('、') + `位於${p}內`).join('；') + '。從同一網站其他頁面點入時計為瀏覽、不計為造訪，因此請以瀏覽次數為準。'] : null,
+                ['資料來源', 'Cloudflare Web Analytics 抽樣估算的大約值（因此數字多為整十），已排除機器人，僅保留近 30 天。與「📈 瀏覽統計」的「訪客」算法不同，不宜直接比較。']
+            ].filter(Boolean).map(([t, x]) => `<div><dt>${t}</dt><dd>${x}</dd></div>`).join('');
+            renderSiteList();
             document.getElementById('sitesBody').classList.remove('hidden');
             pickSite(siteSel);
         } catch (e) { sitesLoaded = false; err.textContent = '連線失敗，請檢查網路'; }
     }
-    function pickSite(code) {
+    function pickSite(code, fromRow) {
         const s = sites.find(x => x.code === code) || sites[0];
         if (!s) return;
         siteSel = s.code;
-        document.querySelectorAll('#siteList button.srow').forEach(b => {
+        document.querySelectorAll('#siteList button.st-row').forEach(b => {
             b.classList.toggle('on', b.dataset.code === siteSel);
             b.setAttribute('aria-pressed', b.dataset.code === siteSel);
         });
-        const t = s.totals || {};
+        const all = s.code === 'all', parent = parentOf(s);
         document.getElementById('sName').textContent = s.name;
-        document.getElementById('wToday').textContent = fmt(t.today);
-        document.getElementById('wTodayViews').textContent = `瀏覽 ${fmt(t.todayViews)} 次`;
-        document.getElementById('wWeek').textContent = fmt(t.week);
-        document.getElementById('wMonth').textContent = fmt(t.month);
-        document.getElementById('wViews').textContent = fmt(t.monthViews);
-        drawBars(s.days || [], 's', '造訪', 'visits');
-        drawHB('sDevice', s.device, SDEV);
-        drawHB('sCountry', s.country, Object.fromEntries((s.country || []).map(r => [r.k, countryName(r.k)])));
+        const link = document.getElementById('sLink');
+        if (all) { link.removeAttribute('href'); link.textContent = `${sites.length - 1} 個網站合計`; }
+        else { const u = s.host + (s.path ? s.path + '/' : ''); link.href = 'https://' + u; link.textContent = u + ' ↗'; }
+        document.getElementById('sBack').classList.toggle('hidden', all);
+        const hints = [];
+        if (parent) hints.push(`此頁位於「${parent.name}」內。從${parent.name}其他頁面點入時，Cloudflare 計為瀏覽、不計為造訪，因此造訪數偏低，請以瀏覽次數為準。`);
+        if (isNew(s)) hints.push(`自 ${md(s.since)} 起才開始統計，之前的日期顯示為 0。`);
+        const hint = document.getElementById('sHint');
+        hint.textContent = hints.join('');
+        hint.classList.toggle('hidden', !hints.length);
+        chartMetric = parent ? 'views' : 'visits';     // a page inside another site has almost no 造訪 of its own
+        drawSiteDetail();
         drawHB('sPages', s.pages, { other: '其他頁面' });
+        if (fromRow) {
+            const head = document.getElementById('sDetail');
+            if (head.getBoundingClientRect().top > window.innerHeight * 0.6) head.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+    function setMetric(m) { chartMetric = m; drawSiteDetail(); }
+    // the parts of the detail that follow the 造訪／瀏覽 switch: tiles, daily bars, devices, countries
+    function drawSiteDetail() {
+        const s = sites.find(x => x.code === siteSel);
+        if (!s) return;
+        const m = chartMetric, v = m === 'views', w = v ? '瀏覽' : '造訪';
+        document.querySelectorAll('#sMetric button').forEach(b => {
+            b.classList.toggle('on', b.dataset.m === m);
+            b.setAttribute('aria-pressed', b.dataset.m === m);
+        });
+        const k2 = document.getElementById('sKpis2');
+        k2.innerHTML = s.code === 'all' ? '' : kpiHTML(s, m);
+        k2.classList.toggle('hidden', s.code === 'all');
+        document.getElementById('sChartT').textContent = `每天${w}（近 30 天）`;
+        document.getElementById('sbars').setAttribute('aria-label', `近 30 天每天${w}次數長條圖`);
+        drawBars(s.days || [], 's', '造訪', m, 'visits');
+        // older data (before this change went online) has no page-view lists: fall back to visits
+        const dev = v && s.deviceViews ? s.deviceViews : s.device, ctry = v && s.countryViews ? s.countryViews : s.country;
+        const dw = v && s.deviceViews ? '瀏覽' : '造訪';
+        document.getElementById('sDeviceT').textContent = `裝置（近 30 天${dw}）`;
+        document.getElementById('sCountryT').textContent = `國家／地區（近 30 天${dw}）`;
+        drawHB('sDevice', dev, SDEV);
+        drawHB('sCountry', ctry, Object.fromEntries((ctry || []).map(r => [r.k, countryName(r.k)])));
     }
 
     const _origLoad = load;

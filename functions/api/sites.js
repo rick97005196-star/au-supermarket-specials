@@ -11,17 +11,19 @@
 import { checkOwner, authError } from '../_lib/auth.js';
 const SITES = [
     { code: 'hub', name: '主網站', host: 'au-working-holiday.pages.dev' },
-    { code: 'sim', name: '預付卡比較', host: 'au-working-holiday.pages.dev', path: '/sim' },
-    { code: 'leaving', name: '報稅與退休金', host: 'au-working-holiday.pages.dev', path: '/leaving' },
+    { code: 'sim', name: '預付卡比較', host: 'au-working-holiday.pages.dev', path: '/sim', since: '2026-11-29' },
+    { code: 'leaving', name: '報稅與退休金', host: 'au-working-holiday.pages.dev', path: '/leaving', since: '2026-11-28' },
     { code: 'supermarket', name: '超市特價', host: 'au-supermarket-specials.pages.dev' },
-    { code: 'pharmacy', name: '小黃屋', host: 'au-pharmacy-specials.pages.dev' },
+    { code: 'pharmacy', name: '小黃屋', host: 'au-pharmacy-specials.pages.dev', since: '2026-11-29' },
     { code: 'qld', name: '集簽職缺', host: 'workingholiday-qld.pages.dev' },
-    { code: 'postcode', name: '郵遞區號查詢', host: 'workingholiday-qld.pages.dev', path: '/postcode' },
+    { code: 'postcode', name: '郵遞區號查詢', host: 'workingholiday-qld.pages.dev', path: '/postcode', since: '2026-11-29' },
     { code: 'deals', name: '活動優惠', host: 'au-deals-map.pages.dev' },
     { code: 'road', name: '交通法規', host: 'au-road-guide.pages.dev' },
     { code: 'birthday', name: '生日優惠', host: 'au-birthday-deals.pages.dev' },
     { code: 'stores', name: '商店對照', host: 'au-store-guide.pages.dev' }
 ];
+// since: the day its statistics began (a new page, or Web Analytics switched on later; Brisbane date). The owner page
+// marks the row and does not compare weeks before it. A new site or page added here should get one too.
 // A site with a path lives inside another site's address (主網站 /sim/ and /leaving/, 集簽 /postcode/).
 // It gets its own row; its visits are left out of the parent site's row so nothing is counted twice.
 const MAIN = SITES.filter(s => !s.path);
@@ -103,7 +105,7 @@ export async function onRequestGet({ request, env }) {
         if (!acc) return json({ ok: false, error: 'api', message: 'no data for this account' });
 
         const byHost = Object.fromEntries(MAIN.map(s => [s.host, s]));
-        const stats = Object.fromEntries([ALL, ...SITES].map(s => [s.code, { visits: {}, views: {}, device: {}, country: {}, pages: {} }]));
+        const stats = Object.fromEntries([ALL, ...SITES].map(s => [s.code, { visits: {}, views: {}, device: {}, country: {}, deviceViews: {}, countryViews: {}, pages: {} }]));
         const add = (obj, k, n) => { obj[k] = (obj[k] || 0) + (Number(n) || 0); };
         const each = (rows, fn) => {
             for (const r of rows || []) {
@@ -115,8 +117,9 @@ export async function onRequestGet({ request, env }) {
         };
         const visitsOf = (r) => (r.sum && r.sum.visits) || 0;
         const fHours = (t, r, _p, k) => { const day = dayOf(r.dimensions.datetimeHour); add(t.visits, day, k * visitsOf(r)); add(t.views, day, k * r.count); };
-        const fDevice = (t, r, _p, k) => add(t.device, deviceOf(r.dimensions.deviceType), k * visitsOf(r));
-        const fCountry = (t, r, _p, k) => add(t.country, r.dimensions.countryName || 'unknown', k * visitsOf(r));
+        // by visits and by page views (a page inside another site is mostly reached by page views, not visits)
+        const fDevice = (t, r, _p, k) => { const d = deviceOf(r.dimensions.deviceType); add(t.device, d, k * visitsOf(r)); add(t.deviceViews, d, k * r.count); };
+        const fCountry = (t, r, _p, k) => { const c = r.dimensions.countryName || 'unknown'; add(t.country, c, k * visitsOf(r)); add(t.countryViews, c, k * r.count); };
         each(acc.hours, fHours);
         each(acc.device, fDevice);
         each(acc.country, fCountry);
@@ -127,7 +130,7 @@ export async function onRequestGet({ request, env }) {
                 for (const r of acc[s.code + '_' + key] || []) { fn(stats[s.code], r, '', 1); fn(parent, r, '', -1); }
             }
         }
-        for (const t of Object.values(stats)) for (const o of [t.visits, t.views, t.device, t.country]) for (const k in o) if (o[k] < 0) o[k] = 0;
+        for (const t of Object.values(stats)) for (const o of [t.visits, t.views, t.device, t.country, t.deviceViews, t.countryViews]) for (const k in o) if (o[k] < 0) o[k] = 0;
         for (const r of acc.pages || []) {
             const site = split ? siteOf(r.dimensions && r.dimensions.requestHost, r.dimensions && r.dimensions.requestPath) : byHost[r.dimensions && r.dimensions.requestHost];
             if (!site) continue;
@@ -145,7 +148,8 @@ export async function onRequestGet({ request, env }) {
             return {
                 ...s, days,
                 totals: { today: days[29].visits, todayViews: days[29].views, week: sum(days.slice(23), 'visits'), month: sum(days, 'visits'), monthViews: sum(days, 'views') },
-                device: top(t.device, 4), country: top(t.country, 8), pages: top(t.pages, 10)
+                device: top(t.device, 4), country: top(t.country, 8), pages: top(t.pages, 10),
+                deviceViews: top(t.deviceViews, 4), countryViews: top(t.countryViews, 8)
             };
         });
         return json({ ok: true, sites });
