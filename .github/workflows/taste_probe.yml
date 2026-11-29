@@ -10,7 +10,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
-      - run: python3 tools/taste_probe.py
+      - run: python3 scripts/fetch_taste.py --force --print
       - uses: actions/upload-artifact@v4
         with:
           name: pages
