@@ -1,53 +1,36 @@
-"""Probe: do the supermarkets' own JSON lists carry customer star ratings? (temporary)"""
+"""Probe 2: any star ratings anywhere? (temporary)"""
 import json, re
 from curl_cffi import requests as cffi
-
-def show(label, obj):
-    print('=====', label)
-    print(json.dumps(obj, ensure_ascii=False)[:1500])
-
 s = cffi.Session(impersonate='chrome')
 s.get('https://www.woolworths.com.au/', timeout=20)
-body = {'categoryId': 'specialsgroup.3676', 'pageNumber': 1, 'pageSize': 36, 'sortType': 'TraderRelevance',
-        'url': '/shop/browse/specials/half-price', 'location': '/shop/browse/specials/half-price',
-        'formatObject': '{"name":"Half Price"}', 'isSpecial': True, 'isBundle': False, 'isMobile': False,
-        'filters': [], 'token': '', 'gpBoost': 0, 'isHideUnavailableProducts': False,
-        'isRegisteredRewardCardPromotion': False, 'enableAdReRanking': False, 'groupEdmVariants': False,
-        'categoryVersion': 'v2', 'flags': {'EnableProductBoostExperiment': False}}
-r = s.post('https://www.woolworths.com.au/apis/ui/browse/category', json=body, timeout=20)
-print('woolies browse', r.status_code)
-d = r.json()
-prods = [p for b in d.get('Bundles') or [] for p in b.get('Products') or []]
-print('products', len(prods))
-if prods:
-    print('keys', sorted(prods[0].keys()))
-    rated = 0
-    for p in prods:
-        rt = p.get('Rating') or {}
-        if rt: rated += 1
-        print(p.get('Name'), '|', json.dumps(rt)[:300])
-    code = prods[0].get('Stockcode')
-    r2 = s.get(f'https://www.woolworths.com.au/apis/ui/product/detail/{code}', timeout=20)
-    print('detail', r2.status_code)
-    try:
-        dd = r2.json(); show('detail keys', sorted(dd.keys()))
-        for k in dd:
-            if 'rat' in k.lower() or 'review' in k.lower(): show(k, dd[k])
-        pr = dd.get('Product') or {}
-        for k in pr:
-            if 'rat' in k.lower() or 'review' in k.lower(): show('Product.'+k, pr[k])
-    except Exception as e: print('detail json fail', e)
-
+tot = nz = 0
+for term in ['tim tam', 'chips', 'ice cream', 'chocolate', 'coffee', 'yoghurt']:
+    body = {'Filters': [], 'IsSpecial': False, 'Location': f'/shop/search/products?searchTerm={term}', 'PageNumber': 1,
+            'PageSize': 36, 'SearchTerm': term, 'SortType': 'TraderRelevance'}
+    r = s.post('https://www.woolworths.com.au/apis/ui/Search/products', json=body, timeout=20)
+    try: d = r.json()
+    except Exception: print(term, r.status_code); continue
+    for b in d.get('Products') or []:
+        for p in b.get('Products') or []:
+            tot += 1
+            rt = p.get('Rating') or {}
+            if rt.get('RatingCount'):
+                nz += 1; print('W', p.get('Name'), rt.get('Average'), rt.get('RatingCount'))
+print('woolies rated', nz, 'of', tot)
 c = cffi.Session(impersonate='chrome')
-r = c.get('https://www.coles.com.au/on-special?filter_Special=halfprice&sortBy=salesDescending&page=1', timeout=20)
-print('coles', r.status_code)
-m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', r.text or '', re.S)
-if m:
-    sr = json.loads(m.group(1))['props']['pageProps'].get('searchResults') or {}
-    res = [x for x in sr.get('results') or [] if x.get('_type') == 'PRODUCT']
-    if res:
-        print('coles keys', sorted(res[0].keys()))
-        for x in res[:15]:
-            print(x.get('name'), '|', {k: v for k, v in x.items() if 'rat' in k.lower() or 'review' in k.lower()})
-else:
-    print('coles: no next data')
+for url in ['https://www.coles.com.au/product/twisties-tangy-pickle-140g-1000195',
+            'https://www.coles.com.au/product/arnott\'s-tim-tam-original-chocolate-biscuits-200g-2994076']:
+    r = c.get(url, timeout=20)
+    t = r.text or ''
+    print('coles page', r.status_code, len(t))
+    for m in re.finditer(r'.{80}(?:rating|review|bazaarvoice|bvseo).{120}', t, re.I):
+        print('  ', m.group(0)[:200]); 
+    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', t, re.S)
+    if m:
+        txt = m.group(1)
+        for k in re.findall(r'"([a-zA-Z]*(?:[Rr]ating|[Rr]eview)[a-zA-Z]*)"\s*:\s*([^,}]{0,40})', txt)[:20]: print('  key', k)
+for url in ['https://www.reddit.com/r/AussieFrugal/search.json?q=coles+tasty&restrict_sr=1&limit=5',
+            'https://www.reddit.com/r/australia/.rss', 'https://www.productreview.com.au/c/chocolate']:
+    try:
+        r = c.get(url, timeout=20); print(url, r.status_code, (r.text or '')[:150].replace('\n', ' '))
+    except Exception as e: print(url, e)
