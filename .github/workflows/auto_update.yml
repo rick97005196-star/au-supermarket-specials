@@ -117,6 +117,10 @@ jobs:
       - name: Download this week's discussions
         run: python scripts/fetch_buzz.py || echo "::warning::this week's discussions skipped this time"
 
+      # 好吃推薦 (default order): brands Australians rate best (Canstar Blue surveys, read weekly at most; taste.py)
+      - name: Download brand ratings
+        run: python scripts/fetch_taste.py || echo "::warning::brand ratings skipped this time"
+
       - name: Export Static Data for Cloudflare Pages
         run: |
           python export_static_data.py
@@ -138,7 +142,7 @@ jobs:
           git config --local user.name "GitHub Action Bot"
           # 小黃屋: keep a copy of the catalogue on now, shown (marked "ended") until the next one is out
           python scripts/build_chemist.py --save-last || echo "::warning::小黃屋 last catalogue not saved this time"
-          for f in data/chemist_last.json data/specials.db data/catalogues.json data/coles_web.json data/woolies_web.json data/catalogue_items.json.gz data/ai_categories.json data/interest.json data/buzz.json data/price_history.json static/data/specials.json static/data/specials-next.json static/data/stats.json static/data/translations.json data/coles_was_prices.json static/data/regular-coles-recent.json; do [ ! -f "$f" ] || git add "$f"; done
+          for f in data/chemist_last.json data/specials.db data/catalogues.json data/coles_web.json data/woolies_web.json data/catalogue_items.json.gz data/ai_categories.json data/interest.json data/buzz.json data/taste.json data/price_history.json static/data/specials.json static/data/specials-next.json static/data/stats.json static/data/translations.json data/coles_was_prices.json static/data/regular-coles-recent.json; do [ ! -f "$f" ] || git add "$f"; done
           git diff --staged --quiet && exit 0
           git commit -m "Auto-update weekly specials & translations [skip ci]"
           for i in 1 2 3; do

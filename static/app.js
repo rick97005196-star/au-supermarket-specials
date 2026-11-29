@@ -1923,6 +1923,28 @@ function buzzFirst(items, orderRest) {
     return [...hot, ...(orderRest ? orderRest(rest) : rest)];
 }
 
+// 好吃推薦 (default order, after 本週熱門): products of the brands Australians rate best in Canstar Blue's
+// grocery surveys (taste.py: 'tr' = the brand's place 1-3 in that kind of food, 'tc' = the survey). Up to two
+// per survey come next, best-rated first, so the first rows show many kinds of food; the rest keep the usual order.
+function tasteRank(it) { return (it && it.tr >= 1 && it.tr <= 3 && it.tc && it.tc.s) ? it.tr : 0; }
+function tasteFirst(items, orderRest) {
+    const groups = new Map();
+    for (const it of items) if (tasteRank(it)) {
+        if (!groups.has(it.tc.s)) groups.set(it.tc.s, []);
+        groups.get(it.tc.s).push(it);
+    }
+    if (!groups.size) return orderRest ? orderRest(items) : items;
+    const top = [];
+    for (const g of groups.values()) {
+        g.sort((a, b) => tasteRank(a) - tasteRank(b) || calculatePopularityScore(b) - calculatePopularityScore(a));
+        top.push(...g.slice(0, 2));
+    }
+    top.sort((a, b) => tasteRank(a) - tasteRank(b) || calculatePopularityScore(b) - calculatePopularityScore(a));
+    const topSet = new Set(top);
+    const rest = items.filter(it => !topSet.has(it));
+    return [...top, ...(orderRest ? orderRest(rest) : rest)];
+}
+
 // 食物在前 (default order): what working-holiday makers come for, cooking first —
 // 0 = food to cook and snacks (meat, seafood, fruit & veg, dairy & eggs, bread, rice, pantry, quick meals,
 // sweets & snacks), 1 = drinks, 2 = household, health & beauty, pet; each part keeps its own order
@@ -2329,7 +2351,7 @@ async function loadSpecials() {
         } else {
             // Default & relevance: this week's best sellers first (what people come for), mixed across
             // departments, then everything else grouped by product line
-            filtered = buzzFirst(filtered, popularFirst);
+            filtered = buzzFirst(filtered, rest => tasteFirst(rest, popularFirst));
         }
         // 食物在前: food and snacks first, then drinks, then everything else (foodFirst)
         if (sortBy === 'relevance' && !currentSearch) filtered = foodFirst(filtered);
@@ -3019,6 +3041,8 @@ function createProductCardElement(item) {
             ${aldiInfo ? `<span class="p-aldi-tag ${aldiInfo.kind === 'saver' ? 'is-saver' : ''}">${aldiInfo.kind === 'saver' ? t('aldi_tag_saver') : t('aldi_tag_buy')}</span>` : ''}
             ${buzzScore(item) > 0 ? `
                 <span class="p-flag is-buzz"><i class="fa-solid fa-fire text-[8px]"></i>${t('buzz_badge')}</span>
+            ` : tasteRank(item) ? `
+                <span class="p-flag is-taste"><i class="fa-solid fa-thumbs-up text-[8px]"></i>${t(tasteRank(item) === 1 ? 'taste_badge_1' : 'taste_badge_3')}</span>
             ` : isItemPopular(item) ? `
                 <span class="p-flag"><i class="fa-solid fa-star text-[8px]"></i>${t('popular_badge')}</span>
             ` : ''}
@@ -3359,6 +3383,17 @@ function openProductModal(item) {
         if (d) {
             buzzBox.innerHTML = `<i class="fa-solid fa-fire"></i> ${t('buzz_modal', { v: d.v, c: d.c })} ` +
                 `<a href="https://www.ozbargain.com.au/node/${encodeURIComponent(d.id)}" target="_blank" rel="noopener nofollow">${t('buzz_link')}</a>`;
+        }
+    }
+
+    const tasteBox = document.getElementById('modalTaste');
+    if (tasteBox) {
+        const r = tasteRank(item);
+        tasteBox.classList.toggle('hidden', !r);
+        if (r) {
+            const c = item.tc;
+            tasteBox.innerHTML = `<i class="fa-solid fa-thumbs-up"></i> ${t('taste_modal', { y: c.y || '', b: c.b || '', r })} ` +
+                `<a href="https://www.canstarblue.com.au/groceries/${encodeURIComponent(c.s)}/" target="_blank" rel="noopener nofollow">${t('taste_link')}</a>`;
         }
     }
 

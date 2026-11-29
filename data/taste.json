@@ -1,0 +1,835 @@
+{
+ "categories": {
+  "baked-beans": {
+   "brands": [
+    "Wattie’s",
+    "Aldi",
+    "SPC",
+    "Heinz",
+    "Coles",
+    "Woolworths",
+    "Coles Simply"
+   ],
+   "name": "Baked Beans",
+   "url": "https://www.canstarblue.com.au/groceries/baked-beans/",
+   "year": 2026
+  },
+  "best-rice": {
+   "brands": [
+    "Daawat",
+    "Imperial Grain (Aldi)",
+    "Riviana",
+    "Sun Rice",
+    "Coles",
+    "Woolworths",
+    "Tilda",
+    "Alishaan"
+   ],
+   "name": "Dry Rice",
+   "url": "https://www.canstarblue.com.au/groceries/best-rice/",
+   "year": 2026
+  },
+  "biscuits-cookies": {
+   "brands": [
+    "Arnott’s Scotch Finger",
+    "Arnott’s Classic Assorted",
+    "Arnott’s Kingston",
+    "Arnott’s Monte Carlo",
+    "McVities Digestives",
+    "Arnott’s Tim Tams",
+    "Arnott’s Assorted Creams",
+    "Arnott’s Ginger Nuts",
+    "Lotus Biscoff",
+    "Arnott’s Mint Slice",
+    "Oreo",
+    "Coles Chocolate Chip Cookies",
+    "Coles Scotch Fingers",
+    "Arnott’s Shortbread Creams",
+    "Arnott’s Iced Vovo",
+    "Arnott’s Tiny Teddies"
+   ],
+   "name": "Sweet Biscuits",
+   "url": "https://www.canstarblue.com.au/groceries/biscuits-cookies/",
+   "year": 2026
+  },
+  "block-cheese": {
+   "brands": [
+    "Cracker Barrel",
+    "Jarlsberg",
+    "Westacre (Aldi)",
+    "Mainland",
+    "Woolworths",
+    "Bega",
+    "Perfect Italiano",
+    "Cheer",
+    "Coles"
+   ],
+   "name": "Block Cheese",
+   "url": "https://www.canstarblue.com.au/groceries/block-cheese/",
+   "year": 2026
+  },
+  "breakfast-oats": {
+   "brands": [
+    "Coles",
+    "GoldenVale (Aldi)",
+    "Uncle Tobys",
+    "Woolworths"
+   ],
+   "name": "Oats",
+   "url": "https://www.canstarblue.com.au/groceries/breakfast-oats/",
+   "year": 2026
+  },
+  "butter-ratings": {
+   "brands": [
+    "Beautifully Butterfully (Aldi)",
+    "Westgold",
+    "Lurpak",
+    "Mainland",
+    "Western Star",
+    "Devondale",
+    "Pure Valley (Aldi)",
+    "Coles",
+    "Coles Simply",
+    "Woolworths"
+   ],
+   "name": "Butter",
+   "url": "https://www.canstarblue.com.au/groceries/butter-ratings/",
+   "year": 2026
+  },
+  "cereal": {
+   "brands": [
+    "Weet-Bix",
+    "GoldenVale (Aldi)",
+    "Sultana Bran (Kellogg’s)",
+    "Cornflakes (Kellogg’s)",
+    "Just Right",
+    "Special K (Kellogg’s)"
+   ],
+   "name": "Cereal",
+   "url": "https://www.canstarblue.com.au/groceries/cereal/",
+   "year": 2026
+  },
+  "chocolate-bars": {
+   "brands": [
+    "Turkish Delight (Cadbury)",
+    "Boost (Cadbury)",
+    "KitKat (Nestle)",
+    "Cherry Ripe (Cadbury)",
+    "Twirl (Cadbury)",
+    "Picnic (Cadbury)",
+    "Snickers (Mars)",
+    "Caramilk (Cadbury)",
+    "KitKat Chunky (Nestle)",
+    "Crunchie (Cadbury)",
+    "Mars Bar (Mars)"
+   ],
+   "name": "Chocolate Bars",
+   "url": "https://www.canstarblue.com.au/groceries/chocolate-bars/",
+   "year": 2026
+  },
+  "chocolate-blocks": {
+   "brands": [
+    "Whittaker’s",
+    "Choceur (Aldi)",
+    "Nestle",
+    "Cadbury",
+    "Lindt Excellence",
+    "Coles"
+   ],
+   "name": "Chocolate Blocks",
+   "url": "https://www.canstarblue.com.au/groceries/chocolate-blocks/",
+   "year": 2026
+  },
+  "chocolate-boxes": {
+   "brands": [
+    "Roses (Cadbury)",
+    "Lindt Lindor",
+    "Ferrero Rocher",
+    "Favourites (Cadbury)"
+   ],
+   "name": "Chocolate Boxes",
+   "url": "https://www.canstarblue.com.au/groceries/chocolate-boxes/",
+   "year": 2026
+  },
+  "coffee-beans": {
+   "brands": [
+    "Lazzio (Aldi)",
+    "Campos",
+    "Lavazza",
+    "Coles Urban Coffee Culture",
+    "Grinders",
+    "Coles Simply Coffee Beans",
+    "Woolworths",
+    "Vittoria"
+   ],
+   "name": "Coffee Beans",
+   "url": "https://www.canstarblue.com.au/groceries/coffee-beans/",
+   "year": 2026
+  },
+  "coffee-pods": {
+   "brands": [
+    "Expressi (Aldi)",
+    "Nescafe",
+    "Nespresso",
+    "Starbucks by Nespresso",
+    "L’Or"
+   ],
+   "name": "Coffee Pods",
+   "url": "https://www.canstarblue.com.au/groceries/coffee-pods/",
+   "year": 2026
+  },
+  "condiments": {
+   "brands": [
+    "McIlhenny Co.",
+    "Beerenberg",
+    "Rosella",
+    "Kikkoman",
+    "ALDI Colway",
+    "Heinz",
+    "MasterFoods"
+   ],
+   "name": "Sauces and Relish",
+   "url": "https://www.canstarblue.com.au/groceries/condiments/",
+   "year": 2026
+  },
+  "crackers": {
+   "brands": [
+    "Damora (Aldi)",
+    "Vita-Weat (Arnott’s)",
+    "Salada (Arnott’s)",
+    "Sunbites",
+    "Fantastic)",
+    "Clix (Arnott’s)",
+    "Savoy (Arnott’s)",
+    "Woolworths",
+    "Ritz",
+    "Jatz (Arnott’s)",
+    "Shapes (Arnott’s)",
+    "Captain’s Table",
+    "Peckish",
+    "Coles",
+    "Sakata",
+    "Fantastic Delites",
+    "Olina’s",
+    "Cheds (Arnott’s)"
+   ],
+   "name": "Crackers",
+   "url": "https://www.canstarblue.com.au/groceries/crackers/",
+   "year": 2026
+  },
+  "cream": {
+   "brands": [
+    "Woolworths",
+    "Farmdale (Aldi)",
+    "Dairy Farmers",
+    "Bulla",
+    "Pura",
+    "Coles"
+   ],
+   "name": "Cream",
+   "url": "https://www.canstarblue.com.au/groceries/cream/",
+   "year": 2026
+  },
+  "cream-cheese": {
+   "brands": [
+    "Emporium Selection (Aldi)",
+    "Coles",
+    "Philadelphia",
+    "Woolworths"
+   ],
+   "name": "Cream Cheese",
+   "url": "https://www.canstarblue.com.au/groceries/cream-cheese/",
+   "year": 2026
+  },
+  "custard": {
+   "brands": [
+    "Foster Clark’s",
+    "Brooklea (Aldi)",
+    "YoGo",
+    "Pauls (excludes PhysiCAL, Smarter White and Zymil)",
+    "Dairy Farmers",
+    "Coles",
+    "Woolworths"
+   ],
+   "name": "Custard",
+   "url": "https://www.canstarblue.com.au/groceries/custard/",
+   "year": 2026
+  },
+  "dips": {
+   "brands": [
+    "Nuffin",
+    "Yumi’s",
+    "Black Swan",
+    "Deli Originals (Aldi)",
+    "Chris’ Dips",
+    "ZoOsh",
+    "Obela",
+    "Coles",
+    "Red Rock Deli",
+    "Ritz"
+   ],
+   "name": "Dips",
+   "url": "https://www.canstarblue.com.au/groceries/dips/",
+   "year": 2026
+  },
+  "egg-ratings": {
+   "brands": [
+    "Manning Valley",
+    "Costco",
+    "Sunny Queen Farms",
+    "Lodge Farms (Aldi)",
+    "Pace Farm (including Liberty Eggs)",
+    "Macro",
+    "Coles",
+    "Woolworths"
+   ],
+   "name": "Eggs",
+   "url": "https://www.canstarblue.com.au/groceries/egg-ratings/",
+   "year": 2026
+  },
+  "energy-drinks": {
+   "brands": [
+    "V Energy",
+    "Mother",
+    "Red Bull",
+    "Monster Energy"
+   ],
+   "name": "Energy Drinks",
+   "url": "https://www.canstarblue.com.au/groceries/energy-drinks/",
+   "year": 2025
+  },
+  "feta-cheese": {
+   "brands": [
+    "Dodoni",
+    "South Cape",
+    "Emporium Selection (Aldi)",
+    "Lemnos",
+    "Woolworths",
+    "Coles"
+   ],
+   "name": "Feta Cheese",
+   "url": "https://www.canstarblue.com.au/groceries/feta-cheese/",
+   "year": 2025
+  },
+  "flatbread-wraps": {
+   "brands": [
+    "Simson’s Pantry",
+    "Aldi",
+    "Helga’s",
+    "Mission",
+    "Coles Simply",
+    "Old El Paso",
+    "Coles",
+    "Woolworths",
+    "Mountain Bread"
+   ],
+   "name": "Flatbread and Wraps",
+   "url": "https://www.canstarblue.com.au/groceries/flatbread-wraps/",
+   "year": 2026
+  },
+  "flavoured-milk": {
+   "brands": [
+    "Pauls",
+    "Farmer’s Union",
+    "Oak",
+    "Dare",
+    "Big M",
+    "Nippy’s",
+    "Dairy Farmers",
+    "Woolworths",
+    "Ice Break",
+    "Coles",
+    "Devondale"
+   ],
+   "name": "Flavoured Milk",
+   "url": "https://www.canstarblue.com.au/groceries/flavoured-milk/",
+   "year": 2026
+  },
+  "fresh-pasta": {
+   "brands": [
+    "Coles Kitchen",
+    "Coles",
+    "Macro Organics",
+    "Woolworths",
+    "Latina Fresh",
+    "Leggo’s",
+    "Coles Finest",
+    "Rana"
+   ],
+   "name": "Fresh Pasta",
+   "url": "https://www.canstarblue.com.au/groceries/fresh-pasta/",
+   "year": 2026
+  },
+  "frozen-chips-wedges": {
+   "brands": [
+    "Aldi",
+    "Birds Eye",
+    "Woolworths",
+    "McCain",
+    "Coles"
+   ],
+   "name": "Frozen Chips and Wedges",
+   "url": "https://www.canstarblue.com.au/groceries/frozen-chips-wedges/",
+   "year": 2026
+  },
+  "frozen-fruits": {
+   "brands": [
+    "Aldi (Orchard & Vine)",
+    "Macro Organic",
+    "Creative Gourmet",
+    "Coles",
+    "Woolworths"
+   ],
+   "name": "Frozen Fruit",
+   "url": "https://www.canstarblue.com.au/groceries/frozen-fruits/",
+   "year": 2026
+  },
+  "frozen-meals": {
+   "brands": [
+    "McCain",
+    "Birds Eye",
+    "McCain Healthy Choice",
+    "Woolworths",
+    "Coles",
+    "Lean Cuisine",
+    "McCain Pub Size"
+   ],
+   "name": "Frozen Meals",
+   "url": "https://www.canstarblue.com.au/groceries/frozen-meals/",
+   "year": 2026
+  },
+  "frozen-party-food": {
+   "brands": [
+    "Coles",
+    "McCain",
+    "Four’n Twenty",
+    "Woolworths",
+    "Patties",
+    "Borg’s",
+    "Birds Eye"
+   ],
+   "name": "Frozen Party Food",
+   "url": "https://www.canstarblue.com.au/groceries/frozen-party-food/",
+   "year": 2026
+  },
+  "frozen-pies": {
+   "brands": [
+    "Patties",
+    "Herbert Adams",
+    "Aldi (Elmsbury)",
+    "Four’n Twenty",
+    "Mrs Mac’s",
+    "Coles",
+    "Woolworths"
+   ],
+   "name": "Frozen Pies",
+   "url": "https://www.canstarblue.com.au/groceries/frozen-pies/",
+   "year": 2026
+  },
+  "frozen-pizzas": {
+   "brands": [
+    "International Cuisine (Aldi)",
+    "Dr Oetker Ristorante",
+    "McCain Rustica",
+    "McCain",
+    "Dr Oetker Papa Guiseppi’s",
+    "Woolworths",
+    "Coles"
+   ],
+   "name": "Frozen Pizza",
+   "url": "https://www.canstarblue.com.au/groceries/frozen-pizzas/",
+   "year": 2026
+  },
+  "frozen-vegetables": {
+   "brands": [
+    "Bell Farms",
+    "Aldi (Market Fare)",
+    "Birds Eye",
+    "Woolworths",
+    "Coles",
+    "McCain"
+   ],
+   "name": "Frozen Vegetables",
+   "url": "https://www.canstarblue.com.au/groceries/frozen-vegetables/",
+   "year": 2026
+  },
+  "grated-cheese": {
+   "brands": [
+    "Westacre (Aldi)",
+    "Bega",
+    "Woolworths",
+    "Coles",
+    "Perfect Italiano"
+   ],
+   "name": "Grated Cheese",
+   "url": "https://www.canstarblue.com.au/groceries/grated-cheese/",
+   "year": 2026
+  },
+  "honey": {
+   "brands": [
+    "Beechworth",
+    "Bramwell’s Honey (Aldi)",
+    "B Honey",
+    "Capilano",
+    "Macros",
+    "Woolworths",
+    "Coles"
+   ],
+   "name": "Honey",
+   "url": "https://www.canstarblue.com.au/groceries/honey/",
+   "year": 2026
+  },
+  "hot-cross-buns": {
+   "brands": [
+    "Costco",
+    "Aldi",
+    "IGA",
+    "Woolworths",
+    "Coles"
+   ],
+   "name": "Supermarket Hot Cross Buns",
+   "url": "https://www.canstarblue.com.au/groceries/hot-cross-buns/",
+   "year": 2026
+  },
+  "ice-cream-multipacks": {
+   "brands": [
+    "Monarc Crowns (Aldi)",
+    "Monarc Utopia (Aldi)",
+    "Cadbury",
+    "Connoisseur",
+    "Peters",
+    "Oreo",
+    "Paddle Pops (Streets)",
+    "Drumsticks (Peters)",
+    "Maxibon (Peters)",
+    "Woolworths",
+    "Coles",
+    "Cornetto (Streets)",
+    "Magnum (Streets)",
+    "Bulla",
+    "Golden Gaytime (Streets)",
+    "Weis"
+   ],
+   "name": "Ice Cream Multipacks",
+   "url": "https://www.canstarblue.com.au/groceries/ice-cream-multipacks/",
+   "year": 2026
+  },
+  "ice-cream-tubs": {
+   "brands": [
+    "Cadbury",
+    "Bulla",
+    "Connoisseur",
+    "Haagen-Dazs",
+    "Blue Ribbon (Streets)",
+    "Ben & Jerry’s",
+    "Peters",
+    "Coles",
+    "Kenny’s (Aldi)",
+    "Woolworths"
+   ],
+   "name": "Ice Cream Tubs",
+   "url": "https://www.canstarblue.com.au/groceries/ice-cream-tubs/",
+   "year": 2026
+  },
+  "instant-coffee": {
+   "brands": [
+    "AlCafé (Aldi)",
+    "Nestle",
+    "Coles",
+    "Nescafe Blend 43",
+    "Nescafe Gold",
+    "International Roast",
+    "Moccona",
+    "Robert Timms",
+    "Woolworths"
+   ],
+   "name": "Instant Coffee",
+   "url": "https://www.canstarblue.com.au/groceries/instant-coffee/",
+   "year": 2026
+  },
+  "instant-noodles": {
+   "brands": [
+    "Trident",
+    "Nissin",
+    "Indomie",
+    "ALDI",
+    "Suimin",
+    "Mama",
+    "Nong Shim",
+    "Maggi",
+    "Fantastic",
+    "Coles"
+   ],
+   "name": "Instant Noodles",
+   "url": "https://www.canstarblue.com.au/groceries/instant-noodles/",
+   "year": 2026
+  },
+  "long-life-milk": {
+   "brands": [
+    "Farmdale (Aldi)",
+    "Devondale",
+    "Coles",
+    "Woolworths"
+   ],
+   "name": "Long Life Milk",
+   "url": "https://www.canstarblue.com.au/groceries/long-life-milk/",
+   "year": 2026
+  },
+  "mayonnaise": {
+   "brands": [
+    "Thomy",
+    "Kewpie",
+    "S&W",
+    "Heinz",
+    "Praise",
+    "Colway (Aldi)",
+    "Hellmann’s",
+    "Nando’s",
+    "Coles",
+    "Woolworths"
+   ],
+   "name": "Mayonnaise",
+   "url": "https://www.canstarblue.com.au/groceries/mayonnaise/",
+   "year": 2025
+  },
+  "microwave-rice": {
+   "brands": [
+    "Imperial Grain (Aldi)",
+    "Tilda",
+    "Ben’s Original",
+    "Sun Rice",
+    "Woolworths",
+    "Coles"
+   ],
+   "name": "Microwavable Rice",
+   "url": "https://www.canstarblue.com.au/groceries/microwave-rice/",
+   "year": 2026
+  },
+  "milk": {
+   "brands": [
+    "Norco",
+    "Farmdale (Aldi)",
+    "Pura",
+    "Devondale",
+    "A2",
+    "Pauls",
+    "Coles",
+    "Woolworths",
+    "Dairy Farmers"
+   ],
+   "name": "Fresh Milk - Full Cream",
+   "url": "https://www.canstarblue.com.au/groceries/milk/",
+   "year": 2026
+  },
+  "mozzarella-cheese": {
+   "brands": [
+    "Westacre (Aldi)",
+    "Devondale",
+    "Perfect Italiano",
+    "Cheer",
+    "Woolworths",
+    "Coles"
+   ],
+   "name": "Mozzarella Cheese",
+   "url": "https://www.canstarblue.com.au/groceries/mozzarella-cheese/",
+   "year": 2025
+  },
+  "multigrain-bread-ratings": {
+   "brands": [
+    "Bakers Life (Aldi)",
+    "Abbott’s Village Bakery",
+    "Helga’s",
+    "Coles",
+    "Woolworths"
+   ],
+   "name": "Bread - Multigrain",
+   "url": "https://www.canstarblue.com.au/groceries/multigrain-bread-ratings/",
+   "year": 2026
+  },
+  "olive-oil": {
+   "brands": [
+    "Squeaky Gate",
+    "Remano ALDI",
+    "Red Island",
+    "Cobram Estate",
+    "Bertolli",
+    "La Espanonla",
+    "Pure Vita ALDI",
+    "The Olive Tree",
+    "Moro",
+    "Woolworths",
+    "Monini",
+    "Olivado",
+    "Coles"
+   ],
+   "name": "Olive Oil",
+   "url": "https://www.canstarblue.com.au/groceries/olive-oil/",
+   "year": 2026
+  },
+  "parmesan-cheese": {
+   "brands": [
+    "Westacre (Aldi)",
+    "Zanetti",
+    "Perfect Italiano",
+    "Woolworths",
+    "Coles"
+   ],
+   "name": "Parmesan Cheese",
+   "url": "https://www.canstarblue.com.au/groceries/parmesan-cheese/",
+   "year": 2025
+  },
+  "roast-chickens": {
+   "brands": [
+    "IGA",
+    "Costco",
+    "Woolworths",
+    "Coles"
+   ],
+   "name": "Roast Chicken",
+   "url": "https://www.canstarblue.com.au/groceries/roast-chickens/",
+   "year": 2026
+  },
+  "salad-dressing": {
+   "brands": [
+    "Colway (Aldi)",
+    "Moro",
+    "Praise",
+    "Heinz",
+    "Coles",
+    "Paul Newman’s Own",
+    "Birch & Waite"
+   ],
+   "name": "Salad Dressing",
+   "url": "https://www.canstarblue.com.au/groceries/salad-dressing/",
+   "year": 2026
+  },
+  "skim-milk": {
+   "brands": [
+    "Farmdale (Aldi)",
+    "Coles",
+    "Dairy Farmers",
+    "Woolworths"
+   ],
+   "name": "Fresh Milk - Skim",
+   "url": "https://www.canstarblue.com.au/groceries/skim-milk/",
+   "year": 2026
+  },
+  "sliced-cheese": {
+   "brands": [
+    "Westacre (Aldi)",
+    "Devondale",
+    "Coles",
+    "Bega",
+    "Cheer",
+    "Woolworths",
+    "Mainland"
+   ],
+   "name": "Sliced Cheese",
+   "url": "https://www.canstarblue.com.au/groceries/sliced-cheese/",
+   "year": 2026
+  },
+  "soft-cheese": {
+   "brands": [
+    "King Island Dairy",
+    "Emporium Selection (Aldi)",
+    "Coles",
+    "Tasmanian Heritage",
+    "South Cape",
+    "Castello",
+    "Woolworths"
+   ],
+   "name": "Soft Cheese",
+   "url": "https://www.canstarblue.com.au/groceries/soft-cheese/",
+   "year": 2025
+  },
+  "soup": {
+   "brands": [
+    "Hart & Soul",
+    "Campbell’s",
+    "Heinz",
+    "Amy’s Kitchen",
+    "Continental",
+    "La Zuppa",
+    "Dari’s",
+    "Woolworths",
+    "Coles",
+    "Aldi"
+   ],
+   "name": "Soup",
+   "url": "https://www.canstarblue.com.au/groceries/soup/",
+   "year": 2026
+  },
+  "sugar": {
+   "brands": [
+    "White Mill (Aldi)",
+    "Woolworths",
+    "Coles",
+    "CSR",
+    "Macro"
+   ],
+   "name": "Sugar",
+   "url": "https://www.canstarblue.com.au/groceries/sugar/",
+   "year": 2026
+  },
+  "tea-bags": {
+   "brands": [
+    "Diplomat (Aldi)",
+    "Woolworths",
+    "T2",
+    "Dilmah",
+    "Tetley",
+    "Nerada",
+    "Lipton",
+    "Twinings",
+    "Bushells",
+    "Coles"
+   ],
+   "name": "Tea Bags",
+   "url": "https://www.canstarblue.com.au/groceries/tea-bags/",
+   "year": 2026
+  },
+  "vinegar": {
+   "brands": [
+    "Mazzetti’s",
+    "Cornwell’s",
+    "Woolworths",
+    "Heinz",
+    "Coles",
+    "Praise",
+    "Moro"
+   ],
+   "name": "Vinegar",
+   "url": "https://www.canstarblue.com.au/groceries/vinegar/",
+   "year": 2026
+  },
+  "white-bread-ratings": {
+   "brands": [
+    "Coles Bakery",
+    "Helga’s",
+    "Bakers Life (Aldi)",
+    "Tip Top",
+    "Wonder",
+    "Woolworths",
+    "Coles"
+   ],
+   "name": "Bread - White",
+   "url": "https://www.canstarblue.com.au/groceries/white-bread-ratings/",
+   "year": 2026
+  },
+  "wholemeal-bread-ratings": {
+   "brands": [
+    "Bakers Life (Aldi)",
+    "Coles",
+    "Helga’s",
+    "Wonder",
+    "Tip Top",
+    "Woolworths"
+   ],
+   "name": "Bread - Wholemeal",
+   "url": "https://www.canstarblue.com.au/groceries/wholemeal-bread-ratings/",
+   "year": 2026
+  }
+ },
+ "fetched_at": "2026-11-29T05:53:25+00:00",
+ "source": "Canstar Blue"
+}
