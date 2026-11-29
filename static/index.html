@@ -77,16 +77,9 @@
             </a>
 
             <div class="header-actions flex items-center gap-2 shrink-0">
-                <div class="hidden md:block"><div class="lang-group" role="group" aria-label="Language">
-                    <button onclick="setLanguage('zh')" class="lang-btn" data-lang="zh">繁中</button>
-                    <button onclick="setLanguage('en')" class="lang-btn" data-lang="en">EN</button>
-                    <button onclick="setLanguage('ja')" class="lang-btn" data-lang="ja">日本語</button>
-                    <button onclick="setLanguage('ko')" class="lang-btn" data-lang="ko">한국어</button>
-                </div></div>
-                <label class="lang-pill md:hidden" title="Language / 語言">
+                <label class="lang-pill" title="Language / 語言">
                     <i class="fa-solid fa-globe"></i>
                     <span id="langPillText">中文</span>
-                    <i class="fa-solid fa-chevron-down lang-caret"></i>
                     <select id="langSelect" aria-label="Language / 語言" onchange="setLanguage(this.value)">
                         <option value="zh">繁體中文</option>
                         <option value="en">English</option>

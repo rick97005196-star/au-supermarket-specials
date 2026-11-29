@@ -160,7 +160,8 @@ html.dark .ozwh-hubnav a:focus-visible{outline-color:#ECEAE4}
     position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;
     appearance: none; -webkit-appearance: none; border: 0; font-size: 16px; /* 16px: no zoom-in on iPhone */
 }
-@media (min-width: 768px) { .lang-pill { display: none; } }
+/* 2026-11-29 各網站語言選單統一：電腦和手機都是「地球＋目前語言」，放在深淺色按鈕左邊；手機隱藏地球 */
+@media (max-width: 560px) { .lang-pill > .fa-globe { display: none; } }
 
 /* Phones: the top bar (logo · language · theme · list) is FIXED, so it always stays on screen
    while scrolling – also in in-app browsers (LINE, Facebook) and older iPhones where sticky is unreliable */
