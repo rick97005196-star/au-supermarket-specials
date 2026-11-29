@@ -1,5 +1,5 @@
 /**
- * Cloudflare Pages Function: /api/sites  - browsing statistics of all 8 sites, for the owner page
+ * Cloudflare Pages Function: /api/sites  - browsing statistics of all 10 sites (11 rows: 預付卡、報稅 and 郵遞區號 are pages inside other sites), for the owner page
  *
  *   GET /api/sites   owner reads the statistics   (Authorization: Bearer <password>)
  *
@@ -11,14 +11,22 @@
 import { checkOwner, authError } from '../_lib/auth.js';
 const SITES = [
     { code: 'hub', name: '主網站', host: 'au-working-holiday.pages.dev' },
+    { code: 'sim', name: '預付卡比較', host: 'au-working-holiday.pages.dev', path: '/sim' },
+    { code: 'leaving', name: '報稅與退休金', host: 'au-working-holiday.pages.dev', path: '/leaving' },
     { code: 'supermarket', name: '超市特價', host: 'au-supermarket-specials.pages.dev' },
     { code: 'pharmacy', name: '小黃屋', host: 'au-pharmacy-specials.pages.dev' },
     { code: 'qld', name: '集簽職缺', host: 'workingholiday-qld.pages.dev' },
+    { code: 'postcode', name: '郵遞區號查詢', host: 'workingholiday-qld.pages.dev', path: '/postcode' },
     { code: 'deals', name: '活動優惠', host: 'au-deals-map.pages.dev' },
     { code: 'road', name: '交通法規', host: 'au-road-guide.pages.dev' },
     { code: 'birthday', name: '生日優惠', host: 'au-birthday-deals.pages.dev' },
     { code: 'stores', name: '商店對照', host: 'au-store-guide.pages.dev' }
 ];
+// A site with a path lives inside another site's address (主網站 /sim/ and /leaving/, 集簽 /postcode/).
+// It gets its own row; its visits are left out of the parent site's row so nothing is counted twice.
+const MAIN = SITES.filter(s => !s.path);
+const SUB = SITES.filter(s => s.path);
+const hostsOf = (list) => [...new Set(list.map(s => s.host))];
 const ALL = { code: 'all', name: '全部網站', host: '' };
 const API = 'https://api.cloudflare.com/client/v4';
 
@@ -35,15 +43,26 @@ const dayOf = (iso) => new Date(Date.parse(iso) + 10 * 3600 * 1000).toISOString(
 const noMs = (d) => d.toISOString().replace(/\.\d{3}Z$/, 'Z');
 
 // exact host match, so preview copies like abc123.au-deals-map.pages.dev are not counted
-const FILTER = `{ AND: [{ datetime_geq: $start, datetime_leq: $end }, { bot: 0 }, { requestHost_in: ${JSON.stringify(SITES.map(s => s.host))} }] }`;
-const QUERY = `query ($tag: string!, $start: Time!, $end: Time!) {
+const FILTER = `{ AND: [{ datetime_geq: $start, datetime_leq: $end }, { bot: 0 }, { requestHost_in: ${JSON.stringify(hostsOf(SITES))} }] }`;
+// the same, for one page group inside a site (its path, with or without the trailing slash)
+const subFilter = (s) => `{ AND: [{ datetime_geq: $start, datetime_leq: $end }, { bot: 0 }, { requestHost: ${JSON.stringify(s.host)} }, { requestPath_like: ${JSON.stringify(s.path + '%')} }] }`;
+const SUBQ = SUB.map(s => `
+    ${s.code}_hours: rumPageloadEventsAdaptiveGroups(filter: ${subFilter(s)}, limit: 5000) { count sum { visits } dimensions { datetimeHour } }
+    ${s.code}_device: rumPageloadEventsAdaptiveGroups(filter: ${subFilter(s)}, limit: 100) { count sum { visits } dimensions { deviceType } }
+    ${s.code}_country: rumPageloadEventsAdaptiveGroups(filter: ${subFilter(s)}, limit: 2000, orderBy: [sum_visits_DESC]) { count sum { visits } dimensions { countryName } }`).join('');
+const makeQuery = (extra) => `query ($tag: string!, $start: Time!, $end: Time!) {
   viewer { accounts(filter: { accountTag: $tag }) {
     hours: rumPageloadEventsAdaptiveGroups(filter: ${FILTER}, limit: 5000) { count sum { visits } dimensions { datetimeHour requestHost } }
     device: rumPageloadEventsAdaptiveGroups(filter: ${FILTER}, limit: 100) { count sum { visits } dimensions { requestHost deviceType } }
     country: rumPageloadEventsAdaptiveGroups(filter: ${FILTER}, limit: 2000, orderBy: [sum_visits_DESC]) { count sum { visits } dimensions { requestHost countryName } }
-    pages: rumPageloadEventsAdaptiveGroups(filter: ${FILTER}, limit: 2000, orderBy: [count_DESC]) { count sum { visits } dimensions { requestHost requestPath } }
+    pages: rumPageloadEventsAdaptiveGroups(filter: ${FILTER}, limit: 2000, orderBy: [count_DESC]) { count sum { visits } dimensions { requestHost requestPath } }${extra}
   } }
 }`;
+// which row a page belongs to: a page group inside the site if its path matches, else the site itself
+function siteOf(host, path) {
+    const p = String(path || '/');
+    return SUB.find(s => s.host === host && p.startsWith(s.path)) || MAIN.find(s => s.host === host) || null;
+}
 
 // [{k, n}] biggest first; everything after the first n rows becomes one 'other' row
 function top(map, n) {
@@ -72,32 +91,55 @@ export async function onRequestGet({ request, env }) {
         if (!/^[0-9a-f]{32}$/.test(tag)) return json({ ok: false, error: 'no_account' });
 
         const start = new Date(brisbaneDay(29) + 'T00:00:00+10:00');
-        const d = await cf('/graphql', { query: QUERY, variables: { tag, start: noMs(start), end: noMs(new Date()) } });
+        const vars = { tag, start: noMs(start), end: noMs(new Date()) };
+        let d = await cf('/graphql', { query: makeQuery(SUBQ), variables: vars });
+        let split = true;
+        if (d.errors && d.errors.length) {     // safety net: if the per-page part is refused, show the whole sites as before
+            split = false;
+            d = await cf('/graphql', { query: makeQuery(''), variables: vars });
+        }
         if (d.errors && d.errors.length) return json({ ok: false, error: 'api', message: String(d.errors[0].message || 'graphql error').slice(0, 300) });
         const acc = d.data && d.data.viewer && d.data.viewer.accounts && d.data.viewer.accounts[0];
         if (!acc) return json({ ok: false, error: 'api', message: 'no data for this account' });
 
-        const byHost = Object.fromEntries(SITES.map(s => [s.host, s]));
+        const byHost = Object.fromEntries(MAIN.map(s => [s.host, s]));
         const stats = Object.fromEntries([ALL, ...SITES].map(s => [s.code, { visits: {}, views: {}, device: {}, country: {}, pages: {} }]));
         const add = (obj, k, n) => { obj[k] = (obj[k] || 0) + (Number(n) || 0); };
         const each = (rows, fn) => {
             for (const r of rows || []) {
                 const site = byHost[r.dimensions && r.dimensions.requestHost];
                 if (!site) continue;
-                fn(stats[site.code], r, '');
-                fn(stats.all, r, site.name + ' ');
+                fn(stats[site.code], r, '', 1);
+                fn(stats.all, r, site.name + ' ', 1);
             }
         };
         const visitsOf = (r) => (r.sum && r.sum.visits) || 0;
-        each(acc.hours, (t, r) => { const day = dayOf(r.dimensions.datetimeHour); add(t.visits, day, visitsOf(r)); add(t.views, day, r.count); });
-        each(acc.device, (t, r) => add(t.device, deviceOf(r.dimensions.deviceType), visitsOf(r)));
-        each(acc.country, (t, r) => add(t.country, r.dimensions.countryName || 'unknown', visitsOf(r)));
-        each(acc.pages, (t, r, prefix) => add(t.pages, prefix + (r.dimensions.requestPath || '/'), r.count));
+        const fHours = (t, r, _p, k) => { const day = dayOf(r.dimensions.datetimeHour); add(t.visits, day, k * visitsOf(r)); add(t.views, day, k * r.count); };
+        const fDevice = (t, r, _p, k) => add(t.device, deviceOf(r.dimensions.deviceType), k * visitsOf(r));
+        const fCountry = (t, r, _p, k) => add(t.country, r.dimensions.countryName || 'unknown', k * visitsOf(r));
+        each(acc.hours, fHours);
+        each(acc.device, fDevice);
+        each(acc.country, fCountry);
+        // page groups inside a site: their own numbers, taken back out of the parent site's row
+        for (const s of split ? SUB : []) {
+            const parent = stats[byHost[s.host].code];
+            for (const [key, fn] of [['hours', fHours], ['device', fDevice], ['country', fCountry]]) {
+                for (const r of acc[s.code + '_' + key] || []) { fn(stats[s.code], r, '', 1); fn(parent, r, '', -1); }
+            }
+        }
+        for (const t of Object.values(stats)) for (const o of [t.visits, t.views, t.device, t.country]) for (const k in o) if (o[k] < 0) o[k] = 0;
+        for (const r of acc.pages || []) {
+            const site = split ? siteOf(r.dimensions && r.dimensions.requestHost, r.dimensions && r.dimensions.requestPath) : byHost[r.dimensions && r.dimensions.requestHost];
+            if (!site) continue;
+            const path = r.dimensions.requestPath || '/';
+            add(stats[site.code].pages, path, r.count);
+            add(stats.all.pages, site.name + ' ' + path, r.count);
+        }
 
         const days30 = [];
         for (let i = 29; i >= 0; i--) days30.push(brisbaneDay(i));
         const sum = (rows, k) => rows.reduce((s, x) => s + x[k], 0);
-        const sites = [ALL, ...SITES].map(s => {
+        const sites = [ALL, ...(split ? SITES : MAIN)].map(s => {
             const t = stats[s.code];
             const days = days30.map(day => ({ day, visits: t.visits[day] || 0, views: t.views[day] || 0 }));
             return {
