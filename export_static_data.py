@@ -149,6 +149,10 @@ print(f"Coles best sellers: {apply_best_sellers(items, _ranks)} specials moved u
 from buzz import apply_buzz, load_deals
 _deals = load_deals()
 print(f"This week's discussions: {len(_deals)} OzBargain deals, {apply_buzz(items, _deals, skip=lambda it: is_everyday(it) or is_regular(it))} specials matched")
+# 好吃推薦: brands Australians rate best in Canstar Blue's grocery surveys (strict matching, taste.py)
+from taste import apply_taste, load_taste
+_taste = load_taste()
+print(f"Brand ratings: {len(_taste)} food surveys, {apply_taste(items, _taste)} specials of a top-3 brand")
 
 # Everyday low prices and regular prices are not specials: never "熱門暢銷", never in the best-sellers at the top
 # (-1, not 0: the website recomputes a score of 0 itself)

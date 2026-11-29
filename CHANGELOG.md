@@ -3,6 +3,15 @@
 網址：https://au-supermarket-specials.pages.dev ｜ GitHub：au-supermarket-specials
 （本機「252 超市」資料夾是刻意保留的舊版，最新版以 GitHub 為準）
 
+## 2026-11-29 好吃推薦：依澳洲消費者評分排序
+| 改了什麼 | 為什麼 | 版本 |
+|---|---|---|
+| 預設排序改名「熱門好吃（預設）」：OzBargain 本週熱議排最前，接著是澳洲消費者評分前 3 名品牌的商品（每種食物最多 2 件先出來，第 1 名在前），其餘照原本順序 | 使用者要依澳洲網路口碑排序、推薦好吃的 | PR #54 |
+| 資料來源：Canstar Blue 每年的澳洲消費者食品品牌調查（57 種食物，如冰淇淋桶、巧克力、餅乾、起司、即食飯、沾醬）。雲端每週自動讀一次（scripts/fetch_taste.py → data/taste.json） | Woolworths 的商品星等全是 0、Coles 星等屬第三方服務、Reddit 擋雲端讀取、ProductReview 禁止自動抓；Canstar Blue 公開頁面且 robots.txt 允許 | 同上 |
+| 嚴格對應（taste.py）：要同時是那種食物（名稱關鍵字＋網站分類）和那個品牌；「Nespresso 相容膠囊」不算 Nespresso、「鹽醋洋芋片」不算醋、Coles／Woolworths 自有品牌只在自家店算、只收評比 4 個品牌以上的調查；目前約 600 件特價符合 | 資料正確性用最嚴格標準 | 同上 |
+| 卡片標「好評第1名」或「好評前3名」；點開寫「Canstar Blue 澳洲消費者評分（年份）：同類 N 個品牌中第 X 名」並連到原始評分頁；中英日韓四語 | 看得出為什麼推薦、可查證 | 同上 |
+| 新增測試 tests/test_taste.py（雲端 tests.yml 會跑） | 防止之後改壞 | 同上 |
+
 ## 2026-11-29 語言選單樣式統一
 | 改了什麼 | 為什麼 | 版本 |
 |---|---|---|
