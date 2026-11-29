@@ -1,36 +1,19 @@
-"""Probe 2: any star ratings anywhere? (temporary)"""
-import json, re
-from curl_cffi import requests as cffi
-s = cffi.Session(impersonate='chrome')
-s.get('https://www.woolworths.com.au/', timeout=20)
-tot = nz = 0
-for term in ['tim tam', 'chips', 'ice cream', 'chocolate', 'coffee', 'yoghurt']:
-    body = {'Filters': [], 'IsSpecial': False, 'Location': f'/shop/search/products?searchTerm={term}', 'PageNumber': 1,
-            'PageSize': 36, 'SearchTerm': term, 'SortType': 'TraderRelevance'}
-    r = s.post('https://www.woolworths.com.au/apis/ui/Search/products', json=body, timeout=20)
-    try: d = r.json()
-    except Exception: print(term, r.status_code); continue
-    for b in d.get('Products') or []:
-        for p in b.get('Products') or []:
-            tot += 1
-            rt = p.get('Rating') or {}
-            if rt.get('RatingCount'):
-                nz += 1; print('W', p.get('Name'), rt.get('Average'), rt.get('RatingCount'))
-print('woolies rated', nz, 'of', tot)
-c = cffi.Session(impersonate='chrome')
-for url in ['https://www.coles.com.au/product/twisties-tangy-pickle-140g-1000195',
-            'https://www.coles.com.au/product/arnott\'s-tim-tam-original-chocolate-biscuits-200g-2994076']:
-    r = c.get(url, timeout=20)
-    t = r.text or ''
-    print('coles page', r.status_code, len(t))
-    for m in re.finditer(r'.{80}(?:rating|review|bazaarvoice|bvseo).{120}', t, re.I):
-        print('  ', m.group(0)[:200]); 
-    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', t, re.S)
-    if m:
-        txt = m.group(1)
-        for k in re.findall(r'"([a-zA-Z]*(?:[Rr]ating|[Rr]eview)[a-zA-Z]*)"\s*:\s*([^,}]{0,40})', txt)[:20]: print('  key', k)
-for url in ['https://www.reddit.com/r/AussieFrugal/search.json?q=coles+tasty&restrict_sr=1&limit=5',
-            'https://www.reddit.com/r/australia/.rss', 'https://www.productreview.com.au/c/chocolate']:
+"""Probe 3: Canstar Blue grocery ratings pages (temporary)"""
+import re, os, urllib.request
+os.makedirs('out', exist_ok=True)
+UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36'
+def get(u):
+    req = urllib.request.Request(u, headers={'User-Agent': UA})
+    with urllib.request.urlopen(req, timeout=30) as r: return r.status, r.read().decode('utf-8', 'replace')
+st, t = get('https://www.canstarblue.com.au/robots.txt'); print(st); print(t[:1500])
+for slug in ['chips', 'chocolate-blocks', 'ice-cream-tubs', 'biscuits-cookies']:
     try:
-        r = c.get(url, timeout=20); print(url, r.status_code, (r.text or '')[:150].replace('\n', ' '))
-    except Exception as e: print(url, e)
+        st, t = get(f'https://www.canstarblue.com.au/groceries/{slug}/')
+        open(f'out/{slug}.html', 'w').write(t)
+        print('=====', slug, st, len(t))
+        for m in re.finditer(r'.{0,200}(?:Taste|Overall [Ss]atisfaction).{0,300}', t):
+            print('  ', re.sub(r'\s+', ' ', m.group(0))[:500]); 
+    except Exception as e: print(slug, e)
+st, t = get('https://www.canstarblue.com.au/groceries/')
+links = sorted(set(re.findall(r'href="(https://www\.canstarblue\.com\.au/groceries/[a-z0-9-]+/?)"', t)))
+print('grocery links', len(links)); print('\n'.join(links))
