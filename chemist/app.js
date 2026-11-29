@@ -204,6 +204,7 @@ function texts() {
   document.querySelectorAll('[data-i18n-ph]').forEach((el) => { el.placeholder = t[el.dataset.i18nPh]; });
   document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('is-active', b.dataset.lang === lang));
   $('langSelect').value = lang;
+  $('langPillText').textContent = { zh: '中文', en: 'EN', ja: '日本語', ko: '한국어' }[lang] || lang;
   $('themeBtn').setAttribute('aria-label', t.dark);
   const hot = $('hot');
   hot.querySelectorAll('button').forEach((b) => b.remove());
@@ -310,6 +311,5 @@ document.querySelector('.seg').addEventListener('click', (e) => { const b = e.ta
 $('chips').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (b) { state.dept = b.dataset.dept; state.shown = PAGE; render(); } });
 $('more').addEventListener('click', () => { state.shown += PAGE; render(); });
 $('empty').addEventListener('click', (e) => { if (e.target.id === 'toAll') setScope('all'); });
-document.querySelector('.lang-group').addEventListener('click', (e) => { const b = e.target.closest('.lang-btn'); if (b) setLang(b.dataset.lang); });
 $('langSelect').addEventListener('change', (e) => setLang(e.target.value));
 main();
