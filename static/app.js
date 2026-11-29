@@ -2442,7 +2442,7 @@ async function loadSpecials() {
                     emptyTitle.textContent = currentLang === 'zh' ? '下週特價型錄尚未公布' : (currentLang === 'ja' ? '来週のチラシはまだ公開されていません' : (currentLang === 'ko' ? '다음 주 세일 카탈로그가 아직 공개되지 않았습니다' : 'Next Week Specials Not Released Yet'));
                 }
                 if (emptySub) {
-                    emptySub.textContent = currentLang === 'zh' ? 'Coles 與 Woolworths 每週三更新特價，下週型錄通常於週一或週二公布，請先瀏覽本週特價。' : (currentLang === 'ja' ? '豪州スーパーは通常月曜・火曜に来週のチラシを先行公開します。まずは今週の特売をご覧ください！' : (currentLang === 'ko' ? '호주 대형마트는 보통 월/화요일에 다음 주 카탈로그를 선공개합니다. 이번 주 특가를 먼저 확인하세요!' : 'Supermarkets typically preview next week specials on Mon/Tue. Please check This Week specials for now!'));
+                    emptySub.textContent = currentLang === 'zh' ? 'Coles 與 Woolworths 每週三更新特價，下週型錄通常於週一或週二公布，請先瀏覽本週特價。' : (currentLang === 'ja' ? '豪州スーパーは通常月曜・火曜に来週のチラシを先行公開します。まずは今週の特売をご覧ください。' : (currentLang === 'ko' ? '호주 대형마트는 보통 월/화요일에 다음 주 카탈로그를 선공개합니다. 이번 주 특가를 먼저 확인해 주십시오.' : 'Supermarkets typically preview next week specials on Mon/Tue. Please browse this week’s specials in the meantime.'));
                 }
                 if (emptyAction) emptyAction.classList.remove('hidden');
             } else {
@@ -2453,11 +2453,11 @@ async function loadSpecials() {
                     // 有搜尋字時說清楚：可能這週剛好沒特價，換個說法（中英文都可以）或清除條件
                     const q = (currentSearch || '').trim();
                     emptySub.textContent = q
-                        ? (currentLang === 'zh' ? `「${q}」這週可能剛好沒有特價。可以換個說法試試（中文、英文都可以），或清除全部條件看所有特價。`
-                          : currentLang === 'ja' ? `「${q}」は今週特売がないかもしれません。別の言い方（英語も可）で試すか、条件をすべてクリアしてください。`
-                          : currentLang === 'ko' ? `'${q}'은(는) 이번 주 특가가 없을 수 있습니다. 다른 표현(영어 가능)으로 검색하거나 조건을 모두 지워 보세요.`
-                          : `"${q}" may not be on special this week. Try another word, or clear all filters to see every special.`)
-                        : (currentLang === 'zh' ? '請選擇其他分類或調整搜尋關鍵字' : (currentLang === 'ja' ? '他のカテゴリーを選択するか検索条件を変更してください' : (currentLang === 'ko' ? '다른 카테고리를 선택하거나 검색어를 변경해보세요' : 'Try selecting another category or adjusting your search filters')));
+                        ? (currentLang === 'zh' ? `「${q}」本週可能沒有特價。請嘗試其他關鍵字（可使用中文或英文），或清除所有條件以瀏覽全部特價。`
+                          : currentLang === 'ja' ? `「${q}」は今週特売がない可能性があります。別のキーワード（英語も可）でお試しいただくか、条件をすべてクリアしてください。`
+                          : currentLang === 'ko' ? `'${q}'은(는) 이번 주 특가가 없을 수 있습니다. 다른 검색어(영어 가능)로 검색하시거나 조건을 모두 해제해 주십시오.`
+                          : `"${q}" may not be on special this week. Please try another keyword, or clear all filters to view every special.`)
+                        : (currentLang === 'zh' ? '請選擇其他分類或調整搜尋關鍵字' : (currentLang === 'ja' ? '他のカテゴリーを選択するか検索条件を変更してください' : (currentLang === 'ko' ? '다른 카테고리를 선택하시거나 검색어를 변경해 주십시오' : 'Please select another category or adjust your search')));
                 }
                 if (emptyAction) emptyAction.classList.add('hidden');
                 if (emptyClear) emptyClear.classList.toggle('hidden', !hasActiveChoices());
