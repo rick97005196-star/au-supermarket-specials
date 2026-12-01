@@ -113,11 +113,12 @@
         .tcard-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; padding: 14px 20px 12px 16px; }
         .tcard-head h3 { margin: 0; font-size: 15px; }
         .tcard-head span { font-size: 12px; color: var(--ink-3); }
-        .st-row { display: grid; grid-template-columns: 22px minmax(0, 1fr) minmax(140px, 280px) 104px 96px; grid-template-areas: "rank name spark week chg"; column-gap: 24px; align-items: center; width: 100%; min-height: 62px; padding: 8px 20px 8px 16px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink); font: inherit; font-size: 14px; text-align: right; cursor: pointer; }
+        .st-row { display: grid; grid-template-columns: 22px minmax(0, 1fr) minmax(140px, 260px) 84px 104px 96px; grid-template-areas: "rank name spark today week chg"; column-gap: 24px; align-items: center; width: 100%; min-height: 62px; padding: 8px 20px 8px 16px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink); font: inherit; font-size: 14px; text-align: right; cursor: pointer; }
         .st-row > * { min-width: 0; }
         .st-rank { grid-area: rank; text-align: center; font-size: 12.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
         .st-name { grid-area: name; text-align: left; }
         .st-spark { grid-area: spark; }
+        .c-today { grid-area: today; }
         .c-week { grid-area: week; }
         .c-chg { grid-area: chg; }
         button.st-row:hover { background: var(--surface-2); }
@@ -128,6 +129,7 @@
         .st-head .sort { font: inherit; color: inherit; background: none; border: 0; padding: 2px 4px; margin: -2px -4px; border-radius: 6px; cursor: pointer; white-space: nowrap; }
         .st-head .sort:hover, .st-head .sort.on { color: var(--ink); }
         .st-head .sort.on::after { content: " ↓"; }
+        .st-head .sm { display: none; }
         .st-name b { display: block; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .st-name small { display: block; margin-top: 1px; font-size: 11.5px; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .tagnew { display: inline-block; margin-right: 6px; font-size: 11px; font-weight: 600; font-style: normal; line-height: 17px; padding: 0 5px; border-radius: 6px; background: var(--warn-soft); color: var(--warn); }
@@ -138,17 +140,21 @@
         .st-spark svg { display: block; width: 100%; height: 30px; overflow: visible; }
         .st-spark .ln { fill: none; stroke: var(--bar); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
         .st-spark .ln.old { stroke: var(--ink-3); opacity: .45; stroke-width: 1.5; }
-        .st-spark .ln.flat { stroke: var(--line); opacity: 1; }
         .st-spark .ar { fill: var(--bar); opacity: .16; }
         @media (max-width: 719px) {
-            .st-head { display: none; }
             .tcard-head { padding-right: 14px; }
-            .st-row { grid-template-columns: 18px minmax(0, 1fr) 64px minmax(60px, auto); grid-template-areas: "rank name spark week" "rank name spark chg"; column-gap: 12px; row-gap: 2px; min-height: 66px; padding: 10px 14px; }
-            .c-week { align-self: end; } .c-chg { align-self: start; }
-            .c-week b { font-size: 16px; }
+            /* fixed widths, so every row's columns line up */
+            .st-row { grid-template-columns: 18px minmax(0, 1fr) 52px 44px 58px; grid-template-areas: "rank name spark today week" "rank name spark . chg"; column-gap: 8px; row-gap: 2px; min-height: 66px; padding: 10px 14px; }
+            .st-head { grid-template-areas: "rank name spark today week"; align-items: end; min-height: 0; padding-top: 0; padding-bottom: 6px; }
+            .st-head .st-spark { visibility: hidden; font-size: 0; }
+            .st-head .c-chg { display: none; }
+            .c-chg .delta { padding: 0 4px; font-size: 11.5px; }
+            .st-head .lg { display: none; } .st-head .sm { display: inline; }
+            .c-today, .c-week { align-self: end; } .c-chg { align-self: start; }
+            .c-today b, .c-week b { font-size: 16px; }
             /* a page inside another site: its page views take the second line instead of an empty change */
             .st-row.inner .c-chg { display: none; }
-            .st-row.inner .c-week { grid-row: 1 / 3; align-self: center; }
+            .st-row.inner .c-today, .st-row.inner .c-week { grid-row: 1 / 3; align-self: center; }
         }
         /* one site's detail */
         .dhead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 12px; margin: 32px 0 14px; scroll-margin-top: 16px; }
@@ -454,7 +460,7 @@
         try { if (regionNames && /^[A-Z]{2}$/.test(k)) return regionNames.of(k); } catch (e) {}
         return k;
     };
-    const SORTS = { week: '近 7 天造訪', chg: '週變化' };
+    const SORTS = { today: '今天造訪', week: '近 7 天造訪', chg: '週變化' };
     const sumDays = (d, from, to, f) => d.slice(from, to).reduce((n, x) => n + (x[f] || 0), 0);
     const parentOf = (s) => s.path ? sites.find(x => x.host === s.host && !x.path && x.code !== 'all') : null;
     // statistics for this row began inside the 30 days (a new page, or Web Analytics switched on later)
@@ -482,7 +488,7 @@
         const vals = d.slice(i0).map(x => x.visits || 0), max = Math.max(0, ...vals);
         if (vals.length < 3) return '';
         const svg = (inner) => `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${inner}</svg>`;
-        if (!max) return svg(`<polyline class="ln flat" points="${(i0 / last * W).toFixed(1)},${H - 1} ${W},${H - 1}"/>`);
+        if (!max) return '';
         const pts = vals.map((v, j) => [+((i0 + j) / last * W).toFixed(2), +(H - 2 - v / max * (H - 4)).toFixed(2)]);
         const cut = Math.max(0, d.length - 7 - i0);       // index in pts where the last 7 days begin
         const line = (a) => a.map(p => p.join(',')).join(' ');
@@ -498,22 +504,24 @@
         const t = s.totals || {}, parent = parentOf(s);
         const sub = parent ? `${parent.name}內頁 · ${s.path}/` : s.host;
         const tag = isNew(s) ? `<i class="tagnew" title="自 ${md(s.since)} 起才開始統計">${md(s.since)} 起</i>` : '';
-        // a page inside another site has almost no 造訪 of its own: show its 7-day page views under the number
-        const views = parent ? `<small>瀏覽 ${fmt(sumDays(s.days || [], 23, 30, 'views'))}</small>` : '';
+        // a page inside another site has almost no 造訪 of its own: show its page views under the numbers
+        const views = (n) => parent ? `<small>瀏覽 ${fmt(n)}</small>` : '';
         return `<button class="st-row${parent ? ' inner' : ''}${!t.month && !t.monthViews ? ' dim' : ''}" data-code="${esc(s.code)}" onclick="pickSite(this.dataset.code, true)">
             <span class="st-rank">${rank}</span>
             <span class="st-name"><b>${esc(s.name)}</b><small>${tag}${esc(sub)}</small></span>
             <span class="st-spark">${spark(s)}</span>
-            <span class="c c-week${t.week ? '' : ' zero'}"><b>${fmt(t.week)}</b>${views}</span>
+            <span class="c c-today${t.today ? '' : ' zero'}"><b>${fmt(t.today)}</b>${views(t.todayViews)}</span>
+            <span class="c c-week${t.week ? '' : ' zero'}"><b>${fmt(t.week)}</b>${views(sumDays(s.days || [], 23, 30, 'views'))}</span>
             <span class="c c-chg">${deltaHTML(weekChange(s))}</span>
         </button>`;
     }
     function renderSiteList() {
         const rest = sites.filter(s => s.code !== 'all').sort((a, b) =>
-            (sortVal(b, sortKey) - sortVal(a, sortKey)) || (b.totals.week - a.totals.week) || (b.totals.month - a.totals.month) || (b.totals.monthViews - a.totals.monthViews));
-        const th = (k, label, cls) => `<span class="${cls}"><button class="sort${sortKey === k ? ' on' : ''}" onclick="setSort('${k}')" title="依${SORTS[k]}排序">${label}</button></span>`;
+            (sortVal(b, sortKey) - sortVal(a, sortKey)) || (b.totals.week - a.totals.week) || (b.totals.today - a.totals.today) || (b.totals.month - a.totals.month) || (b.totals.monthViews - a.totals.monthViews));
+        // label: [long (computer), short (phone)]
+        const th = (k, [lg, sm], cls) => `<span class="${cls}"><button class="sort${sortKey === k ? ' on' : ''}" onclick="setSort('${k}')" title="依${SORTS[k]}排序"><span class="lg">${lg}</span><span class="sm">${sm}</span></button></span>`;
         document.getElementById('siteList').innerHTML =
-            `<div class="st-row st-head"><span class="st-rank">#</span><span class="st-name">網站</span><span class="st-spark">近 30 天走勢</span>${th('week', '近 7 天造訪', 'c-week')}${th('chg', '週變化', 'c-chg')}</div>` +
+            `<div class="st-row st-head"><span class="st-rank">#</span><span class="st-name">網站</span><span class="st-spark">近 30 天走勢</span>${th('today', ['今天造訪', '今天'], 'c-today')}${th('week', ['近 7 天造訪', '7 天'], 'c-week')}${th('chg', ['週變化', '週變化'], 'c-chg')}</div>` +
             rest.map((s, i) => rowHTML(s, i + 1)).join('');
         document.getElementById('sSortNote').textContent = `依${SORTS[sortKey]}排序 · 綠色線段為近 7 天 · 點選可看詳細`;
         document.querySelectorAll('#siteList button.st-row').forEach(b => {
