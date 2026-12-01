@@ -1,25 +1,25 @@
 {
   "current": {
-    "total": 10991,
+    "total": 11089,
     "by_store": {
       "ALDI": 141,
-      "Coles": 3051,
+      "Coles": 3149,
       "Woolworths": 7799
     },
     "by_category": {
       "bakery": 326,
-      "dairy_eggs": 901,
-      "drinks": 1456,
+      "dairy_eggs": 900,
+      "drinks": 1458,
       "frozen": 555,
-      "health_vitamins": 1898,
-      "household": 1012,
-      "liquor": 1164,
+      "health_vitamins": 1918,
+      "household": 1016,
+      "liquor": 1225,
       "meat": 763,
-      "pantry": 2448,
+      "pantry": 2454,
       "pet": 425,
       "produce": 426,
       "seafood": 96,
-      "snacks": 2188
+      "snacks": 2192
     },
     "half_price_count": 2160,
     "date_range": "Wed 2 Dec 2026 - Tue 8 Dec 2026",
@@ -65,15 +65,15 @@
       "ALDI": 2503
     }
   },
-  "last_updated": "2026-12-01 21:59:04",
+  "last_updated": "2026-12-01 22:09:09",
   "base_region": "QLD",
   "regions": {
     "QLD": {
       "current": {
-        "total": 10991,
+        "total": 11089,
         "by_store": {
           "ALDI": 141,
-          "Coles": 3051,
+          "Coles": 3149,
           "Woolworths": 7799
         },
         "half_price_count": 2160,
@@ -106,10 +106,10 @@
     },
     "NSW": {
       "current": {
-        "total": 10992,
+        "total": 11090,
         "by_store": {
           "ALDI": 141,
-          "Coles": 3052,
+          "Coles": 3150,
           "Woolworths": 7799
         },
         "half_price_count": 2160,
@@ -142,10 +142,10 @@
     },
     "ACT": {
       "current": {
-        "total": 10992,
+        "total": 11090,
         "by_store": {
           "ALDI": 141,
-          "Coles": 3052,
+          "Coles": 3150,
           "Woolworths": 7799
         },
         "half_price_count": 2160,
@@ -178,10 +178,10 @@
     },
     "VIC": {
       "current": {
-        "total": 10993,
+        "total": 11091,
         "by_store": {
           "ALDI": 141,
-          "Coles": 3051,
+          "Coles": 3149,
           "Woolworths": 7801
         },
         "half_price_count": 2160,
@@ -214,10 +214,10 @@
     },
     "SA": {
       "current": {
-        "total": 10992,
+        "total": 11090,
         "by_store": {
           "ALDI": 141,
-          "Coles": 3052,
+          "Coles": 3150,
           "Woolworths": 7799
         },
         "half_price_count": 2160,
@@ -250,10 +250,10 @@
     },
     "WA": {
       "current": {
-        "total": 10993,
+        "total": 11091,
         "by_store": {
           "ALDI": 141,
-          "Coles": 3053,
+          "Coles": 3151,
           "Woolworths": 7799
         },
         "half_price_count": 2160,
@@ -286,10 +286,10 @@
     },
     "TAS": {
       "current": {
-        "total": 10988,
+        "total": 11086,
         "by_store": {
           "ALDI": 141,
-          "Coles": 3049,
+          "Coles": 3147,
           "Woolworths": 7798
         },
         "half_price_count": 2157,
@@ -322,10 +322,10 @@
     },
     "NT": {
       "current": {
-        "total": 10992,
+        "total": 11090,
         "by_store": {
           "ALDI": 141,
-          "Coles": 3052,
+          "Coles": 3150,
           "Woolworths": 7799
         },
         "half_price_count": 2159,
@@ -360,5 +360,5 @@
   "next_ranges": [
     "Special Buys 預告 (12/09 - 12/15)"
   ],
-  "data_updated_at": "2026-12-01T21:59:52Z"
+  "data_updated_at": "2026-12-01T22:09:56Z"
 }
