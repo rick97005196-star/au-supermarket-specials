@@ -249623,9 +249623,10 @@
   },
   "De Bortoli Blue Gris 750ml 1 Each": {
     "zh": "De Bortoli Blue Gris 白酒 750毫升",
-    "ja": "De Bortoli Blue Gris 750ml",
-    "ko": "De Bortoli Blue Gris 750ml",
-    "src": "ai"
+    "ja": "De Bortoli Blue Gris 白ワイン 750ml",
+    "ko": "De Bortoli Blue Gris 화이트 와인 750ml",
+    "src": "ai",
+    "qa_tries": 1
   },
   "Gee Up Vodka Mixed Pack Bottle 275ml 10pk 10 Pack": {
     "zh": "Gee Up Vodka 綜合款調酒 275毫升 x 10入",
@@ -249652,10 +249653,11 @@
     "src": "ai"
   },
   "Uno Flip Card Game 1 Pack": {
-    "zh": "Uno Flip 紙牌遊戲",
-    "ja": "Uno Flip カードゲーム",
-    "ko": "Uno Flip 카드 게임",
-    "src": "ai"
+    "zh": "Uno Flip 紙牌遊戲 1入",
+    "ja": "Uno Flip カードゲーム 1個入",
+    "ko": "Uno Flip 카드 게임 1개입",
+    "src": "ai",
+    "qa_tries": 1
   },
   "Somersby Apple Cider Bottle 330ml 24 Pack": {
     "zh": "Somersby 蘋果酒 330毫升 x 24入",
@@ -249697,6 +249699,282 @@
     "zh": "George Wyndham Bin 555 希拉紅酒 750毫升",
     "ja": "George Wyndham Bin 555 シラーズ 750ml",
     "ko": "George Wyndham Bin 555 쉬라즈 750ml",
+    "src": "ai"
+  },
+  "The Crafty Punter Clare Valley Riesling 750ml 1 Each": {
+    "zh": "The Crafty Punter 克萊爾谷麗絲玲白酒 750毫升",
+    "ja": "The Crafty Punter クレア・ヴァレー リースリング 750ml",
+    "ko": "The Crafty Punter 클레어 밸리 리슬링 750ml",
+    "src": "ai"
+  },
+  "GS Large Plain Kalamata 250g": {
+    "zh": "GS 大顆原味卡拉馬塔橄欖 250克",
+    "ja": "GS 大粒 プレーン カラマタオリーブ 250g",
+    "ko": "GS 대형 플레인 칼라마타 올리브 250g",
+    "src": "ai"
+  },
+  "Sour Puss Rtd Mixed Pack Can 330ml 8 Pack": {
+    "zh": "Sour Puss 綜合款調酒罐裝 330毫升 x 8入",
+    "ja": "Sour Puss RTD アソート缶 330ml x 8個入",
+    "ko": "Sour Puss RTD 혼합 캔 330ml x 8개입",
+    "src": "ai"
+  },
+  "Bundaberg Rum Select Vat 700ml 1 Each": {
+    "zh": "Bundaberg Rum Select Vat 蘭姆酒 700毫升",
+    "ja": "Bundaberg Rum Select Vat ラム酒 700ml",
+    "ko": "Bundaberg Rum Select Vat 럼 700ml",
+    "src": "ai"
+  },
+  "Postcards from Italy Organic Pinot Grigio Rose 750ml 1 Each": {
+    "zh": "Postcards from Italy 有機灰皮諾粉紅酒 750毫升",
+    "ja": "Postcards from Italy オーガニック ピノ・グリージョ ロゼ 750ml",
+    "ko": "Postcards from Italy 유기농 피노 그리지오 로제 750ml",
+    "src": "ai"
+  },
+  "Matso's Ginger Beer Bottle 330ml 6 Pack": {
+    "zh": "Matso's 薑汁啤酒瓶裝 330毫升 x 6入",
+    "ja": "Matso's ジンジャービア 瓶 330ml x 6本入",
+    "ko": "Matso's 진저비어 병 330ml x 6개입",
+    "src": "ai"
+  },
+  "Tena Discreet Pants Low Waist Blanc Size L 10 Pack": {
+    "zh": "Tena Discreet 低腰內褲型衛生棉 L號 10入",
+    "ja": "Tena Discreet パンツタイプ ローウエスト Blanc サイズL 10個入",
+    "ko": "Tena Discreet 팬츠형 저허리 Blanc 사이즈 L 10개입",
+    "src": "ai"
+  },
+  "Beresford Mclaren Vale Shiraz 375ml 1 Each": {
+    "zh": "Beresford 麥克拉倫谷希哈紅酒 375毫升",
+    "ja": "Beresford マクラーレン・ヴェイル シラーズ 375ml",
+    "ko": "Beresford 맥라렌 베일 쉬라즈 375ml",
+    "src": "ai"
+  },
+  "Paxton Vale Organics Shiraz 750ml 1 Each": {
+    "zh": "Paxton Vale Organics 有機希哈紅酒 750毫升",
+    "ja": "Paxton Vale Organics オーガニック シラーズ 750ml",
+    "ko": "Paxton Vale Organics 유기농 쉬라즈 750ml",
+    "src": "ai"
+  },
+  "Taylors Estate Grenache 750ml 1 Each": {
+    "zh": "Taylors Estate 格那希紅酒 750毫升",
+    "ja": "Taylors Estate グルナッシュ 750ml",
+    "ko": "Taylors Estate 그르나슈 750ml",
+    "src": "ai"
+  },
+  "Sisters Run Malbec 750ml 1 Each": {
+    "zh": "Sisters Run 馬爾貝克紅酒 750毫升",
+    "ja": "Sisters Run マルベック 750ml",
+    "ko": "Sisters Run 말벡 750ml",
+    "src": "ai"
+  },
+  "James Busby Shiraz 750ml 1 Each": {
+    "zh": "James Busby 希哈紅酒 750毫升",
+    "ja": "James Busby シラーズ 750ml",
+    "ko": "James Busby 쉬라즈 750ml",
+    "src": "ai"
+  },
+  "Yarra Burn Yb Cuvee Nv 750ml 1 Each": {
+    "zh": "Yarra Burn Yb 無年份氣泡酒 750毫升",
+    "ja": "Yarra Burn Yb キュヴェ NV 750ml",
+    "ko": "Yarra Burn Yb 퀴베 NV 750ml",
+    "src": "ai"
+  },
+  "Fat Bastard Malbec 750ml 1 Each": {
+    "zh": "Fat Bastard 馬爾貝克紅酒 750毫升",
+    "ja": "Fat Bastard マルベック 750ml",
+    "ko": "Fat Bastard 말벡 750ml",
+    "src": "ai"
+  },
+  "De Bortoli Premium Varietal Old Tawny 4l 1 Each": {
+    "zh": "De Bortoli Premium Varietal 老托利波特酒 4公升",
+    "ja": "De Bortoli Premium Varietal オールド・トウニー 4L",
+    "ko": "De Bortoli Premium Varietal 올드 토니 4L",
+    "src": "ai"
+  },
+  "Choosy Beggars Sauvignon Blanc Semillon 750ml 1 Each": {
+    "zh": "Choosy Beggars 白蘇維濃榭密雍白酒 750毫升",
+    "ja": "Choosy Beggars ソーヴィニヨン・ブラン セミヨン 750ml",
+    "ko": "Choosy Beggars 소비뇽 블랑 세미용 750ml",
+    "src": "ai"
+  },
+  "McWilliams Hanwood Classic Tawny 750ml 1 Each": {
+    "zh": "McWilliams Hanwood 經典托利波特酒 750毫升",
+    "ja": "McWilliams Hanwood クラシック・トウニー 750ml",
+    "ko": "McWilliams Hanwood 클래식 토니 750ml",
+    "src": "ai"
+  },
+  "Tussock Jumper Tempranillo 750ml 1 Each": {
+    "zh": "Tussock Jumper 田帕尼優紅酒 750毫升",
+    "ja": "Tussock Jumper テンプラニーリョ 750ml",
+    "ko": "Tussock Jumper 템프라니요 750ml",
+    "src": "ai"
+  },
+  "180 Degrees Hazelnut Oat Crackers 150g": {
+    "zh": "180 Degrees 榛果燕麥餅乾 150克",
+    "ja": "180 Degrees ヘーゼルナッツ オーツクラッカー 150g",
+    "ko": "180 Degrees 헤이즐넛 오트 크래커 150g",
+    "src": "ai"
+  },
+  "McGuigan Black Label Mid Strength Red Blend 750ml 1 Each": {
+    "zh": "McGuigan Black Label 中濃度紅酒調配 750毫升",
+    "ja": "McGuigan Black Label ミッドストレングス レッドブレンド 750ml",
+    "ko": "McGuigan Black Label 미드 스트렝스 레드 블렌드 750ml",
+    "src": "ai"
+  },
+  "James Busby Vineyard Series Barossa Valley Shiraz 750ml 1 Each": {
+    "zh": "James Busby Vineyard Series 巴羅莎谷希哈紅酒 750毫升",
+    "ja": "James Busby Vineyard Series バロッサ・ヴァレー シラーズ 750ml",
+    "ko": "James Busby Vineyard Series 바로사 밸리 쉬라즈 750ml",
+    "src": "ai"
+  },
+  "Galliano Black Sambuca 500ml 1 Each": {
+    "zh": "Galliano 黑色珊布卡利口酒 500毫升",
+    "ja": "Galliano ブラック サンブーカ 500ml",
+    "ko": "Galliano 블랙 삼부카 500ml",
+    "src": "ai"
+  },
+  "Maharajah's Choice Turmeric Powder 500g": {
+    "zh": "Maharajah's Choice 薑黃粉 500克",
+    "ja": "Maharajah's Choice ターメリックパウダー 500g",
+    "ko": "Maharajah's Choice 강황 가루 500g",
+    "src": "ai"
+  },
+  "Hot Wheels Monster Trucks 1 24 Assortment 1 each": {
+    "zh": "Hot Wheels 怪獸卡車 1:24 綜合款",
+    "ja": "Hot Wheels モンスター・トラック 1:24 アソート",
+    "ko": "Hot Wheels 몬스터 트럭 1:24 혼합",
+    "src": "ai"
+  },
+  "Durex Intense Regular Condoms 10 Pack": {
+    "zh": "Durex Intense 一般型保險套 10入",
+    "ja": "Durex Intense レギュラー コンドーム 10個入",
+    "ko": "Durex Intense 일반형 콘돔 10개입",
+    "src": "ai"
+  },
+  "Jack Daniels Tennessee Honey Whiskey 700ml 1 Each": {
+    "zh": "Jack Daniels 田納西蜂蜜威士忌 700毫升",
+    "ja": "Jack Daniels テネシーハニーウイスキー 700ml",
+    "ko": "Jack Daniels 테네시 허니 위스키 700ml",
+    "src": "ai"
+  },
+  "The Hero PF Pinot Noir 750ml 1 Each": {
+    "zh": "The Hero PF 黑皮諾紅酒 750毫升",
+    "ja": "The Hero PF ピノ・ノワール 750ml",
+    "ko": "The Hero PF 피노 누아 750ml",
+    "src": "ai"
+  },
+  "Wild Turkey American Honey 1l 1 Each": {
+    "zh": "Wild Turkey 美式蜂蜜利口酒 1公升",
+    "ja": "Wild Turkey アメリカンハニー 1L",
+    "ko": "Wild Turkey 아메리칸 허니 1L",
+    "src": "ai"
+  },
+  "The Ned Marlborough Chardonnay 750ml 1 Each": {
+    "zh": "The Ned 馬爾堡夏多內白酒 750毫升",
+    "ja": "The Ned マールボロ シャルドネ 750ml",
+    "ko": "The Ned 말보로 샤르도네 750ml",
+    "src": "ai"
+  },
+  "Red Bitter Block Can 375ml 30 Pack": {
+    "zh": "Red Bitter 啤酒 375毫升 x 30入",
+    "ja": "Red Bitter ビール 375ml x 30個入",
+    "ko": "Red Bitter 맥주 375ml x 30개입",
+    "src": "ai"
+  },
+  "Hoshi Japanese Gin 700ml 1 Each": {
+    "zh": "Hoshi 日本琴酒 700毫升",
+    "ja": "Hoshi ジャパニーズジン 700ml",
+    "ko": "Hoshi 재패니즈 진 700ml",
+    "src": "ai"
+  },
+  "McGuigan Black Label Merlot 750ml 1 Each": {
+    "zh": "McGuigan Black Label 梅洛紅酒 750毫升",
+    "ja": "McGuigan Black Label メルロー 750ml",
+    "ko": "McGuigan Black Label 메를로 750ml",
+    "src": "ai"
+  },
+  "Frangelico Hazelnut Liqueur 700ml 1 Each": {
+    "zh": "Frangelico 榛果利口酒 700毫升",
+    "ja": "Frangelico ヘーゼルナッツリキュール 700ml",
+    "ko": "Frangelico 헤이즐넛 리큐르 700ml",
+    "src": "ai"
+  },
+  "Zilzie Liv Lighter Rose 750ml 1 Each": {
+    "zh": "Zilzie Liv Lighter 粉紅酒 750毫升",
+    "ja": "Zilzie Liv Lighter ロゼワイン 750ml",
+    "ko": "Zilzie Liv Lighter 로제 와인 750ml",
+    "src": "ai"
+  },
+  "Casa Santos Lima Quinta De Bons Ventos 750ml 1 Each": {
+    "zh": "Casa Santos Lima Quinta De Bons Ventos 紅酒 750毫升",
+    "ja": "Casa Santos Lima Quinta De Bons Ventos 赤ワイン 750ml",
+    "ko": "Casa Santos Lima Quinta De Bons Ventos 레드 와인 750ml",
+    "src": "ai"
+  },
+  "Tussock Jumper Chardonnay 750ml 1 Each": {
+    "zh": "Tussock Jumper 夏多內白酒 750毫升",
+    "ja": "Tussock Jumper シャルドネ 750ml",
+    "ko": "Tussock Jumper 샤르도네 750ml",
+    "src": "ai"
+  },
+  "Pepperjack Sauvignon Blanc 750ml 1 Each": {
+    "zh": "Pepperjack 白蘇維濃白酒 750毫升",
+    "ja": "Pepperjack ソーヴィニヨン・ブラン 750ml",
+    "ko": "Pepperjack 소비뇽 블랑 750ml",
+    "src": "ai"
+  },
+  "Cetaphil Hydrating Foaming Cream Cleanser 236mL": {
+    "zh": "Cetaphil 舒特膚 保濕泡沫潔面乳 236毫升",
+    "ja": "Cetaphil 保湿泡洗顔クリーム 236ml",
+    "ko": "Cetaphil 보습 폼 클렌징 크림 236ml",
+    "src": "ai"
+  },
+  "West Cape Howe Cape To Cape Tempranillo Rose 750ml 1 Each": {
+    "zh": "West Cape Howe Cape To Cape 田帕尼優粉紅酒 750毫升",
+    "ja": "West Cape Howe Cape To Cape テンプラニーリョ ロゼ 750ml",
+    "ko": "West Cape Howe Cape To Cape 템프라니요 로제 750ml",
+    "src": "ai"
+  },
+  "McGuigan Black Label Cabernet Merlot 750ml 1 Each": {
+    "zh": "McGuigan Black Label 卡本內梅洛紅酒 750毫升",
+    "ja": "McGuigan Black Label カベルネ・メルロー 750ml",
+    "ko": "McGuigan Black Label 카베르네 메를로 750ml",
+    "src": "ai"
+  },
+  "Pepperjack Grenache Rose 750ml 1 Each": {
+    "zh": "Pepperjack 格那希粉紅酒 750毫升",
+    "ja": "Pepperjack グルナッシュ ロゼ 750ml",
+    "ko": "Pepperjack 그르나슈 로제 750ml",
+    "src": "ai"
+  },
+  "Yellow Tail Light And Bright Sparkling Cuvee 750ml 1 Each": {
+    "zh": "Yellow Tail 氣泡酒 750毫升",
+    "ja": "Yellow Tail スパークリングワイン 750ml",
+    "ko": "Yellow Tail 스파클링 와인 750ml",
+    "src": "ai"
+  },
+  "Tempus Two Graphite Series Chardonnay 750ml 1 Each": {
+    "zh": "Tempus Two Graphite Series 夏多內白酒 750毫升",
+    "ja": "Tempus Two Graphite Series シャルドネ 750ml",
+    "ko": "Tempus Two Graphite Series 샤르도네 750ml",
+    "src": "ai"
+  },
+  "Tangled Vine Smooth Dry Red Cask 4l 1 Each": {
+    "zh": "Tangled Vine 盒裝紅酒 4公升",
+    "ja": "Tangled Vine ボックスワイン 赤 4L",
+    "ko": "Tangled Vine 박스 와인 레드 4L",
+    "src": "ai"
+  },
+  "Johnnie Walker Black Scotch Whisky Min 50ml 1 Each": {
+    "zh": "Johnnie Walker 黑牌蘇格蘭威士忌迷你瓶 50毫升",
+    "ja": "Johnnie Walker ブラックラベル スコッチウイスキー ミニボトル 50ml",
+    "ko": "Johnnie Walker 블랙라벨 스카치 위스키 미니어처 50ml",
+    "src": "ai"
+  },
+  "Penfolds Max's Shiraz Cabernet 750ml 1 Each": {
+    "zh": "Penfolds Max's 希哈卡本內紅酒 750毫升",
+    "ja": "Penfolds Max's シラーズ・カベルネ 750ml",
+    "ko": "Penfolds Max's 쉬라즈 카베르네 750ml",
     "src": "ai"
   }
 }
