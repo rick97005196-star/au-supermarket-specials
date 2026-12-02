@@ -155,6 +155,50 @@ coles_web._save_memory({'week': coles_web.coles_week_start(), 'cursor': 1, 'page
 got = [it['id'] for it in coles_web.scrape_coles_web_more()]
 check(got == ['10'], f'a product in the Half Price list is not handed over again: {got}')
 
+# --- Wednesday: the website still lists last week's Half Price products (2 Dec 2026) ---
+now = time.time()
+thin = {'listed': 1872, 'pages': 39, 'last_full': now - 2 * 3600, 'items': {str(i): {} for i in range(299)}}
+good = {'listed': 1392, 'pages': 29, 'last_full': now - 2 * 3600, 'items': {str(i): {} for i in range(1331)}}
+check(coles_web.is_thin(thin) and not coles_web.is_thin(good),
+      'a complete read with few products still half price is a stale list; 1,331 of 1,392 is a good one')
+check(not coles_web.is_thin({'pages': 0, 'items': {}}), 'nothing read yet is not a stale list')
+check(coles_web.more_is_stale({'good_since': now - 3600, 'more': {'full_started': now - 20 * 3600, 'last_full': now - 7 * 3600}}),
+      'All specials read before the Half Price list was good is read again')
+check(not coles_web.more_is_stale({'good_since': now - 9 * 3600, 'more': {'full_started': now - 3600, 'last_full': now - 60}}),
+      'All specials read after the Half Price list was good is kept')
+check(not coles_web.more_is_stale({'more': {'last_full': now - 3600}}), 'no good Half Price read yet: nothing to compare')
+
+# a stale complete read is read again after 1 hour, a good one is kept for 6 hours
+coles_web.MEMORY_FILE = os.path.join(tempfile.mkdtemp(), 'coles_web.json')
+coles_web._switching = lambda: False
+calls = []
+real_read, real_curl = coles_web._read_pages, coles_web._has_curl_cffi
+coles_web._has_curl_cffi = lambda: True
+coles_web._read_pages = lambda m, *a: calls.append(1) or (0, 0, 1)
+coles_web._save_memory(dict(thin, week=coles_web.coles_week_start(), cursor=1))
+coles_web.scrape_coles_web_half_price()
+coles_web._save_memory(dict(good, week=coles_web.coles_week_start(), cursor=1))
+coles_web.scrape_coles_web_half_price()
+check(calls == [1], f'stale list read again after 2 h, good list kept: {calls}')
+
+# the first good complete read marks the moment; All specials read before it is read again
+def finish(m, *a):
+    m.update(last_full=time.time(), full_started=now - 600, items={str(i): {} for i in range(1331)}, listed=1392)
+    return 29, 1032, 1
+coles_web._read_pages = finish
+coles_web._save_memory(dict(thin, week=coles_web.coles_week_start(), cursor=1,
+                            more={'cursor': 1, 'pages': 175, 'pages_done': 0, 'last_full': now - 7 * 3600,
+                                  'full_started': now - 13 * 3600, 'items': {'9': {'discount_desc': 'Save $1.00'}}}))
+coles_web.scrape_coles_web_half_price()
+saved = coles_web._load_memory(coles_web.coles_week_start())
+check(saved.get('good_since') == now - 600, f'first good read is remembered: {saved.get("good_since")}')
+calls.clear()
+coles_web._read_pages = lambda m, *a: calls.append(1) or (0, 0, 1)
+with contextlib.redirect_stdout(io.StringIO()):
+    coles_web.scrape_coles_web_more()
+check(calls == [1], 'All specials read during the stale list is read again at once (not 12 hours later)')
+coles_web._read_pages, coles_web._has_curl_cffi = real_read, real_curl
+
 if bad:
     for b in bad:
         print('FAIL', b)
