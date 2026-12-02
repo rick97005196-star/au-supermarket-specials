@@ -147,6 +147,13 @@ def special_to_item(p):
 
 REFRESH_HOURS = 6          # after a complete read, the list is only read again every few hours
 MORE_REFRESH_HOURS = 12    # All specials is 4x longer and changes slowly: read at most twice a day
+# On Wednesday the Coles website keeps listing LAST week's Half Price products for some hours (2 Dec 2026: 39
+# pages listed, only ~300 of them still half price; at noon the list switched to 29 pages, ~1,330 half price).
+# A complete read that finds fewer than THIN_SHARE of the listed products still half price was such a stale
+# list: it is read again after THIN_REFRESH_HOURS instead of 6 hours, and the All specials list (same stale
+# moment) is read again once the Half Price list has had a good complete read.
+THIN_SHARE = 0.6
+THIN_REFRESH_HOURS = 1
 
 _session = []              # ONE browser identity for the whole update, shared by both lists
 
@@ -194,6 +201,9 @@ def _read_pages(mem, url, to_item, time_budget):
         if not sr:
             break                                       # refused / bot check: continue next update
         read += 1
+        if not int(mem.get('pages_done') or 0):
+            mem['pass_started'] = time.time()           # first page of a new complete read
+        mem['listed'] = int(sr.get('noOfResults') or 0) or mem.get('listed') or 0
         mem['pages'] = -(-int(sr.get('noOfResults') or 0) // int(sr.get('pageSize') or 48)) or mem.get('pages') or 1
         # sponsored tiles (adId) sit among the results: they are not in sales order and would shift every position
         for i, p in enumerate([p for p in sr.get('results') or [] if not p.get('adId')]):
@@ -208,9 +218,25 @@ def _read_pages(mem, url, to_item, time_budget):
         mem['cursor'] = page
         if mem['pages_done'] >= mem['pages']:
             mem['last_full'] = time.time()              # every page read at least once: list complete
+            mem['full_started'] = mem.get('pass_started') or mem['last_full']
             mem['pages_done'] = 0
             break
     return read, added, start_page
+
+
+def is_thin(mem):
+    """Half Price list: was the last complete read a stale list (few of the listed products still half price)?"""
+    listed = int(mem.get('listed') or 0) or int(mem.get('pages') or 0) * 48
+    return bool(listed) and len(mem.get('items') or {}) < THIN_SHARE * listed
+
+
+def more_is_stale(mem):
+    """All specials: was its last complete read started before the Half Price list had a good complete read
+    this week (so it may have been read while the website still listed last week's specials)?"""
+    more = mem.get('more') or {}
+    good = float(mem.get('good_since') or 0)
+    done = float(more.get('full_started') or more.get('last_full') or 0)
+    return bool(good and done and done < good)
 
 
 def _has_curl_cffi():
@@ -233,13 +259,21 @@ def scrape_coles_web_half_price(time_budget=None, max_blocked=None):
         return []
     week = coles_week_start()
     mem = _load_memory(week)
-    if mem['items'] and time.time() - float(mem.get('last_full') or 0) < REFRESH_HOURS * 3600:
+    refresh = THIN_REFRESH_HOURS if is_thin(mem) else REFRESH_HOURS
+    if mem['items'] and time.time() - float(mem.get('last_full') or 0) < refresh * 3600:
         print(f"Coles website half price: whole list read {int((time.time() - mem['last_full']) / 60)} min ago - "
               f"using the saved list ({len(mem['items'])} specials)")
         return _with_aisle(mem['items'].values())
     if not _has_curl_cffi():
         return _with_aisle(mem['items'].values())
+    before = mem.get('last_full')
     read, added, start_page = _read_pages(mem, LIST_URL, product_to_item, 600 if time_budget is None else time_budget)
+    if mem.get('last_full') != before:                  # a complete read just ended
+        if is_thin(mem):
+            print(f"::notice::Coles website half price: only {len(mem['items'])} of {mem.get('listed')} listed products"
+                  f" are half price - the website still lists last week's specials; reading again in {THIN_REFRESH_HOURS} h")
+        elif not mem.get('good_since'):
+            mem['good_since'] = mem['full_started']     # first good list this week: All specials is read again
     _save_memory(mem)
     print(f"Coles website half price: read {read} pages this run from page {start_page} (+{added} new), "
           f"{len(mem['items'])} in-store half-price specials remembered for week of {week} "
@@ -257,7 +291,11 @@ def scrape_coles_web_more(time_budget=None):
     week = coles_week_start()
     mem = _load_memory(week)                            # re-read: the Half Price list has just saved it
     more = mem.setdefault('more', {'cursor': 1, 'pages': 0, 'items': {}})
-    if more['items'] and time.time() - float(more.get('last_full') or 0) < MORE_REFRESH_HOURS * 3600:
+    if more_is_stale(mem) and not int(more.get('pages_done') or 0):
+        print("Coles website All specials: last complete read began while the website still listed last week's"
+              " specials - reading it again")
+    if more['items'] and not more_is_stale(mem) and \
+            time.time() - float(more.get('last_full') or 0) < MORE_REFRESH_HOURS * 3600:
         print(f"Coles website All specials: whole list read {int((time.time() - more['last_full']) / 60)} min ago - "
               f"using the saved list ({len(more['items'])} specials)")
     elif _has_curl_cffi():
