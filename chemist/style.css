@@ -176,3 +176,14 @@ html[data-theme="dark"]{--oz-mark:rgba(255,212,92,.38)}
 
 /* 電腦或較寬的畫面：分類、熱門搜尋自動換行全部顯示（滑鼠無法左右滑，藏在右邊的會點不到） */
 @media (min-width:641px),(hover:hover) and (pointer:fine){.chips{flex-wrap:wrap;overflow:visible}.hot{flex-wrap:wrap;overflow:visible;row-gap:6px}}
+
+/* ===== 全站統一語言按鈕（2026-12-06：讓切換語言更明顯）=====
+   黃色底＋地球＋下拉箭頭；手機也顯示地球。各站同一套，改這裡要一起改其他網站。 */
+.lang-pill{background:#FFF4CC!important;border:1.5px solid #E8B52E!important;border-radius:10px!important;color:#3D2E00!important;font-weight:700!important;gap:6px!important;padding:0 10px!important;box-shadow:none!important}
+.lang-pill:hover{background:#FFE9A3!important}
+.lang-pill .lp-g{display:inline-block!important;flex:none;width:17px!important;height:17px!important;color:#A86B00!important}
+html.dark .lang-pill{background:rgba(255,212,92,.14)!important;border-color:rgba(255,212,92,.6)!important;color:#FFE7A3!important}
+html.dark .lang-pill:hover{background:rgba(255,212,92,.24)!important}
+html.dark .lang-pill .lp-g{color:#FFD45C!important}
+.lang-pill::after{content:"";flex:none;width:6px;height:6px;margin:-3px 1px 0 1px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);opacity:.8}
+@media (max-width:430px){.lang-pill::after{display:none}.lang-pill{padding:0 8px!important;gap:5px!important}}

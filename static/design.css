@@ -1725,3 +1725,14 @@ html:root.dark .p-flag { background: rgba(32,33,37,.92); color: #E9E5DC; }
 .brand-link [data-i18n="app_subtitle"] { white-space: normal; overflow: visible; text-overflow: clip; }
 /* 商品名稱折行時兩行差不多長，不會只剩「80克」一兩個字掉到下一行 */
 .p-title { text-wrap: balance; }
+
+/* ===== 全站統一語言按鈕（2026-12-06：讓切換語言更明顯）=====
+   黃色底＋地球＋下拉箭頭；手機也顯示地球。各站同一套，改這裡要一起改其他網站。 */
+.header-actions .lang-pill{background:#FFF4CC!important;border:1.5px solid #E8B52E!important;border-radius:10px!important;color:#3D2E00!important;font-weight:700!important;gap:6px!important;padding:0 10px!important;box-shadow:none!important}
+.header-actions .lang-pill:hover{background:#FFE9A3!important}
+.header-actions .lang-pill .fa-globe{display:inline-block!important;flex:none;width:17px!important;height:17px!important;color:#A86B00!important}
+html.dark .header-actions .lang-pill{background:rgba(255,212,92,.14)!important;border-color:rgba(255,212,92,.6)!important;color:#FFE7A3!important}
+html.dark .header-actions .lang-pill:hover{background:rgba(255,212,92,.24)!important}
+html.dark .header-actions .lang-pill .fa-globe{color:#FFD45C!important}
+.header-actions .lang-pill::after{content:"";flex:none;width:6px;height:6px;margin:-3px 1px 0 1px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);opacity:.8}
+@media (max-width:430px){.header-actions .lang-pill::after{display:none}.header-actions .lang-pill{padding:0 8px!important;gap:5px!important}}
