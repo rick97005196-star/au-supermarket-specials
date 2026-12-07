@@ -3008,6 +3008,7 @@ function createProductCardElement(item) {
     // 同款不同包裝: the cheapest way to buy this drink per can / bottle this week (single, pack, any store)
     const packHtml = _sg ? sizeLine(item) : packLine(item);
     const packCheaperElsewhere = !!packHtml && !(_sg ? _sg.isBest : (_pg || {}).isBest);
+    if (_sg && _sg.isBest && !isGroupBest && !isVariantBest) card.classList.add('is-size-best');
     if (packCheaperElsewhere) { isCheapest = false; compareIsGood = false; }     // a pack elsewhere is cheaper per can
     const cartPayload = {
         id: item.id,
@@ -3050,7 +3051,8 @@ function createProductCardElement(item) {
                 <span class="p-flag"><i class="fa-solid fa-star text-[8px]"></i>${t('popular_badge')}</span>
             ` : ''}
             ${isGroupBest ? `<span class="p-best-ribbon"><i class="fa-solid fa-crown"></i>${t('cheapest_badge')}</span>`
-                : isVariantBest ? `<span class="p-best-ribbon is-flavour"><i class="fa-solid fa-tag"></i>${t('variant_cheapest')}</span>` : ''}
+                : isVariantBest ? `<span class="p-best-ribbon is-flavour"><i class="fa-solid fa-tag"></i>${t('variant_cheapest')}</span>`
+                : (_sg && _sg.isBest) ? `<span class="p-best-ribbon"><i class="fa-solid fa-trophy"></i>${t('sz_ribbon')}</span>` : ''}
             <button type="button" class="p-fav" data-fav-key="${escAttr(favProductKey(item))}" aria-pressed="false"><i class="fa-regular fa-heart"></i></button>
             <img
                 class="p-img"
@@ -3238,17 +3240,29 @@ function sizeLabelOf(it) {
     const w = t(s.can ? 'sz_can' : 'sz_btl') + (currentLang === 'en' && s.n > 1 ? 's' : '');
     return s.n > 1 ? t('sz_pack', { size, n: s.n, w }) : t('sz_one', { size, w });
 }
+// the cheapest way to buy this flavour, as plain words: "Coles／Woolworths" + "1.25L 單瓶"
+function sizeBestOf(sg) {
+    const label = sizeLabelOf(sg.best);
+    // the same size at the same price at two stores: name both, so nobody drives to the other one for nothing
+    const stores = [...new Set(sg.rows.filter(x => sizeInfoOf(x).per100 - sg.low < 0.005 && sizeLabelOf(x) === label)
+        .map(x => storeLabel(x.store)))].join(currentLang === 'en' || currentLang === 'ko' ? ' / ' : '／');
+    return { label, stores };
+}
+// 同款不同容量 on the card, made to stand out (2026-12-07: "I don't know cans from bottles, just tell me which to buy"):
+// the cheapest card says so in a gold box; every other card names, in big letters, the pack to buy instead
 function sizeLine(item) {
     const sg = sizeGroupOf(item);
     if (!sg) return '';
     const n = new Set(sg.rows.map(x => `${sizeInfoOf(x).n}x${sizeInfoOf(x).ml}`)).size;
-    if (sg.isBest) return `<div class="p-pack is-best"><i class="fa-solid fa-check"></i>${t('sz_best', { n })}</div>`;
-    // the same size at the same price at two stores: name both, so nobody drives to the other one for nothing
-    const bestLabel = sizeLabelOf(sg.best);
-    const stores = [...new Set(sg.rows.filter(x => sizeInfoOf(x).per100 - sg.low < 0.005 && sizeLabelOf(x) === bestLabel)
-        .map(x => storeLabel(x.store)))].join(currentLang === 'en' || currentLang === 'ko' ? ' / ' : '／');
-    const where = `<span class="nw">${escHTML(stores)}</span> <span class="nw">${escHTML(bestLabel)}</span>`;
-    return `<div class="p-pack is-dearer"><i class="fa-solid fa-circle-info"></i>${t('sz_other', { where, price: `<b class="num">$${sg.low.toFixed(2)}</b>`, diff: `<b class="num d">$${(sg.me.per100 - sg.low).toFixed(2)}</b>` })}</div>`;
+    if (sg.isBest) {
+        return `<div class="p-size is-best"><div class="p-size-k"><i class="fa-solid fa-trophy"></i>${t('sz_best_head')}</div>`
+            + `<div class="p-size-sub">${t('sz_best', { n })}</div></div>`;
+    }
+    const b = sizeBestOf(sg);
+    const pct = Math.round((sg.me.per100 - sg.low) / sg.me.per100 * 100);
+    return `<div class="p-size is-dearer"><div class="p-size-k"><i class="fa-solid fa-hand-point-right"></i>${t('sz_buy_head')}</div>`
+        + `<div class="p-size-v">${escHTML(b.label)}</div>`
+        + `<div class="p-size-sub"><span class="nw">${escHTML(b.stores)}</span> · ${t('sz_cheaper', { price: `<b class="num">$${sg.low.toFixed(2)}</b>`, pct: `<b class="num">${pct}%</b>` })}</div></div>`;
 }
 // in the product window: every size of this drink this week, cheapest per 100 mL first
 function renderSizeCompare(item) {
@@ -3257,6 +3271,11 @@ function renderSizeCompare(item) {
     if (!box || !list) return;
     const sg = sizeGroupOf(item);
     if (!sg) { box.classList.add('hidden'); list.innerHTML = ''; return; }
+    const sb = sizeBestOf(sg);
+    const head = document.getElementById('modalSizeBest');
+    if (head) head.innerHTML = `<div class="p-size-k"><i class="fa-solid fa-trophy"></i>${t('sz_best_head')}</div>`
+        + `<div class="p-size-v">${escHTML(sb.label)}</div>`
+        + `<div class="p-size-sub"><span class="nw">${escHTML(sb.stores)}</span> · <b class="num">$${sg.low.toFixed(2)}</b>/100mL</div>`;
     list.innerHTML = sg.rows.map((it, i) => {
         const s = sizeInfoOf(it), isThis = it === item;
         const pd = String(it.price_display || '').replace(/\s+/g, ' ').trim();

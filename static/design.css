@@ -1737,3 +1737,19 @@ html.dark .header-actions .lang-pill:hover{background:rgba(255,212,92,.24)!impor
 html.dark .header-actions .lang-pill .fa-globe{color:#FFD45C!important}
 .header-actions .lang-pill::after{content:"";flex:none;width:6px;height:6px;margin:-3px 1px 0 1px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);opacity:.8}
 @media (max-width:430px){.header-actions .lang-pill::after{display:none}.header-actions .lang-pill{padding:0 8px!important;gap:5px!important}}
+
+/* 同款不同容量: which pack of this flavour to buy, made easy to spot (2026-12-07) */
+html:root .p-notes .p-size, .p-size { margin: 2px 0 1px; padding: 7px 9px; border-radius: 10px; line-height: 1.35;
+    background: var(--best-soft); border: 1px solid color-mix(in srgb, var(--best) 45%, transparent); color: var(--ink); }
+.p-size .p-size-k { font-size: 12px; font-weight: 700; color: color-mix(in srgb, var(--best) 70%, var(--ink)); }
+html.dark .p-size .p-size-k { color: var(--best); }
+.p-size .p-size-k i { font-size: 11px; margin-right: 4px; width: auto; vertical-align: 0; }
+.p-size .p-size-v { font-size: 15px; font-weight: 800; color: var(--ink); margin-top: 1px; }
+.p-size .p-size-sub { font-size: 12px; color: var(--ink-2); margin-top: 1px; }
+.p-size .p-size-sub b { color: var(--ink); font-weight: 700; }
+.p-size .nw { white-space: nowrap; }
+.p-size.is-best { border: 2px solid var(--best); }
+.p-size.is-best .p-size-k { font-size: 13px; }
+.p-size.is-modal { padding: 10px 12px; }
+.p-size.is-modal .p-size-v { font-size: 18px; }
+html:root .p-card.is-size-best { border-color: var(--best); box-shadow: 0 0 0 2px var(--best), var(--shadow-sm); }
