@@ -258998,10 +258998,11 @@
     "src": "ai"
   },
   "Bundaberg Brewed Drink Ginger Beer Diet 4x375ml 1.5L": {
-    "zh": "Bundaberg 零卡薑汁汽水 375毫升 x 4入",
-    "ja": "Bundaberg ジンジャービア ダイエット 375ml x 4本入",
-    "ko": "Bundaberg 진저비어 다이어트 375ml x 4개입",
-    "src": "ai"
+    "zh": "Bundaberg 健怡薑汁汽水 375毫升 x 4入（1.5公升）",
+    "ja": "Bundaberg ジンジャービア ダイエット 375ml x 4本入（1.5L）",
+    "ko": "Bundaberg 진저비어 다이어트 375ml x 4개입（1.5L）",
+    "src": "ai",
+    "qa_tries": 1
   },
   "Golden Days Gluten Free Original Sesame Snaps 3 Pack 120g": {
     "zh": "Golden Days 無麩質經典芝麻脆餅 120克（3入）",
@@ -259046,9 +259047,58 @@
     "src": "ai"
   },
   "Coles Stacker Beef Burger 6 Pack 500g": {
-    "zh": "Coles 漢堡肉排 500克（6入）",
-    "ja": "Coles スタッカービーフバーガー 500g（6個入）",
-    "ko": "Coles 스태커 비프 버거 500g（6개입）",
+    "zh": "Coles 牛肉漢堡排 500克（6入）",
+    "ja": "Coles ビーフバーガー 500g（6個入）",
+    "ko": "Coles 비프 버거 500g（6개입）",
+    "src": "ai",
+    "qa_tries": 1
+  },
+  "Nice Rice Australian Jasmine Rice 1Kg": {
+    "zh": "Nice Rice 澳洲茉莉香米 1公斤",
+    "ja": "Nice Rice オーストラリア産ジャスミンライス 1kg",
+    "ko": "Nice Rice 호주산 자스민 라이스 1kg",
+    "src": "ai"
+  },
+  "Warburtons Gluten Free Super Soft Sliced White Rolls 4 Pack 232g": {
+    "zh": "Warburtons 無麩質柔軟白麵包捲 232克（4入）",
+    "ja": "Warburtons グルテンフリー ソフト白ロールパン 232g（4個入）",
+    "ko": "Warburtons 글루텐 프리 소프트 화이트 롤 232g（4개입）",
+    "src": "ai"
+  },
+  "Coles Australian Roasted & Salted Pistachios 750g": {
+    "zh": "Coles 澳洲烘焙鹽味開心果 750克",
+    "ja": "Coles オーストラリア産ロースト＆ソルトピスタチオ 750g",
+    "ko": "Coles 호주산 로스트 & 솔트 피스타치오 750g",
+    "src": "ai"
+  },
+  "Coles Bakery Coconut Drops 12 Pack": {
+    "zh": "Coles Bakery 椰子餅乾 12入",
+    "ja": "Coles Bakery ココナッツドロップ 12個入",
+    "ko": "Coles Bakery 코코넛 드롭 12개입",
+    "src": "ai"
+  },
+  "Kan Yen Jan Pork Sausage 127g": {
+    "zh": "Kan Yen Jan 豬肉香腸 127克",
+    "ja": "Kan Yen Jan ポークソーセージ 127g",
+    "ko": "Kan Yen Jan 돼지고기 소시지 127g",
+    "src": "ai"
+  },
+  "Campbell's V8 Healthy Apple Juice 1.25L": {
+    "zh": "Campbell's V8 健康蘋果汁 1.25公升",
+    "ja": "Campbell's V8 ヘルシーアップルジュース 1.25L",
+    "ko": "Campbell's V8 헬시 애플 주스 1.25L",
+    "src": "ai"
+  },
+  "Campbell's V8 Tropical Juice 1.25L": {
+    "zh": "Campbell's V8 熱帶水果汁 1.25公升",
+    "ja": "Campbell's V8 トロピカルジュース 1.25L",
+    "ko": "Campbell's V8 트로피칼 주스 1.25L",
+    "src": "ai"
+  },
+  "Coles Finest Cantuccini Toscani Igp With Almond 180g": {
+    "zh": "Coles Finest 義大利杏仁脆餅 180克",
+    "ja": "Coles Finest カントゥッチーニ・トスカーニ IGP アーモンド入り 180g",
+    "ko": "Coles Finest 칸투치니 토스카니 IGP 아몬드 180g",
     "src": "ai"
   }
 }
