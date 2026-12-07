@@ -154,6 +154,13 @@ MORE_REFRESH_HOURS = 12    # All specials is 4x longer and changes slowly: read 
 # moment) is read again once the Half Price list has had a good complete read.
 THIN_SHARE = 0.6
 THIN_REFRESH_HOURS = 1
+# GitHub's servers get only ~5 Coles pages per update before the bot check. Re-reading the 29-page Half Price
+# list every 6 hours used ALL of them (6 updates per read, 4 reads a day), so the 149-page All specials list stopped
+# at page 33 for days (Dec 2026: Coles 4,300 specials instead of ~5,700). Now, once the Half Price list had a good
+# complete read this week, the All specials list goes first until it is complete; it also carries the half price
+# products (the All specials list includes them), so those stay up to date too. Half Price alone is read again
+# only after GOOD_REFRESH_HOURS, and only while All specials is not half way through.
+GOOD_REFRESH_HOURS = 24
 
 _session = []              # ONE browser identity for the whole update, shared by both lists
 
@@ -239,6 +246,15 @@ def more_is_stale(mem):
     return bool(good and done and done < good)
 
 
+def more_pending(mem):
+    """All specials: has it not yet had a complete read that began after this week's good Half Price read,
+    or is it half way through a read?"""
+    more = mem.get('more') or {}
+    good = float(mem.get('good_since') or 0)
+    done = float(more.get('full_started') or more.get('last_full') or 0)
+    return bool(good) and (done < good or bool(int(more.get('pages_done') or 0)))
+
+
 def _has_curl_cffi():
     try:
         import curl_cffi  # noqa: F401
@@ -259,7 +275,12 @@ def scrape_coles_web_half_price(time_budget=None, max_blocked=None):
         return []
     week = coles_week_start()
     mem = _load_memory(week)
-    refresh = THIN_REFRESH_HOURS if is_thin(mem) else REFRESH_HOURS
+    refresh = THIN_REFRESH_HOURS if is_thin(mem) else GOOD_REFRESH_HOURS if mem.get('good_since') else REFRESH_HOURS
+    if mem['items'] and mem.get('good_since') and not is_thin(mem) and not int(mem.get('pages_done') or 0) \
+            and more_pending(mem):
+        print(f"Coles website half price: good list this week ({len(mem['items'])} specials) - the All specials list"
+              f" is read first until it is complete")
+        return _with_aisle(mem['items'].values())
     if mem['items'] and time.time() - float(mem.get('last_full') or 0) < refresh * 3600:
         print(f"Coles website half price: whole list read {int((time.time() - mem['last_full']) / 60)} min ago - "
               f"using the saved list ({len(mem['items'])} specials)")
@@ -299,7 +320,13 @@ def scrape_coles_web_more(time_budget=None):
         print(f"Coles website All specials: whole list read {int((time.time() - more['last_full']) / 60)} min ago - "
               f"using the saved list ({len(more['items'])} specials)")
     elif _has_curl_cffi():
-        read, added, start_page = _read_pages(more, MORE_URL, special_to_item, 600 if time_budget is None else time_budget)
+        def to_item(p):
+            half = product_to_item(p)
+            if half and mem.get('good_since'):
+                mem['items'][half['id']] = dict(half, rank=mem['items'].get(half['id'], {}).get('rank', 0))
+                return None                             # half price products stay in the Half Price list
+            return special_to_item(p)
+        read, added, start_page = _read_pages(more, MORE_URL, to_item, 600 if time_budget is None else time_budget)
         _save_memory(mem)
         multi = sum(' for $' in it['discount_desc'] for it in more['items'].values())
         plain = sum(it['discount_desc'] == SPECIAL_DESC for it in more['items'].values())

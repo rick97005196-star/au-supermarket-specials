@@ -213,7 +213,7 @@ const TAG_OVERRIDES = [
     { tag: 'produce', cats: ['pantry'], inc: /\b(loose\s*sweet\s*corn|baby\s*beetroot\s*\d+\s*g\s*pack|fresh\s*baby\s*beetroot)\b/i },
     { tag: 'sub_frozen', cats: ['household', 'pantry'], inc: /\b(footy\s*box|pigs\s*in\s*(?:a\s*)?blankets?|kransky\s*bites|party\s*pies)\b/i },
     { tag: 'sub_quickmeals', cats: ['household'], inc: /\b(falafel)\b/i },
-    { tag: 'meat', cats: ['household'], inc: /\b(grazing\s*platter)\b/i },
+    { tag: 'meat', cats: ['household', 'dairy_eggs'], inc: /\b(grazing\s*platter)\b/i },
     { tag: 'sub_quickmeals', cats: ['meat', 'bakery'], inc: /\bsandwich(?:es)?\b/i, exc: /\b(ice\s*cream|biscuits?|bread|loaf|thins|wraps?|white|wholemeal|grain|\d{3,}\s*g)\b/i },
     { tag: 'bakery', cats: ['frozen', 'dairy_eggs'], inc: /\bfrom\s*the\s*bakery\b/i },
     { tag: 'meat', cats: ['household', 'frozen', 'pantry', 'dairy_eggs'],

@@ -197,6 +197,46 @@ coles_web._read_pages = lambda m, *a: calls.append(1) or (0, 0, 1)
 with contextlib.redirect_stdout(io.StringIO()):
     coles_web.scrape_coles_web_more()
 check(calls == [1], 'All specials read during the stale list is read again at once (not 12 hours later)')
+
+# --- Dec 2026: re-reading Half Price every 6 hours used all ~5 pages each update allows, so All specials stopped at
+# page 33 of 149. After a good Half Price read, All specials goes first until complete. ---
+calls.clear()
+coles_web._read_pages = lambda m, *a: calls.append(m.get('listed')) or (0, 0, 1)
+half_old = dict(good, week=coles_web.coles_week_start(), cursor=1, good_since=now - 4 * 86400, last_full=now - 30 * 3600)
+coles_web._save_memory(dict(half_old, more={'cursor': 33, 'pages': 149, 'pages_done': 32, 'listed': 7125,
+                                            'full_started': now - 5 * 86400, 'items': {}}))
+with contextlib.redirect_stdout(io.StringIO()):
+    coles_web.scrape_coles_web_half_price()
+    coles_web.scrape_coles_web_more()
+check(calls == [7125], f'All specials half way through: Half Price waits, All specials is read: {calls}')
+check(coles_web.more_pending({'good_since': now - 3600, 'more': {'last_full': now - 7 * 3600}}),
+      'All specials not read since the good Half Price read is pending')
+check(not coles_web.more_pending({'good_since': now - 9 * 3600, 'more': {'full_started': now - 3600, 'pages_done': 0}}),
+      'All specials complete after the good read is not pending')
+calls.clear()
+coles_web._save_memory(dict(half_old, more={'cursor': 1, 'pages': 149, 'pages_done': 0, 'listed': 7125,
+                                            'full_started': now - 3 * 3600, 'last_full': now - 3600, 'items': {'9': {}}}))
+with contextlib.redirect_stdout(io.StringIO()):
+    coles_web.scrape_coles_web_half_price()
+    coles_web.scrape_coles_web_more()
+check(calls == [1392], f'All specials complete: Half Price (read 30 h ago) is read again, All specials waits: {calls}')
+calls.clear()
+coles_web._save_memory(dict(half_old, last_full=now - 7 * 3600, more={'cursor': 1, 'pages': 149, 'pages_done': 0,
+                       'full_started': now - 3 * 3600, 'last_full': now - 3600, 'items': {'9': {}}}))
+with contextlib.redirect_stdout(io.StringIO()):
+    coles_web.scrape_coles_web_half_price()
+check(calls == [], f'a good Half Price list is kept for 24 hours, not 6: {calls}')
+# the All specials read also keeps the half price products up to date
+coles_web._read_pages = real_read
+answers[:] = [{'noOfResults': 2, 'pageSize': 48, 'results': [product(40, 3, 6), product(41, 6, 10)]}]
+coles_web._save_memory({'week': coles_web.coles_week_start(), 'cursor': 1, 'pages': 1, 'good_since': now - 3600,
+                        'last_full': now - 3600, 'items': {},
+                        'more': {'cursor': 1, 'pages': 1, 'pages_done': 0, 'items': {}}})
+with contextlib.redirect_stdout(io.StringIO()):
+    got = [it['id'] for it in coles_web.scrape_coles_web_more()]
+saved = coles_web._load_memory(coles_web.coles_week_start())
+check(got == ['41'] and list(saved['items']) == ['40'] and saved['items']['40']['discount_desc'] == '1/2 PRICE',
+      f'a half price product met in All specials goes to the Half Price list: {got}, {list(saved["items"])}')
 coles_web._read_pages, coles_web._has_curl_cffi = real_read, real_curl
 
 if bad:
