@@ -3004,7 +3004,7 @@ function createProductCardElement(item) {
     // same-size packs too, so then it replaces the per-can line
     const _sg = sizeGroupOf(item);
     // a dearer pack of the same drink shows only the 「同款買 X 更便宜」 line: one clear message, no extra history
-    const histLine = ((_sg && !_sg.isBest) || (!_sg && _pg && !_pg.isBest)) ? '' : (groupHistLine(item) || priceHistoryLine(item));
+    const histLine = (_sg || (_pg && !_pg.isBest)) ? '' : (groupHistLine(item) || priceHistoryLine(item));
     // 同款不同包裝: the cheapest way to buy this drink per can / bottle this week (single, pack, any store)
     const packHtml = _sg ? sizeLine(item) : packLine(item);
     const packCheaperElsewhere = !!packHtml && !(_sg ? _sg.isBest : (_pg || {}).isBest);
@@ -3254,15 +3254,13 @@ function sizeLine(item) {
     const sg = sizeGroupOf(item);
     if (!sg) return '';
     const n = new Set(sg.rows.map(x => `${sizeInfoOf(x).n}x${sizeInfoOf(x).ml}`)).size;
-    if (sg.isBest) {
-        return `<div class="p-size is-best"><div class="p-size-k"><i class="fa-solid fa-trophy"></i>${t('sz_best_head')}</div>`
-            + `<div class="p-size-sub">${t('sz_best', { n })}</div></div>`;
-    }
+    // the cheapest pack already has the gold ribbon and frame: one quiet line is enough
+    if (sg.isBest) return `<div class="p-pack is-best"><i class="fa-solid fa-check"></i>${t('sz_best', { n })}</div>`;
+    // every other pack: one calm tip naming the pack to buy instead (not a loud box on every card)
     const b = sizeBestOf(sg);
     const pct = Math.round((sg.me.per100 - sg.low) / sg.me.per100 * 100);
-    return `<div class="p-size is-dearer"><div class="p-size-k"><i class="fa-solid fa-hand-point-right"></i>${t('sz_buy_head')}</div>`
-        + `<div class="p-size-v">${escHTML(b.label)}</div>`
-        + `<div class="p-size-sub"><span class="nw">${escHTML(b.stores)}</span> · ${t('sz_cheaper', { price: `<b class="num">$${sg.low.toFixed(2)}</b>`, pct: `<b class="num">${pct}%</b>` })}</div></div>`;
+    return `<div class="p-size-tip"><div class="p-size-tip-v">${t('sz_tip', { pack: `<b class="nw">${escHTML(b.label)}</b>` })}</div>`
+        + `<div class="p-size-tip-sub"><span class="nw">${escHTML(b.stores)}</span> · ${t('sz_tip_pct', { pct: `<b class="num">${pct}%</b>` })}</div></div>`;
 }
 // in the product window: every size of this drink this week, cheapest per 100 mL first
 function renderSizeCompare(item) {
