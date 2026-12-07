@@ -3,6 +3,12 @@
 網址：https://au-supermarket-specials.pages.dev ｜ GitHub：au-supermarket-specials
 （本機「252 超市」資料夾是刻意保留的舊版，最新版以 GitHub 為準）
 
+## 2026-12-07 Claude 的改善自動合併上線
+| 改了什麼 | 為什麼 | 版本 |
+|---|---|---|
+| 新增 .github/workflows/claude-auto-merge.yml：Claude 開的 PR（claude/ 開頭分支）等其他檢查都通過後自動合併（squash），合併後自動啟動原本「推送到 main 就上架」的 workflow，並刪掉用完的分支。其他 PR 不受影響；不想自動合併時，在 PR 加標籤「不要自動合併」或改成草稿 | 使用者已授權改善做好直接上線，但 Claude 的安全保護會擋住合併，每次都要使用者自己到 GitHub 按 Merge | PR #62 |
+| 限制：檢查沒過、有衝突、或 PR 本身改到 .github/workflows 檔案（GitHub 不讓機器人合併）時不會合併，會在 PR 留言請使用者按 Merge | 安全，不讓有問題的改版上線 | 同上 |
+
 ## 2026-12-07 同款不同容量比價（可樂買哪一種最划算）
 | 改了什麼 | 為什麼 | 版本 |
 |---|---|---|
