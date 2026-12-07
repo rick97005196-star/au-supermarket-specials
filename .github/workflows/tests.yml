@@ -65,6 +65,8 @@ jobs:
         run: python tests/test_price_history.py
       - name: Search words in Chinese / Japanese / Korean (咖哩 = curry)
         run: node tests/test_search_words.cjs
+      - name: Same drink in other sizes per 100 mL (同款不同容量比價)
+        run: node tests/test_size_group.cjs
       - name: Same drink in any pack (同款不同包裝) test
         run: python tests/test_pack_group.py
       - name: Everyday low price test

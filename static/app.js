@@ -3000,11 +3000,14 @@ function createProductCardElement(item) {
     // 同款歷史 only on the card that IS this week's cheapest way to buy the drink (or the only one): on the other
     // cards a green 「這週同款最低 $2.19」 read as if this card cost that; they keep their own history instead
     const _pg = packGroupOf(item);
+    // 同款不同容量: the same flavour in other sizes (bottle, 10 / 24 / 30 cans) per 100 mL; it covers the
+    // same-size packs too, so then it replaces the per-can line
+    const _sg = sizeGroupOf(item);
     // a dearer pack of the same drink shows only the 「同款買 X 更便宜」 line: one clear message, no extra history
-    const histLine = (_pg && !_pg.isBest) ? '' : (groupHistLine(item) || priceHistoryLine(item));
+    const histLine = ((_sg && !_sg.isBest) || (!_sg && _pg && !_pg.isBest)) ? '' : (groupHistLine(item) || priceHistoryLine(item));
     // 同款不同包裝: the cheapest way to buy this drink per can / bottle this week (single, pack, any store)
-    const packHtml = packLine(item);
-    const packCheaperElsewhere = !!packHtml && !(packGroupOf(item) || {}).isBest;
+    const packHtml = _sg ? sizeLine(item) : packLine(item);
+    const packCheaperElsewhere = !!packHtml && !(_sg ? _sg.isBest : (_pg || {}).isBest);
     if (packCheaperElsewhere) { isCheapest = false; compareIsGood = false; }     // a pack elsewhere is cheaper per can
     const cartPayload = {
         id: item.id,
@@ -3167,6 +3170,118 @@ function packLine(item) {
     const how = n > 1 ? t('pack_n', { n }) : t('pack_single', { u });
     const more = sensibleUnitOf(item).value - pg.value;
     return `<div class="p-pack is-dearer"><i class="fa-solid fa-circle-info"></i>${t('pack_other', { u, price: `<b class="num">$${pg.value.toFixed(2)}</b>`, where: `<span class="nw">${storeLabel(pg.best.store)} ${how}</span>`, diff: `<b class="num d">$${more.toFixed(2)}</b>` })}</div>`;
+}
+
+// 同款不同容量 (2026-12-07): the same drink, the same flavour (brand + flavour words + any other number in the name),
+// in every size this week: a 1.25 L bottle, a 600 mL bottle, 10 / 24 / 30 cans... compared per 100 mL, so you can
+// see which one to buy. Strict: a pack is only read from what the name says outright, and a name that agrees with
+// neither the shop's own price per litre nor a clear "24 x 375mL" is left out rather than risk a wrong figure.
+function sizeInfoOf(it) {
+    const _SIZE_NOT = /\b(powder|concentrate|cordial|syrup|tea bags?|capsules|pods|beans|ground|instant|sachets?|jelly|ice blocks?|icy poles?|ice pops?|tablets?|batter|fries|chips|nuts|cask|vinegar|sauce|oil|marinade|dressing|stock|broth)\b/;
+    const _SIZE_SEVERAL = /\bor\b|,|\bassorted\b|\bvarieties\b|\bselected\b|\bmixed\b|\brange\b/i;
+    if (!it || !_DRINK_CATS.has(it.category)) return null;
+    const sig = `${it.price}|${it.price_display}|${it.unit_price}|${it.was_price}|${it.title}`;
+    if (it._sz !== undefined && it._szSig === sig) return it._sz;
+    it._szSig = sig;
+    it._sz = null;
+    const title = String(it.title || '');
+    const tl = title.toLowerCase().replace(/(\d),(\d{3})\b/g, '$1$2');
+    if (_SIZE_NOT.test(tl) || /\d\s*(kg|g)\b/.test(tl) || _SIZE_SEVERAL.test(title)) return null;
+    const p = _drinkPack(tl);
+    const per = _perItemPrice(it);
+    if (!p || !(per > 0) || p.n < 1 || p.n > 60 || p.ml < 100 || p.ml > 3000) return null;
+    // "Multipack Cans 375ml" with no count: how many is unknown
+    if (p.n === 1 && /\b(multi-?pack|multi|pack|pk|cans|bottles|slab|case)\b/.test(tl)) return null;
+    const perL = per / (p.n * p.ml) * 1000;
+    const up = unitPriceOf(it);
+    const ok = r => r > 0.8 && r < 1.25;
+    const r = (up && up.basis === 'L') ? up.value / perL : 1;
+    const explicit = /\d\s*[x×]\s*\d|\d\s*(ml|l|litres?|liters?)\s*[x×]\s*\d/.test(tl);
+    // the shop often prices a pack per ONE can ("24 x 375mL" at $142/L): fine when the name is clear; "6 Pack 1.5L"
+    // could be six 250 mL boxes, so then the shop must agree unless the other reading is impossible (a 94 mL can)
+    const good = ok(r) || (p.n > 1 && ok(r / p.n) && (explicit || p.ml / p.n < 150));
+    if (!good) return null;
+    const key = [brandKeyOf(it, it.category).split('|')[0], variantKeyOf(it), _packNums(title).sort().join(',')].join('|');
+    const can = /\bcans?\b/.test(tl) || ((sensibleUnitOf(it) || {}).basis === 'can');
+    it._sz = { key, n: p.n, ml: p.ml, can, per100: Math.round(perL * 10) / 100 };   // per 100 mL, to the cent
+    return it._sz;
+}
+var _sizeIdx = null;   // var: also usable when the page start-up stops early (tests)
+function sizeGroupOf(it) {
+    const list = (typeof staticSpecials !== 'undefined') ? staticSpecials : null;
+    if (!list || !list.length || !it || it.period !== 'current') return null;
+    const me = sizeInfoOf(it);
+    if (!me) return null;
+    if (!_sizeIdx || _sizeIdx.list !== list || _sizeIdx.n !== list.length) {
+        const groups = new Map();
+        for (const x of list) {
+            if (x.period !== 'current') continue;
+            const s = sizeInfoOf(x);
+            if (!s) continue;
+            if (!groups.has(s.key)) groups.set(s.key, []);
+            groups.get(s.key).push(x);
+        }
+        _sizeIdx = { list, n: list.length, groups };
+    }
+    const g = _sizeIdx.groups.get(me.key);
+    // only one size: the per-can line (同款每罐) already covers it
+    if (!g || !g.includes(it) || new Set(g.map(x => `${sizeInfoOf(x).n}x${sizeInfoOf(x).ml}`)).size < 2) return null;
+    const rows = g.slice().sort((a, b) => sizeInfoOf(a).per100 - sizeInfoOf(b).per100 || _perItemPrice(a) - _perItemPrice(b));
+    const low = sizeInfoOf(rows[0]).per100, high = sizeInfoOf(rows[rows.length - 1]).per100;
+    if (high - low < 0.005) return null;                                     // every size costs the same per 100 mL
+    return { rows, low, best: rows[0], isBest: me.per100 - low < 0.005, me };
+}
+function sizeLabelOf(it) {
+    const s = sizeInfoOf(it);
+    if (!s) return '';
+    const size = s.ml >= 1000 ? `${+(s.ml / 1000).toFixed(2)}L` : `${Math.round(s.ml)}mL`;
+    const w = t(s.can ? 'sz_can' : 'sz_btl') + (currentLang === 'en' && s.n > 1 ? 's' : '');
+    return s.n > 1 ? t('sz_pack', { size, n: s.n, w }) : t('sz_one', { size, w });
+}
+function sizeLine(item) {
+    const sg = sizeGroupOf(item);
+    if (!sg) return '';
+    const n = new Set(sg.rows.map(x => `${sizeInfoOf(x).n}x${sizeInfoOf(x).ml}`)).size;
+    if (sg.isBest) return `<div class="p-pack is-best"><i class="fa-solid fa-check"></i>${t('sz_best', { n })}</div>`;
+    // the same size at the same price at two stores: name both, so nobody drives to the other one for nothing
+    const bestLabel = sizeLabelOf(sg.best);
+    const stores = [...new Set(sg.rows.filter(x => sizeInfoOf(x).per100 - sg.low < 0.005 && sizeLabelOf(x) === bestLabel)
+        .map(x => storeLabel(x.store)))].join(currentLang === 'en' || currentLang === 'ko' ? ' / ' : '／');
+    const where = `<span class="nw">${escHTML(stores)}</span> <span class="nw">${escHTML(bestLabel)}</span>`;
+    return `<div class="p-pack is-dearer"><i class="fa-solid fa-circle-info"></i>${t('sz_other', { where, price: `<b class="num">$${sg.low.toFixed(2)}</b>`, diff: `<b class="num d">$${(sg.me.per100 - sg.low).toFixed(2)}</b>` })}</div>`;
+}
+// in the product window: every size of this drink this week, cheapest per 100 mL first
+function renderSizeCompare(item) {
+    const box = document.getElementById('modalSizeBox');
+    const list = document.getElementById('modalSizeList');
+    if (!box || !list) return;
+    const sg = sizeGroupOf(item);
+    if (!sg) { box.classList.add('hidden'); list.innerHTML = ''; return; }
+    list.innerHTML = sg.rows.map((it, i) => {
+        const s = sizeInfoOf(it), isThis = it === item;
+        const pd = String(it.price_display || '').replace(/\s+/g, ' ').trim();
+        const multi = pd.match(/(\d+)\s*for\s*\$\s*([\d,.]+)/i);
+        const priceTxt = multi ? t('sz_multi', { n: multi[1], price: `$${multi[2]}`, each: `$${_perItemPrice(it).toFixed(2)}` }) : `$${_perItemPrice(it).toFixed(2)}`;
+        const cheapest = s.per100 - sg.low < 0.005;
+        return `
+            <div class="aldi-cmp-row ${isThis ? 'is-this' : ''}" ${isThis ? '' : 'role="button" tabindex="0"'} data-size-i="${i}">
+                <div class="min-w-0">
+                    <div class="aldi-cmp-store" style="color:${storeColorVar(it.store)}">${escHTML(storeLabel(it.store))}${isThis ? ` · ${escHTML(t('aldi_cmp_this'))}` : ''}</div>
+                    <div class="aldi-cmp-name">${escHTML(sizeLabelOf(it))}</div>
+                    ${cheapest ? `<div class="cmp3-tags"><span class="tag is-accent">${escHTML(t('sz_cheapest'))}</span></div>` : ''}
+                </div>
+                <div class="text-right shrink-0">
+                    <div class="aldi-cmp-up num">$${s.per100.toFixed(2)}<span class="sz-u">/100mL</span></div>
+                    <div class="aldi-cmp-price num">${escHTML(priceTxt)}</div>
+                </div>
+            </div>`;
+    }).join('');
+    list.querySelectorAll('.aldi-cmp-row[role="button"]').forEach(el => {
+        const open = (e) => { e.stopPropagation(); openProductModal(sg.rows[+el.dataset.sizeI]); };
+        el.onclick = open;
+        el.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(e); } };
+    });
+    box.classList.remove('hidden');
 }
 
 // 同款歷史 (price_history.py group_summaries): this week's cheapest way to buy this drink (per can / bottle, any
@@ -3498,6 +3613,9 @@ function openProductModal(item) {
 
     // same kind of product at the other supermarkets (per kg / litre / item)
     renderValueCompare(item);
+
+    // the same drink in other sizes, per 100 mL (同款不同容量)
+    renderSizeCompare(item);
 
     // WHV Advice
     document.getElementById('modalWhvAdvice').textContent = generateWhvAdvice(item);
