@@ -1752,4 +1752,14 @@ html.dark .p-size .p-size-k { color: var(--best); }
 .p-size.is-best .p-size-k { font-size: 13px; }
 .p-size.is-modal { padding: 10px 12px; }
 .p-size.is-modal .p-size-v { font-size: 18px; }
-html:root .p-card.is-size-best { border-color: var(--best); box-shadow: 0 0 0 2px var(--best), var(--shadow-sm); }
+html:root .p-card.is-size-best { border-color: var(--best); box-shadow: 0 0 0 2px var(--best), var(--shadow-sm); outline: 2px solid var(--best); outline-offset: 0; }
+
+/* 同款不同容量 on the other packs: a calm tip with a gold edge, so only the cheapest card is loud (2026-12-07) */
+html:root .p-notes .p-size-tip, .p-size-tip { margin: 2px 0 1px; padding: 6px 9px; border-radius: 10px; line-height: 1.4;
+    background: var(--surface-2); border-left: 3px solid var(--best); }
+.p-size-tip .p-size-tip-v { font-size: 13px; color: var(--ink); }
+.p-size-tip .p-size-tip-v b { font-weight: 700; }
+.p-size-tip .p-size-tip-sub { font-size: 12px; color: var(--ink-3); }
+.p-size-tip .p-size-tip-sub b { color: color-mix(in srgb, var(--best) 70%, var(--ink)); font-weight: 700; }
+html.dark .p-size-tip .p-size-tip-sub b { color: var(--best); }
+.p-size-tip .nw { white-space: nowrap; }
