@@ -1,0 +1,125 @@
+name: Claude 的改善自動合併上線
+
+# 使用者 2026-11-21 授權：Claude 開的改善 PR 做好就直接合併上線。
+# 只處理「claude/ 開頭的分支、而且來自本倉庫」的 PR；其他 PR 完全不碰。
+# 流程：等這個 PR 的其他檢查都跑完 → 全部通過才合併（squash）→ 合併後手動啟動
+# 原本「push 到 main 就上架」的 workflow（用 GITHUB_TOKEN 合併不會自動觸發 push 事件）。
+# 不想自動合併某個 PR：在 PR 加上標籤「不要自動合併」或把它改成草稿。
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled]
+
+concurrency:
+  group: claude-auto-merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+  checks: read
+  statuses: read
+
+jobs:
+  auto-merge:
+    name: claude-auto-merge
+    if: >-
+      startsWith(github.event.pull_request.head.ref, 'claude/') &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.base.ref == github.event.repository.default_branch &&
+      !github.event.pull_request.draft &&
+      !contains(github.event.pull_request.labels.*.name, '不要自動合併')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+      SHA: ${{ github.event.pull_request.head.sha }}
+      BASE: ${{ github.event.pull_request.base.ref }}
+    steps:
+      - name: 等其他檢查跑完
+        run: |
+          sleep 30   # 讓其他檢查先登記
+          for i in $(seq 1 120); do
+            runs=$(gh api "repos/$REPO/commits/$SHA/check-runs?per_page=100" \
+              --jq '[.check_runs[] | select(.name != "claude-auto-merge")]')
+            pending=$(echo "$runs" | jq '[.[] | select(.status != "completed")] | length')
+            bad=$(echo "$runs" | jq -r '[.[] | select(.status == "completed" and (.conclusion | IN("success","skipped","neutral") | not)) | .name] | join(", ")')
+            st=$(gh api "repos/$REPO/commits/$SHA/status" --jq '[.statuses[] | .state]')
+            st_pending=$(echo "$st" | jq '[.[] | select(. == "pending")] | length')
+            st_bad=$(echo "$st" | jq '[.[] | select(. == "failure" or . == "error")] | length')
+            if [ -n "$bad" ] || [ "$st_bad" -gt 0 ]; then
+              echo "有檢查沒通過（$bad），不自動合併。"
+              gh api -X POST "repos/$REPO/issues/$PR/comments" -f body="自動合併暫停：有檢查沒通過（${bad:-commit status}）。修好再推一次就會重新檢查。" >/dev/null
+              exit 1
+            fi
+            if [ "$pending" -eq 0 ] && [ "$st_pending" -eq 0 ]; then
+              echo "檢查都通過了。"; exit 0
+            fi
+            echo "還有 $pending 個檢查在跑，20 秒後再看…"; sleep 20
+          done
+          echo "等太久（40 分鐘）還沒跑完，不自動合併。"; exit 1
+
+      - name: 合併
+        id: merge
+        run: |
+          title=$(gh api "repos/$REPO/pulls/$PR" --jq .title)
+          if ! out=$(gh api -X PUT "repos/$REPO/pulls/$PR/merge" -f merge_method=squash -f sha="$SHA" \
+                -f commit_title="$title (#$PR)" 2>&1); then
+            echo "$out"
+            gh api -X POST "repos/$REPO/issues/$PR/comments" \
+              -f body="自動合併沒成功（可能有衝突，或這個 PR 改了 .github/workflows 檔案，GitHub 不讓機器人合併這種 PR）。請在 GitHub 按 Merge。" >/dev/null
+            exit 1
+          fi
+          gh api "repos/$REPO/pulls/$PR/files?per_page=100" --jq '.[].filename' > changed.txt
+          cat changed.txt
+          # 合併後刪掉 claude/ 分支，保持整齊
+          gh api -X DELETE "repos/$REPO/git/refs/heads/${{ github.event.pull_request.head.ref }}" || true
+
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.base.ref }}
+          path: base
+
+      - name: 啟動上架（原本 push 到 main 會跑的 workflow）
+        run: |
+          python3 - "$BASE" changed.txt base/.github/workflows <<'PY' > to_run.txt
+          import sys, os, re, yaml
+          base, changed_file, wf_dir = sys.argv[1:4]
+          changed = [l.strip() for l in open(changed_file) if l.strip()]
+          def rx(glob):
+              out, i = '', 0
+              while i < len(glob):
+                  if glob.startswith('**', i):
+                      out += '.*'; i += 2
+                      if glob.startswith('/', i): out = out[:-2] + '(?:.*/)?'; i += 1
+                  elif glob[i] == '*': out += '[^/]*'; i += 1
+                  elif glob[i] == '?': out += '[^/]'; i += 1
+                  else: out += re.escape(glob[i]); i += 1
+              return re.compile(out + '$')
+          def match(globs, f): return any(rx(g).match(f) for g in globs)
+          for name in sorted(os.listdir(wf_dir)):
+              if not name.endswith(('.yml', '.yaml')) or name == 'claude-auto-merge.yml': continue
+              wf = yaml.safe_load(open(os.path.join(wf_dir, name))) or {}
+              on = wf.get('on', wf.get(True)) or {}
+              if isinstance(on, (str, list)) or 'workflow_dispatch' not in on: continue
+              push = on.get('push')
+              if push is None and 'push' not in on: continue
+              push = push or {}
+              branches = push.get('branches')
+              if branches and not match(branches, base): continue
+              paths, ignore = push.get('paths'), push.get('paths-ignore')
+              if paths:
+                  inc = [p for p in paths if not p.startswith('!')]
+                  exc = [p[1:] for p in paths if p.startswith('!')]
+                  if not any(match(inc, f) and not match(exc, f) for f in changed): continue
+              if ignore and all(match(ignore, f) for f in changed): continue
+              print(name)
+          PY
+          if [ ! -s to_run.txt ]; then echo "這次改的檔案不需要重新上架。"; exit 0; fi
+          while read -r wf; do
+            echo "啟動 $wf"
+            gh api -X POST "repos/$REPO/actions/workflows/$wf/dispatches" -f ref="$BASE"
+          done < to_run.txt
