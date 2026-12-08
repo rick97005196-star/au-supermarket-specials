@@ -3,6 +3,11 @@
 網址：https://au-supermarket-specials.pages.dev ｜ GitHub：au-supermarket-specials
 （本機「252 超市」資料夾是刻意保留的舊版，最新版以 GitHub 為準）
 
+## 2026-12-08 Chemist Warehouse 名稱說明補到英文版
+| 改了什麼 | 為什麼 | 版本 |
+|---|---|---|
+| 英文版副標與日期下說明加「Chemist Warehouse is an Australian pharmacy chain」（中日韓上一版已有） | 使用者要其他語言也一起改，讓不認識的人知道是什麼店 | PR #69 |
+
 ## 2026-12-08 小黃屋站名改成正式名稱 Chemist Warehouse
 | 改了什麼 | 為什麼 | 版本 |
 |---|---|---|
