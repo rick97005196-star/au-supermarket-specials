@@ -38,6 +38,8 @@ const names = {};          // lang -> {product number: name}
 const state = { scope: 'special', dept: '', q: '', sort: 'pop', shown: PAGE };
 const T = () => I18N[lang];
 const deptName = (k) => T().depts[k] || k;
+const icon = (k) => `<span class="ic" aria-hidden="true">${(typeof DEPT_ICONS !== 'undefined' && (DEPT_ICONS[k] || DEPT_ICONS.other)) || ''}</span>`;
+let SHOWN = [];          // the cards on the page, so a click can open its details
 
 function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 function safeUrl(u, img) {
@@ -126,13 +128,14 @@ function render() {
     return (b.pop || 0) - (a.pop || 0) || (b.save_amount || 0) - (a.save_amount || 0);
   });
 
-  $('chips').innerHTML = [`<button type="button" class="chip" data-dept="" aria-pressed="${!state.dept}">${esc(t.all)}<small>${hit.length.toLocaleString()}</small></button>`]
+  $('chips').innerHTML = [`<button type="button" class="chip" data-dept="" aria-pressed="${!state.dept}">${icon('all')}${esc(t.all)}<small>${hit.length.toLocaleString()}</small></button>`]
     .concat(DEPT_KEYS.filter((k) => byDept[k] || state.dept === k)
-      .map((k) => `<button type="button" class="chip" data-dept="${k}" aria-pressed="${state.dept === k}">${esc(deptName(k))}<small>${(byDept[k] || 0).toLocaleString()}</small></button>`)).join('');
+      .map((k) => `<button type="button" class="chip" data-dept="${k}" aria-pressed="${state.dept === k}">${icon(k)}${esc(deptName(k))}<small>${(byDept[k] || 0).toLocaleString()}</small></button>`)).join('');
 
   const nSp = list.filter((x) => x.special && !x.ended).length;
   $('count').textContent = list.length ? (state.scope === 'all' ? t.countAll(list.length.toLocaleString(), nSp) : (GAP ? t.countLast(list.length) : t.countSp(list.length))) : '';
-  $('grid').innerHTML = list.slice(0, state.shown).map(card).join('');
+  SHOWN = list.slice(0, state.shown);
+  $('grid').innerHTML = SHOWN.map(card).join('');
   $('more').hidden = list.length <= state.shown;
   $('more').textContent = t.more((list.length - state.shown).toLocaleString());
   const empty = $('empty');
@@ -154,12 +157,14 @@ function priceHTML(display, price) {
   return esc(txt);
 }
 
-function card(it) {
+function card(it, k) {
   const t = T();
   const url = safeUrl(it.url);
-  const open = (cls) => (url ? `<a class="card ${cls}" href="${esc(url)}" target="_blank" rel="noopener">` : `<div class="card ${cls}">`);
-  const close = url ? '</a>' : '</div>';
-  const dept = `<div class="dept">${esc(deptName(it.dept))}</div>`;
+  // a catalogue special opens its details on this page (the link still works with Ctrl / ⌘ or without JavaScript)
+  const dk = it.special ? ` data-k="${k}"` : '';
+  const open = (cls) => (url ? `<a class="card ${cls}"${dk} href="${esc(url)}" target="_blank" rel="noopener">` : (it.special ? `<button type="button" class="card ${cls}"${dk}>` : `<div class="card ${cls}">`));
+  const close = url ? '</a>' : (it.special ? '</button>' : '</div>');
+  const dept = `<div class="dept">${icon(it.dept)}${esc(deptName(it.dept))}</div>`;
   const own = localName(it);
   const title = own ? `<div class="zh">${esc(own)}</div><div class="en">${esc(it.title)}</div>` : `<div class="zh">${esc(it.title)}</div>`;
   if (!it.special) {
@@ -183,6 +188,77 @@ function card(it) {
   }
   return `${open('')}${pic}${badge}${dept}${title}<div class="price"><div class="now">${priceHTML(it.price_display, it.price)}</div>${extra}</div>${close}`;
 }
+
+// ---------- product details (dialog) ----------
+let lastFocus = null;
+function openDlg(it) {
+  const t = T();
+  const url = safeUrl(it.url);
+  const img = safeUrl(it.image_url, true);
+  const own = localName(it);
+  const half = !it.ended && /1\/2 price/i.test(it.discount_desc);
+  const tags = [`<span class="tag tag-dept">${icon(it.dept)}${esc(deptName(it.dept))}</span>`];
+  if (it.ended) tags.push(`<span class="tag tag-ended">${esc(t.lastBadge)}</span>`);
+  else if (half) tags.push(`<span class="tag tag-half">${esc(t.half)}</span>`);
+  else if (it.period === 'next') tags.push(`<span class="tag tag-next">${esc(t.next)}</span>`);
+  $('dlgTags').innerHTML = tags.join('');
+  let save = '';
+  if (!it.ended && it.was_price > 0 && it.save_amount > 0) {
+    const lab = /off RRP/i.test(it.discount_desc) ? t.rrp : t.was;
+    save = `<div class="d-save"><span class="save">${esc(t.save(money(it.save_amount)))}</span><span class="was">${esc(lab)} <s>${money(it.was_price)}</s></span></div>`;
+  }
+  const src = it.discount_desc ? `<div class="d-box"><div class="d-box-t">${esc(t.dlgSrc)}</div><p lang="en">${esc(it.discount_desc)}</p></div>` : '';
+  $('dlgBody').innerHTML = `
+    <div class="d-top">
+      <div class="d-pic">${img ? `<img src="${esc(img)}" alt="" decoding="async" referrerpolicy="no-referrer">` : ''}</div>
+      <div class="d-info">
+        <h2 id="dlgTitle" class="d-title">${esc(own || it.title)}</h2>
+        ${own ? `<p class="d-en" lang="en">${esc(it.title)}</p>` : ''}
+        <p class="d-period"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>${esc(t.dlgPeriod)}<b>${esc(heroDate(it.date_range))}</b></p>
+        <div class="d-price${it.ended ? ' is-ended' : ''}"><span class="now">${priceHTML(it.price_display, it.price)}</span></div>
+        ${it.ended ? `<span class="special-note">${esc(t.lastNote)}</span>` : save || `<span class="special-note">${esc(t.sp)}</span>`}
+      </div>
+    </div>
+    ${src}
+    <div class="d-box d-tip"><div class="d-box-t">${esc(t.dlgTipT)}</div><p>${esc(it.ended ? t.dlgEndedTip : t.dlgTip)}</p></div>
+    <div class="d-actions">
+      ${url ? `<a class="btn-main" href="${esc(url)}" target="_blank" rel="noopener">${esc(t.dlgGo)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>` : ''}
+      <button type="button" class="btn-sub" data-close>${esc(t.dlgClose)}</button>
+    </div>`;
+  $('dlgX').setAttribute('aria-label', t.dlgClose);
+  lastFocus = document.activeElement;
+  $('sheet').hidden = false;
+  document.documentElement.classList.add('sheet-open');
+  requestAnimationFrame(() => $('sheet').classList.add('is-on'));
+  $('dlgX').focus();
+}
+function closeDlg() {
+  const sh = $('sheet');
+  if (sh.hidden) return;
+  sh.classList.remove('is-on');
+  document.documentElement.classList.remove('sheet-open');
+  setTimeout(() => { sh.hidden = true; }, 180);
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+$('sheet').addEventListener('click', (e) => { if (e.target.closest('[data-close]')) closeDlg(); });
+document.addEventListener('keydown', (e) => {
+  if ($('sheet').hidden) return;
+  if (e.key === 'Escape') { closeDlg(); return; }
+  if (e.key === 'Tab') {   // keep the keyboard inside the dialog
+    const f = [...$('sheet').querySelectorAll('a[href],button')];
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+});
+$('grid').addEventListener('click', (e) => {
+  const c = e.target.closest('.card[data-k]');
+  if (!c || e.ctrlKey || e.metaKey || e.shiftKey || e.button > 0) return;
+  const it = SHOWN[+c.dataset.k];
+  if (!it) return;
+  e.preventDefault();
+  openDlg(it);
+});
 
 function setScope(scope) {
   state.scope = scope; state.dept = ''; state.shown = PAGE;
@@ -217,7 +293,9 @@ function texts() {
     const gap = GAP || !SPECIALS.length;     // between two catalogues
     document.body.classList.toggle('no-catalogue', gap);
     document.body.classList.toggle('no-last', !SPECIALS.length);
-    $('heroDate').innerHTML = '<span class="hl">' + esc(gap ? t.noCat : [...new Set(SPECIALS.map((x) => x.date_range))].map(heroDate).join(', ')) + '</span>';
+    // each date stays on one line (a long date breaks only between the two dates)
+    const nw = (r) => r.split(' – ').map((x) => `<span class="nw">${esc(x)}</span>`).join(' – ');
+    $('heroDate').innerHTML = '<span class="hl">' + (gap ? esc(t.noCat) : [...new Set(SPECIALS.map((x) => x.date_range))].map(heroDate).map(nw).join(', ')) + '</span>';
     const lastRange = [...new Set(SPECIALS.map((x) => x.date_range))].map(heroDate).join(', ');
     document.querySelector('.hero-sub').textContent = GAP ? t.lastSub(lastRange) : (gap ? t.noCatSub : t.heroSub);
     document.querySelector('.seg-btn[data-scope=special] [data-i18n]').textContent = GAP ? t.lastTab : t.scopeSp;
@@ -232,6 +310,7 @@ function texts() {
 }
 async function setLang(l) {
   if (!LANGS[l]) return;
+  closeDlg();
   lang = l;
   try { localStorage.setItem('cw-lang', l); } catch (e) {}
   texts();

@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" crossorigin="anonymous">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 <header class="site-header">
@@ -55,6 +55,8 @@
 <div class="top-disclaimer" role="note"><div class="wrap"><b data-i18n="discT">免責聲明</b> <span data-i18n="disc">本站僅收錄門市實體型錄特價，不含網路限定優惠；實際售價與庫存以門市為準。</span> <a href="https://au-working-holiday.pages.dev/disclaimer/" data-i18n="discMore">閱讀完整說明</a></div></div>
 
 <section class="hero wrap">
+ <div class="hero-card">
+  <img class="hero-art" src="logo.svg" alt="" width="132" height="132" aria-hidden="true">
   <div class="hero-meta"><span class="live-dot" data-i18n="live">本期型錄</span><span id="updatedAgo" class="ago"></span></div>
   <div class="hero-row">
     <div>
@@ -67,12 +69,12 @@
     </div>
   </div>
   <div class="stats">
-    <div class="stat"><span class="stat-value" id="statSpecial">--</span><span class="stat-label" data-i18n="stSp">型錄特價</span></div>
-    <div class="stat"><span class="stat-value" id="statSave">--</span><span class="stat-label" data-i18n="stSave">標示折扣金額</span></div>
-    <div class="stat"><span class="stat-value" id="statHalf">--</span><span class="stat-label" data-i18n="stHalf">半價</span></div>
-    <span class="stat-divider" aria-hidden="true"></span>
-    <div class="stat"><span class="stat-value" id="statAll">--</span><span class="stat-label" data-i18n="stAll">全店商品</span></div>
+    <div class="stat st-sp"><span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12.5V4.8A1.8 1.8 0 0 1 4.8 3h7.7l8.5 8.5-8.5 8.5z"/><circle cx="8" cy="8" r="1.6"/></svg></span><span class="st-tx"><span class="stat-value" id="statSpecial">--</span><span class="stat-label" data-i18n="stSp">型錄特價</span></span></div>
+    <div class="stat st-save"><span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.2c-.5-1-1.6-1.6-2.8-1.6-1.6 0-2.8.9-2.8 2.2 0 3 5.6 1.5 5.6 4.4 0 1.3-1.2 2.2-2.8 2.2-1.3 0-2.4-.6-2.9-1.7M12 6v1.6M12 16.4V18"/></svg></span><span class="st-tx"><span class="stat-value" id="statSave">--</span><span class="stat-label" data-i18n="stSave">標示折扣金額</span></span></div>
+    <div class="stat st-half"><span class="st-ic" aria-hidden="true"><b>½</b></span><span class="st-tx"><span class="stat-value" id="statHalf">--</span><span class="stat-label" data-i18n="stHalf">半價</span></span></div>
+    <div class="stat st-all"><span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg></span><span class="st-tx"><span class="stat-value" id="statAll">--</span><span class="stat-label" data-i18n="stAll">全店商品</span></span></div>
   </div>
+ </div>
 </section>
 
 <div class="cat-nav" id="bar">
@@ -104,16 +106,32 @@
   <p class="empty" id="empty" hidden></p>
 </main>
 
+<!-- 商品詳情視窗（點型錄特價卡片開啟；手機由下往上滑出） -->
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <div class="sheet-head">
+      <div class="sheet-tags" id="dlgTags"></div>
+      <button type="button" class="icon-btn sheet-x" data-close id="dlgX" aria-label="關閉"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-body" id="dlgBody"></div>
+  </div>
+</div>
+
 <footer class="foot">
-  <div class="wrap">
+  <div class="wrap"><div class="foot-card">
+    <img class="foot-logo" src="logo.svg" alt="" width="44" height="44">
+    <div class="foot-tx">
     <p data-i18n-html="f1"><b>資料來源</b>　特價取自小黃屋官網的門市實體型錄，每日自動更新；「全部商品」取自小黃屋官網公開的商品清單，每週更新一次。</p>
     <p data-i18n="f2">未特價的商品不顯示價格，請至官網查詢。依官方說明，官網價格與門市相同，惟網路限定活動除外；標示「線上限定」的商品不予收錄。</p>
     <p><span data-i18n="f3">本站與 Chemist Warehouse 無關，資訊僅供參考。</span><a href="https://au-working-holiday.pages.dev/" data-i18n="f4">瀏覽其他網站</a>・<a href="https://au-working-holiday.pages.dev/?from=pharmacy#suggest" data-i18n="f5">告訴我們</a></p>
     <p id="updated"></p>
-  </div>
+    </div>
+  </div></div>
 </footer>
-<script src="i18n.js?v=2"></script>
-<script src="app.js?v=7"></script>
+<script src="i18n.js?v=3"></script>
+<script src="icons.js?v=1"></script>
+<script src="app.js?v=8"></script>
 <script src="https://au-working-holiday.pages.dev/feedback-widget.js" data-site="pharmacy" defer></script>
 <script src="https://au-working-holiday.pages.dev/platform.js" data-site="pharmacy" defer></script>
 </body>
