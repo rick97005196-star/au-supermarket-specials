@@ -236,7 +236,7 @@ html.dark .st-sp .st-ic{color:#FFD45C}
   .hero{padding-top:16px}
   .hero-card{padding:18px 16px 16px}
   .hero-art{width:76px;height:76px;right:12px;top:12px}
-  .hero-card .hero-meta,.hero-card .hero-row>div:first-child{padding-right:80px}
+  .hero-card .hero-meta{padding-right:80px}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:14px}
   .stat{gap:9px;padding:7px 10px}
   .st-ic{width:30px;height:30px;border-radius:8px}.st-ic svg{width:17px;height:17px}.st-ic b{font-size:17px}
@@ -362,3 +362,6 @@ html.dark .btn-main{background:#FFD45C;color:#2a2000}html.dark .btn-main:hover{b
 @media (max-width:640px){.hero-card h1{padding-right:78px}.d-pic{height:160px}}
 html.dark .tag-half,html.dark .badge.half{background:#c8321f;color:#fff}
 .nw{white-space:nowrap}
+/* 站名改成 Chemist Warehouse：只在英文和中文之間換行，不把「查詢」拆開 */
+.brand-name{word-break:keep-all;overflow-wrap:anywhere}
+@media (max-width:640px){.hero-card h1{font-size:24px}}
