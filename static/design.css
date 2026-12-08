@@ -1763,3 +1763,37 @@ html:root .p-notes .p-size-tip, .p-size-tip { margin: 2px 0 1px; padding: 6px 9p
 .p-size-tip .p-size-tip-sub b { color: color-mix(in srgb, var(--best) 70%, var(--ink)); font-weight: 700; }
 html.dark .p-size-tip .p-size-tip-sub b { color: var(--best); }
 .p-size-tip .nw { white-space: nowrap; }
+
+/* v17.11 – 三家比價 made easy to find (2026-12-08): a box in the hero on phone and desktop, and a tinted toolbar button */
+.cmp-banner { display: flex; align-items: center; gap: 14px; margin-top: 20px; padding: 14px 16px; border-radius: 12px;
+    background: var(--surface); border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+    box-shadow: var(--shadow-md); }
+.cmp-banner-icon { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px;
+    border-radius: 10px; background: var(--accent-soft); color: var(--accent); font-size: 20px; }
+.cmp-banner-text { flex: 1; min-width: 0; }
+.cmp-banner-text p { margin: 0; }
+.cmp-banner-title { font-size: 17px; font-weight: 800; color: var(--ink); line-height: 1.35; }
+.cmp-banner-title mark { color: inherit; background: linear-gradient(transparent 62%, var(--oz-mark, #FFD45C) 62%); padding: 0 .04em; }
+.cmp-banner-sub { margin-top: 2px !important; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
+.cmp-banner-stores { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px !important; font-size: 12px; color: var(--ink-3); }
+.cmp-banner-stores span { display: inline-flex; align-items: center; gap: 5px; }
+.cmp-banner-btn { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px;
+    border-radius: 10px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink);
+    font-size: 15px; font-weight: 700; white-space: nowrap; cursor: pointer; transition: filter .15s ease, background .15s ease; }
+.cmp-banner-btn:hover { filter: brightness(1.08); }
+.cmp-banner-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.cmp-banner.is-on { background: var(--accent-soft); }
+.cmp-banner.is-on .cmp-banner-btn { background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
+.cmp-banner.is-on .cmp-banner-btn .fa-arrow-right { display: none; }
+html.dark .cmp-banner { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+html.dark .cmp-banner-title mark { background: linear-gradient(transparent 62%, rgba(255,212,92,.38) 62%); }
+@media (max-width: 640px) {
+    .cmp-banner { flex-wrap: wrap; gap: 10px 12px; margin-top: 14px; padding: 12px 14px; }
+    .cmp-banner-icon { width: 40px; height: 40px; font-size: 18px; align-self: flex-start; }
+    .cmp-banner-title { font-size: 16px; }
+    .cmp-banner-sub { font-size: 13px; }
+    .cmp-banner-btn { width: 100%; }
+}
+/* the toolbar button matches: green tint and bold, so it no longer looks like the other plain buttons */
+.toggle-pill.cmp-pill:not(.is-on-accent) { background: var(--accent-soft); border-color: color-mix(in srgb, var(--oz-mark, #FFD45C) 70%, var(--line)); color: var(--ink); font-weight: 700; }
+.toggle-pill.cmp-pill:not(.is-on-accent) .fa-scale-balanced { color: var(--ink); }

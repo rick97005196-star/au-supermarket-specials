@@ -1470,6 +1470,17 @@ function toggleCmpOnly() {
     loadSpecials();
 }
 
+// The 三家比價 box at the top of the page: turns comparing on and jumps to the grouped list (or turns it off)
+function cmpBannerGo() {
+    const turningOn = !cmpOnly;
+    toggleCmpOnly();
+    if (!turningOn) return;
+    setTimeout(() => {
+        const target = document.getElementById('cmpExplain') || document.getElementById('productsGrid');
+        if (target) window.scrollTo({ top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - 150), behavior: 'smooth' });
+    }, 350);
+}
+
 // First visit: a one-line tip under the search box; 知道了 (or the 4th visit) hides it for good
 function dismissFirstTip() {
     const el = document.getElementById('firstTip');
@@ -2786,6 +2797,11 @@ function cmpGroupHeader(g) {
 function renderCmpExplain() {
     const pill = document.getElementById('cmpPill');
     if (pill) { pill.classList.toggle('is-on-accent', cmpOnly); pill.setAttribute('aria-pressed', String(cmpOnly)); }
+    const bBtn = document.getElementById('cmpBannerBtn'), bBox = document.getElementById('cmpBanner');
+    if (bBtn) { bBtn.setAttribute('aria-pressed', String(cmpOnly)); bBox && bBox.classList.toggle('is-on', cmpOnly); }
+    const bTxt = document.getElementById('cmpBannerBtnText'), bSub = document.getElementById('cmpBannerSub');
+    if (bTxt) { bTxt.dataset.i18n = cmpOnly ? 'cmp_banner_off' : 'cmp_banner_go'; bTxt.textContent = t(bTxt.dataset.i18n); }
+    if (bSub) { bSub.dataset.i18n = cmpOnly ? 'cmp_banner_on' : 'cmp_banner_sub'; bSub.textContent = t(bSub.dataset.i18n); }
     const box = document.getElementById('cmpExplain');
     if (!box) return;
     box.hidden = !cmpOnly;
