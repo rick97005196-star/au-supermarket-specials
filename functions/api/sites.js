@@ -14,7 +14,7 @@ const SITES = [
     { code: 'sim', name: '預付卡比較', host: 'au-working-holiday.pages.dev', path: '/sim', since: '2026-11-29' },
     { code: 'leaving', name: '報稅與退休金', host: 'au-working-holiday.pages.dev', path: '/leaving', since: '2026-11-28' },
     { code: 'supermarket', name: '超市特價', host: 'au-supermarket-specials.pages.dev' },
-    { code: 'pharmacy', name: '小黃屋', host: 'au-pharmacy-specials.pages.dev', since: '2026-11-29' },
+    { code: 'pharmacy', name: 'Chemist Warehouse（小黃屋）', host: 'au-pharmacy-specials.pages.dev', since: '2026-11-29' },
     { code: 'qld', name: '集簽職缺', host: 'workingholiday-qld.pages.dev' },
     { code: 'postcode', name: '郵遞區號查詢', host: 'workingholiday-qld.pages.dev', path: '/postcode', since: '2026-11-29' },
     { code: 'deals', name: '活動優惠', host: 'au-deals-map.pages.dev' },
