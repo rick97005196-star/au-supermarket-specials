@@ -106,3 +106,24 @@ const SYN = {
   '피쉬오일': 'fish oil|omega', '비타민': 'vitamin', '유산균': 'probiotic', '콜라겐': 'collagen', '선크림': 'spf|sunscreen', '진통제': 'pain|panadol|nurofen',
   '감기': 'cold|flu', '치약': 'toothpaste', '향수': 'edp|edt|parfum|perfume', '마그네슘': 'magnesium', '샴푸': 'shampoo', '기저귀': 'nappies|nappy', '아기': 'baby',
 };
+// 2026-12-08 商品詳情視窗的用字
+Object.assign(I18N.zh, {
+  dlgPeriod: '型錄檔期', dlgSrc: '型錄原文標示', dlgTipT: '購買提醒', dlgClose: '關閉', dlgGo: '前往小黃屋官網商品頁',
+  dlgTip: '型錄特價適用於門市，實際售價與庫存以門市標示為準。',
+  dlgEndedTip: '此為上期型錄價格，特價已結束，目前售價可能不同，請以門市標示為準。',
+});
+Object.assign(I18N.en, {
+  dlgPeriod: 'Catalogue period', dlgSrc: 'Catalogue wording', dlgTipT: 'Before you buy', dlgClose: 'Close', dlgGo: 'View on the Chemist Warehouse website',
+  dlgTip: 'Catalogue specials apply in store. In-store prices and stock availability prevail.',
+  dlgEndedTip: 'This is the previous catalogue price. The special has ended and the current price may differ, so please check in store.',
+});
+Object.assign(I18N.ja, {
+  dlgPeriod: 'カタログ期間', dlgSrc: 'カタログ原文の表記', dlgTipT: 'ご購入前に', dlgClose: '閉じる', dlgGo: 'Chemist Warehouse 公式サイトで見る',
+  dlgTip: 'カタログ特価は店舗に適用されます。実際の価格と在庫は店舗の表示をご確認ください。',
+  dlgEndedTip: 'こちらは前回カタログの価格です。特価は終了しており、現在の価格とは異なる場合がありますので、店舗の表示をご確認ください。',
+});
+Object.assign(I18N.ko, {
+  dlgPeriod: '카탈로그 기간', dlgSrc: '카탈로그 원문 표기', dlgTipT: '구매 전 안내', dlgClose: '닫기', dlgGo: 'Chemist Warehouse 공식 사이트에서 보기',
+  dlgTip: '카탈로그 특가는 매장에 적용됩니다. 실제 가격과 재고는 매장 표시를 확인해 주십시오.',
+  dlgEndedTip: '이전 카탈로그 가격입니다. 특가가 종료되어 현재 가격과 다를 수 있으니 매장 표시를 확인해 주십시오.',
+});
