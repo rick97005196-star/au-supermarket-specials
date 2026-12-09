@@ -65,7 +65,7 @@
       "ALDI": 2464
     }
   },
-  "last_updated": "2026-12-09 03:30:29",
+  "last_updated": "2026-12-09 04:48:38",
   "base_region": "QLD",
   "regions": {
     "QLD": {
@@ -362,9 +362,14 @@
   ],
   "notices": [
     {
+      "store": "Woolworths",
+      "kind": "website_down",
+      "since": "2026-12-09T03:32:17Z"
+    },
+    {
       "store": "Coles",
       "kind": "filling"
     }
   ],
-  "data_updated_at": "2026-12-09T03:32:29Z"
+  "data_updated_at": "2026-12-09T04:52:44Z"
 }
