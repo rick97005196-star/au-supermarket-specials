@@ -25,6 +25,9 @@ on:
       - 'scrapers/regions.py'
       - 'scrapers/coles_scraper.py'
       - 'scrapers/woolies_scraper.py'
+      - 'scrapers/site_status.py'
+      - 'scrapers/coles_web.py'
+      - 'scripts/catch_up.py'
       - 'scrapers/woolies_regular.py'
       - 'scrapers/coles_regular.py'
       - 'scrapers/coles_recent.py'
@@ -93,3 +96,5 @@ jobs:
         run: python tests/test_coles_regular.py
       - name: Coles recent regular price test
         run: python tests/test_coles_recent.py
+      - name: Website outage notice and catch-up mode (官網停擺說明、補讀模式) test
+        run: python tests/test_site_status.py

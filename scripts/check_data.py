@@ -236,6 +236,22 @@ def pre():
     if not refill_window and 0 < coles_now < 800:
         problems.append(f"Coles 本週只有 {coles_now} 件（正常約 1,300 件），Coles 官網半價清單可能被擋或沒有更新")
 
+    # A supermarket website that has been down for a while (scrapers/site_status.py): the site shows a notice
+    # by itself; the owner is told ONCE per outage (not on every update while it lasts). Never blocks.
+    try:
+        sys.path.insert(0, ROOT)
+        from scrapers import site_status
+        st = site_status.load()
+        w = st.get('woolworths') or {}
+        if site_status.outage('woolworths', data=st) and not w.get('alerted'):
+            problems.append(f"Woolworths 官網從 {w.get('down_since')}（UTC）起無法使用（{w.get('reason')}），"
+                            f"網站只能顯示型錄特價並已自動顯示說明；官網恢復後會自動補上，不需要處理（這封只寄一次）")
+            w['alerted'] = True
+            with open(site_status.PATH, 'w', encoding='utf-8') as f:
+                json.dump(st, f, ensure_ascii=False, indent=1, sort_keys=True)
+    except Exception as e:
+        print(f"[WARN] website status check skipped: {e}")
+
     if not any(now_c.get((s, 'current')) for s in STORES):
         block = True
         problems.append("三家超市都沒有本週特價資料")

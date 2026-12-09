@@ -207,6 +207,7 @@
         </div>
         <p class="cw-link"><a href="https://au-pharmacy-specials.pages.dev/"><span data-i18n="cw_site_link">保健、藥品、美妝特價請見 Chemist Warehouse（小黃屋）</span> ›</a></p>
         <p id="statsNote" class="stats-note" hidden><i class="key-sp"></i><span data-i18n="stat_specials_label" data-strip-colon>特價</span><i class="key-ev"></i><span data-i18n="everyday_badge">天天低價</span><span id="statsNoteRg" hidden>/ <span data-i18n="regular_badge">一般價</span></span></p>
+        <div id="storeNotices" class="store-notices" role="status" hidden></div>
     </section>
 
     <!-- ===================== Category nav (sticky) ===================== -->
@@ -294,7 +295,7 @@
         </div>
 
         <!-- 手機：在畫面第一次畫出來之前，先把搜尋列與統計搬到分類上方（和 app.js placeToolbar 相同），避免載入時整頁往下跳 -->
-        <script>(function(){try{if(!matchMedia('(max-width: 640px)').matches)return;var slot=document.getElementById('mobileToolbarSlot'),bar=document.getElementById('mainToolbar');if(!slot||!bar)return;slot.appendChild(bar);['statsRow','statsNote'].forEach(function(id){var el=document.getElementById(id);if(el)slot.appendChild(el);});}catch(e){}})();</script>
+        <script>(function(){try{if(!matchMedia('(max-width: 640px)').matches)return;var slot=document.getElementById('mobileToolbarSlot'),bar=document.getElementById('mainToolbar');if(!slot||!bar)return;slot.appendChild(bar);['statsRow','statsNote','storeNotices'].forEach(function(id){var el=document.getElementById(id);if(el)slot.appendChild(el);});}catch(e){}})();</script>
         <!-- My regulars (favourites): after the search box, so search is the first thing on screen -->
         <section id="favPanel" class="fav-panel hidden" aria-live="polite"></section>
 

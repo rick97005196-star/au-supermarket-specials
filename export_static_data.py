@@ -245,6 +245,25 @@ apply_region_stats(stats, items)
 # The weeks in specials-next.json: the site knows when next week starts without downloading it
 stats['next_ranges'] = sorted({it['date_range'] for it in _next if it.get('date_range')})
 # When the specials were last refreshed (UTC, ISO format) - shown on the site as "updated x hours ago"
+# Notices for visitors (shown above the products, app.js renderStoreNotices):
+#  * a supermarket website is down (scrapers/site_status.py) - e.g. Woolworths 8 Dec 2026, cyber incident:
+#    only its printed catalogue can be read, so it has far fewer products than usual
+#  * this week's Coles website lists are still being read (scripts/catch_up.py, written just before this)
+stats['notices'] = []
+try:
+    from scrapers import site_status as _ss
+    _since = _ss.outage('woolworths')
+    if _since:
+        stats['notices'].append({'store': 'Woolworths', 'kind': 'website_down', 'since': _since})
+except Exception as _e:
+    print(f"[WARN] website status not read: {_e}")
+try:
+    with open('data/catch_up.json', encoding='utf-8') as _f:
+        _cu = json.load(_f)
+    if _cu.get('needed') and any(w.startswith('Coles') for w in _cu.get('why') or []):
+        stats['notices'].append({'store': 'Coles', 'kind': 'filling'})
+except Exception:
+    pass
 stats['data_updated_at'] = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 with open('static/data/stats.json', 'w', encoding='utf-8') as f:
     json.dump(stats, f, ensure_ascii=False, indent=2)

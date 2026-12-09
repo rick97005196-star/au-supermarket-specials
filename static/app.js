@@ -1055,6 +1055,40 @@ function updateStatsDisplay() {
     });
     document.getElementById('statsNote').hidden = !everyday;
     document.getElementById('statsNoteRg').hidden = !(regular && Object.values(regular).some(Boolean));
+    renderStoreNotices();
+}
+
+// Short notices from stats.json "notices" (export_static_data.py), this week only:
+//   website_down - a supermarket's website is down, only its catalogue can be read (Woolworths 8 Dec 2026)
+//   filling      - this week's Coles website lists are still being read (catch-up mode)
+function renderStoreNotices() {
+    const box = document.getElementById('storeNotices');
+    if (!box) return;
+    const notes = (globalStats && Array.isArray(globalStats.notices) && currentPeriod === 'current') ? globalStats.notices : [];
+    const fmtDate = (iso) => {
+        const d = new Date(Date.parse(iso) + 10 * 3600 * 1000);     // Brisbane date
+        if (isNaN(d)) return '';
+        const m = d.getUTCMonth() + 1, day = d.getUTCDate();
+        if (currentLang === 'en') return `${day} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m - 1]}`;
+        if (currentLang === 'ko') return `${m}월 ${day}일`;
+        return `${m}月${day}日`;
+    };
+    const lines = [];
+    notes.forEach(n => {
+        if (n.kind === 'website_down' && n.store === 'Woolworths') lines.push(t('notice_woolies_down', { date: fmtDate(n.since) }));
+        else if (n.kind === 'filling' && n.store === 'Coles') lines.push(t('notice_coles_filling'));
+    });
+    box.replaceChildren(...lines.map(text => {
+        const p = document.createElement('p');
+        const icon = document.createElement('i');
+        icon.className = 'fa-solid fa-circle-info';
+        icon.setAttribute('aria-hidden', 'true');
+        const span = document.createElement('span');
+        span.textContent = text;
+        p.append(icon, span);
+        return p;
+    }));
+    box.hidden = !lines.length;
 }
 
 // "Wed 23 Sep 2026 - Tue 29 Sep 2026" -> "9月23日 – 9月29日" / "23 Sep – 29 Sep"
@@ -4813,7 +4847,7 @@ function placeToolbar() {
     else if (!phone && bar.parentNode !== main) main.insertBefore(bar, main.firstChild);
     // the counts per supermarket (a small bar chart) follow the search box on a phone, so search stays on top
     const hero = document.getElementById('heroSection');
-    ['statsRow', 'statsNote'].forEach(id => {
+    ['statsRow', 'statsNote', 'storeNotices'].forEach(id => {
         const el = document.getElementById(id);
         if (!el || !hero) return;
         if (phone && el.parentNode !== slot) slot.appendChild(el);

@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { shouldRun, tick, brisbaneTime, REPO, WORKFLOW } from '../src/timer.js';
+import { shouldRun, tick, brisbaneTime, REPO, WORKFLOW, catchUpSlot, CATCH_UP_URL } from '../src/timer.js';
 
 const MIN = 60 * 1000;
 // Brisbane time -> UTC milliseconds
@@ -169,3 +169,50 @@ test('a rejected request (422) is not repeated', quiet(async () => {
   await assert.rejects(tick(RUN_TIME, env, g.fetchImpl, 1), /GitHub answered 422/);
   assert.equal(g.calls.length, 2);
 }));
+
+// ---- catch-up mode (data/catch_up.json) ----
+const THU_0907 = bne(2026, 12, 10, 9, 7);            // Thursday 09:07: not a normal run time
+const THU_0947 = bne(2026, 12, 10, 9, 47);
+const fresh = (ms) => new Date(ms - 10 * MIN).toISOString();
+
+test('catch-up fast: an extra update at :07 / :27 / :47 while lists are incomplete', quiet(async () => {
+  assert.equal(shouldRun(THU_0907), '');
+  const g = fakeGitHub([
+    { status: 200, body: { needed: true, pace: 'fast', why: ['Coles 其他特價讀到第 40 / 150 頁'], updated: fresh(THU_0907) } },
+    { status: 200, body: { workflow_runs: [] } },
+    { status: 204 },
+  ]);
+  assert.equal(await tick(THU_0907, env, g.fetchImpl), 'started');
+  assert.equal(g.calls[0].url.startsWith(CATCH_UP_URL), true);
+  assert.equal(g.calls.length, 3);
+}));
+
+test('catch-up hourly: only at :47', quiet(async () => {
+  const body = { needed: true, pace: 'hourly', why: ['Woolworths down'], updated: fresh(THU_0907) };
+  let g = fakeGitHub([{ status: 200, body }]);
+  assert.equal(await tick(THU_0907, env, g.fetchImpl), 'not a run time');
+  assert.equal(g.calls.length, 1);
+  g = fakeGitHub([{ status: 200, body: { ...body, updated: fresh(THU_0947) } }, { status: 200, body: { workflow_runs: [] } }, { status: 204 }]);
+  assert.equal(await tick(THU_0947, env, g.fetchImpl), 'started');
+}));
+
+test('catch-up off, old file or unreadable file: no extra update', quiet(async () => {
+  for (const a of [
+    { status: 200, body: { needed: false, pace: '', why: [], updated: fresh(THU_0907) } },
+    { status: 200, body: { needed: true, pace: 'fast', why: ['x'], updated: new Date(THU_0907 - 13 * 60 * MIN).toISOString() } },
+    { status: 404, body: 'Not Found' },
+    new Error('network down'),
+  ]) {
+    const g = fakeGitHub([a]);
+    assert.equal(await tick(THU_0907, env, g.fetchImpl), 'not a run time');
+    assert.equal(g.calls.length, 1);
+  }
+}));
+
+test('catch-up slots', () => {
+  assert.equal(catchUpSlot(THU_0907, 'fast'), true);
+  assert.equal(catchUpSlot(bne(2026, 12, 10, 9, 17), 'fast'), false);
+  assert.equal(catchUpSlot(THU_0907, 'hourly'), false);
+  assert.equal(catchUpSlot(THU_0947, 'hourly'), true);
+  assert.equal(catchUpSlot(THU_0947, ''), false);
+});
