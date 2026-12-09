@@ -71,8 +71,8 @@ def verdict(runs, now):
     gap = now - last
     hours = gap.total_seconds() / 3600
     if gap > limit:
-        return 'stopped', (f'Cloudflare 定時器已經 {hours:.1f} 小時沒有啟動更新（金鑰可能過期了），'
-                           f'目前只靠不準時的 GitHub 排程。請照說明換一把新的金鑰。')
+        return 'stopped', (f'Cloudflare 定時器已經 {hours:.1f} 小時沒有啟動更新（可能是金鑰過期，或有一筆更新在 GitHub 排隊卡住），'
+                           f'目前只靠不準時的 GitHub 排程。先看 Actions 有沒有一直「Queued」的更新，沒有再換一把新的金鑰。')
     return 'ok', f'Cloudflare 定時器正常：上次啟動更新是 {hours:.1f} 小時前'
 
 

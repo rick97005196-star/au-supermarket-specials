@@ -9,7 +9,8 @@
 //   * The GitHub key it uses (secret GH_DISPATCH_TOKEN) is a fine-grained token for this one
 //     repository with only "Actions: Read and write": it can start and list update runs, but it
 //     cannot read or change the code, the data or any other secret.
-//   * If an update is already waiting in the queue, it does not add another one.
+//   * If an update is already waiting in the queue, it does not add another one
+//     (unless that one has been stuck there for over an hour).
 //
 // Plan (Brisbane time, the same as the GitHub schedule):
 //   Mon 00:00 - Tue 23:59   every hour, at :17
@@ -39,6 +40,16 @@ export function shouldRun(ms) {
 }
 
 const WAITING = new Set(['queued', 'pending', 'waiting', 'requested']);
+// A run that has waited this long is stuck on GitHub's side (on 7 Dec 2026 one run stayed "queued"
+// for 30+ hours and the timer skipped every update because of it). Ignore such a run.
+export const STUCK_AFTER_MS = 60 * 60 * 1000;
+
+/** Is this run really waiting to start soon (not stuck)? Runs without a time count as waiting. */
+export function isWaiting(run, ms) {
+  if (!WAITING.has(run.status)) return false;
+  const created = Date.parse(run.created_at || '');
+  return Number.isNaN(created) || ms - created < STUCK_AFTER_MS;
+}
 
 function github(env, fetchImpl, path, init = {}) {
   return fetchImpl(`https://api.github.com/repos/${REPO}${path}`, {
@@ -70,7 +81,9 @@ export async function tick(ms, env, fetchImpl = fetch, retryWaitMs = 5000) {
     }
     if (r.ok) {
       const runs = (await r.json()).workflow_runs || [];
-      if (runs.some((run) => WAITING.has(run.status))) {
+      const stuck = runs.filter((run) => WAITING.has(run.status) && !isWaiting(run, ms));
+      if (stuck.length) console.log(`${stuck.length} run(s) stuck in the queue for over an hour - ignored`);
+      if (runs.some((run) => isWaiting(run, ms))) {
         console.log(`${reason}: an update is already waiting in the queue - not adding another`);
         return 'already queued';
       }
