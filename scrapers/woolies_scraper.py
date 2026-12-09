@@ -810,6 +810,19 @@ def scrape_woolies_all_weeks(max_pages: int = 50) -> Dict[str, Dict[str, Any]]:
     except Exception as e:
         print(f"Error merging the other Woolworths specials lists: {e}")
 
+    # Did the Woolworths website answer this update? (scrapers/site_status.py: a notice on the site
+    # when it has been down for a while, e.g. the 8 Dec 2026 shutdown after a cyber incident)
+    try:
+        from scrapers import polite, site_status
+        asked, blocked = polite.summary()
+        if 'woolworths' in blocked:
+            kind = site_status.reason_of(blocked['woolworths'])
+            site_status.record('woolworths', False, f"{kind} ({blocked['woolworths']})")
+        elif asked.get('woolworths'):
+            site_status.record('woolworths', True)
+    except Exception as e:
+        print(f"Woolworths website status not saved: {e}")
+
     return res
 
 if __name__ == '__main__':

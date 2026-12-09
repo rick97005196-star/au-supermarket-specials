@@ -20,6 +20,11 @@
 //   Thu - Sun               twice a day, 10:17 and 22:17
 // The Cloudflare timer fires at minutes 1, 7, 17, 27, 37, 47 and 57 of every hour; shouldRun() picks
 // the times above.
+//
+// Catch-up mode (added 9 Dec 2026): while the new week's website lists are not completely read yet
+// (Coles lets us read only ~5 pages per update), the update itself writes data/catch_up.json with
+// needed=true. Then extra updates start at :07, :27 and :47 ("fast", every 20 minutes), or at :47 only
+// ("hourly", e.g. while the Woolworths website is down), until every list is complete.
 
 export const REPO = 'rick97005196-star/au-supermarket-specials';
 export const WORKFLOW = 'auto_update.yml';
@@ -37,6 +42,33 @@ export function shouldRun(ms) {
   if (day === 3 && hour < 12) return minute % 10 === 7 ? 'Wednesday morning every 10 minutes' : '';
   if (day === 3) return (minute === 17 || minute === 47) ? 'Wednesday afternoon every 30 minutes' : '';
   return (minute === 17 && (hour === 10 || hour === 22)) ? 'Thu-Sun twice a day' : '';
+}
+
+// Catch-up mode: data/catch_up.json in the (public) repository, written by scripts/catch_up.py
+export const CATCH_UP_URL = `https://raw.githubusercontent.com/${REPO}/main/data/catch_up.json`;
+export const CATCH_UP_MAX_AGE_MS = 12 * 3600 * 1000;   // an old file (updates stopped) is not trusted
+
+/** Is this moment an extra catch-up time for this pace? */
+export function catchUpSlot(ms, pace) {
+  const { minute } = brisbaneTime(ms);
+  if (pace === 'fast') return minute === 7 || minute === 27 || minute === 47;
+  if (pace === 'hourly') return minute === 47;
+  return false;
+}
+
+/** 'catch-up (...)' when catch-up mode asks for an update now, else ''. Never throws. */
+export async function catchUpReason(ms, fetchImpl = fetch) {
+  try {
+    const r = await fetchImpl(`${CATCH_UP_URL}?t=${Math.floor(ms / 60000)}`, { headers: { 'User-Agent': 'au-specials-timer' } });
+    if (!r.ok) return '';
+    const c = await r.json();
+    const updated = Date.parse(c.updated || '');
+    if (!c.needed || Number.isNaN(updated) || ms - updated > CATCH_UP_MAX_AGE_MS) return '';
+    return catchUpSlot(ms, c.pace) ? `catch-up (${(c.why || []).join('; ').slice(0, 200)})` : '';
+  } catch (e) {
+    console.log(`catch-up file not read (${e.message})`);
+    return '';
+  }
 }
 
 const WAITING = new Set(['queued', 'pending', 'waiting', 'requested']);
@@ -66,7 +98,11 @@ function github(env, fetchImpl, path, init = {}) {
 
 /** One timer tick. Returns what happened (also written to the Worker log). */
 export async function tick(ms, env, fetchImpl = fetch, retryWaitMs = 5000) {
-  const reason = shouldRun(ms);
+  let reason = shouldRun(ms);
+  if (!reason) {
+    const { minute } = brisbaneTime(ms);
+    if (minute === 7 || minute === 27 || minute === 47) reason = await catchUpReason(ms, fetchImpl);
+  }
   if (!reason) return 'not a run time';
   if (!env.GH_DISPATCH_TOKEN) {
     console.log('GitHub key (GH_DISPATCH_TOKEN) not set yet - nothing started');

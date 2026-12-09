@@ -1,0 +1,78 @@
+"""
+Is a supermarket's own website answering? Kept between updates in data/site_status.json.
+
+Why: on 8 Dec 2026 Woolworths shut its whole website after a cyber incident (every page answered
+"503 Service Unavailable"). Only the printed catalogue could be read, so the site showed ~1,200
+Woolworths specials instead of ~7,000 and visitors could not tell why. Now:
+  * every update writes down whether the website answered (record());
+  * after DOWN_AFTER_HOURS of "server unavailable" answers the website shows a short notice
+    (export_static_data.py -> stats.json "notices"), and the owner gets one alert (check_data.py);
+  * the first normal answer clears it again.
+A 403 / bot check is NOT an outage (the site works, it only refused us): no public notice for that.
+"""
+import datetime
+import json
+import os
+
+PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', 'site_status.json')
+DOWN_AFTER_HOURS = 1.0      # one failed update can be a hiccup; failures for an hour are an outage
+
+
+def _now():
+    return datetime.datetime.now(datetime.timezone.utc)
+
+
+def _iso(t):
+    return t.strftime('%Y-%m-%dT%H:%M:%SZ')
+
+
+def _parse(s):
+    try:
+        return datetime.datetime.strptime(s, '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=datetime.timezone.utc)
+    except Exception:
+        return None
+
+
+def load(path=PATH):
+    try:
+        with open(path, encoding='utf-8') as f:
+            d = json.load(f)
+        return d if isinstance(d, dict) else {}
+    except Exception:
+        return {}
+
+
+def record(site, ok, reason='', now=None, path=PATH):
+    """ok=True: the website answered normally this update. ok=False: it was unavailable (reason)."""
+    now = now or _now()
+    data = load(path)
+    s = data.get(site) or {}
+    if ok:
+        s = {'ok': True, 'checked': _iso(now)}
+    else:
+        still = not s.get('ok', True) and s.get('down_since')       # the same outage goes on
+        s = {'ok': False, 'checked': _iso(now), 'reason': reason,
+             'down_since': s['down_since'] if still else _iso(now),
+             'alerted': bool(still and s.get('alerted'))}          # check_data.py emails once per outage
+    data[site] = s
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(data, f, ensure_ascii=False, indent=1, sort_keys=True)
+    return s
+
+
+def outage(site, now=None, path=PATH, data=None):
+    """The start time (ISO, UTC) when the website has been unavailable for DOWN_AFTER_HOURS or more, else ''."""
+    s = (data if data is not None else load(path)).get(site) or {}
+    if s.get('ok', True) or 'unavailable' not in (s.get('reason') or ''):
+        return ''
+    since = _parse(s.get('down_since') or '')
+    if not since or ((now or _now()) - since).total_seconds() < DOWN_AFTER_HOURS * 3600:
+        return ''
+    return s['down_since']
+
+
+def reason_of(blocked_reason):
+    """polite.py's block reason -> 'unavailable' (outage) or 'refused' (the site works but refused us)."""
+    r = blocked_reason or ''
+    return 'unavailable' if ('503' in r or '502' in r or '504' in r or 'unreachable' in r) else 'refused'
