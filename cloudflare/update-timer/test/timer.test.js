@@ -115,6 +115,22 @@ test('an update already waiting: no second one is added', quiet(async () => {
   }
 }));
 
+test('a run stuck in the queue for over an hour does not block new updates', quiet(async () => {
+  const old = new Date(RUN_TIME - 30 * 60 * MIN).toISOString();
+  const g = fakeGitHub([
+    { status: 200, body: { workflow_runs: [{ status: 'queued', created_at: old }, { status: 'completed' }] } },
+    { status: 204 },
+  ]);
+  assert.equal(await tick(RUN_TIME, env, g.fetchImpl), 'started');
+  assert.equal(g.calls.length, 2);
+}));
+
+test('a run queued 5 minutes ago still counts as waiting', quiet(async () => {
+  const recent = new Date(RUN_TIME - 5 * MIN).toISOString();
+  const g = fakeGitHub([{ status: 200, body: { workflow_runs: [{ status: 'queued', created_at: recent }] } }]);
+  assert.equal(await tick(RUN_TIME, env, g.fetchImpl), 'already queued');
+}));
+
 test('expired or wrong key: reported as an error, nothing started', quiet(async () => {
   const g = fakeGitHub([{ status: 401, body: { message: 'Bad credentials' } }]);
   await assert.rejects(tick(RUN_TIME, env, g.fetchImpl), /refused the key \(401\)/);
