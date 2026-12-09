@@ -3,6 +3,11 @@
 網址：https://au-supermarket-specials.pages.dev ｜ GitHub：au-supermarket-specials
 （本機「252 超市」資料夾是刻意保留的舊版，最新版以 GitHub 為準）
 
+## 2026-12-09 Woolworths 停擺說明的日期改正
+| 改了什麼 | 為什麼 | 版本 |
+|---|---|---|
+| 網站說明「Woolworths 官網自○月○日起暫停服務」改成 12月8日 | 防護上線時才開始記錄，原本顯示 12月9日；實際 12/8 傍晚（布里斯本 17:39 的更新）就已經讀不到 | PR（claude/woolies-outage-date） |
+
 ## 2026-12-09 換週商品變少：加三道防護
 | 改了什麼 | 為什麼 | 版本 |
 |---|---|---|
