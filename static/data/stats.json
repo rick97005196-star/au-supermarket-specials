@@ -15,11 +15,11 @@
       "household": 487,
       "liquor": 39,
       "meat": 373,
-      "pantry": 870,
+      "pantry": 874,
       "pet": 96,
       "produce": 241,
       "seafood": 57,
-      "snacks": 820
+      "snacks": 816
     },
     "half_price_count": 889,
     "date_range": "Wed 9 Dec 2026 - Tue 15 Dec 2026",
@@ -48,11 +48,11 @@
       "household": 152,
       "liquor": 20,
       "meat": 266,
-      "pantry": 606,
+      "pantry": 609,
       "pet": 53,
       "produce": 210,
       "seafood": 34,
-      "snacks": 508
+      "snacks": 505
     },
     "half_price_count": 0,
     "date_range": "Wed 16 Dec 2026 - Tue 22 Dec 2026",
@@ -65,7 +65,7 @@
       "ALDI": 2490
     }
   },
-  "last_updated": "2026-12-12 00:54:20",
+  "last_updated": "2026-12-12 04:16:24",
   "base_region": "QLD",
   "regions": {
     "QLD": {
@@ -371,5 +371,5 @@
       "kind": "filling"
     }
   ],
-  "data_updated_at": "2026-12-12T00:54:32Z"
+  "data_updated_at": "2026-12-12T04:16:49Z"
 }
