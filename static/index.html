@@ -380,35 +380,11 @@
             </div>
         </div>
 
-        <!-- Feedback -->
-        <div class="toolbar p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-6">
-            <div class="space-y-1">
-                <p class="text-[15px] font-semibold t-ink" data-i18n="feedback_banner_tag">意見回饋</p>
-                <p class="text-[13px] t-ink-2">
-                    <span data-i18n="feedback_banner_text">如對網站功能或商品資訊有任何建議，歡迎來信：</span>
-                    <a href="mailto:rick97005109@gmail.com" class="font-medium t-ink underline underline-offset-2">rick97005109@gmail.com</a>
-                </p>
-            </div>
-            <a href="mailto:rick97005109@gmail.com?subject=澳洲超市特價資訊－意見回饋" class="btn-ghost shrink-0 self-start sm:self-auto">
-                <i class="fa-regular fa-paper-plane text-[12px]"></i>
-                <span data-i18n="feedback_banner_btn">聯絡我們</span>
-            </a>
-        </div>
+        <!-- 2026-12-13 重複入口整理：原本這裡的「意見回饋／聯絡我們」來信區塊拿掉；意見回饋用右下角浮動按鈕，來信信箱在頁尾 -->
     </main>
 
     <!-- ===================== Footer ===================== -->
-    <!-- Anonymous feedback entry -->
-    <section class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 mt-6">
-        <button type="button" class="fb-card" onclick="openFeedback()">
-            <span class="fb-card-icon"><i class="fa-regular fa-comment-dots"></i></span>
-            <span class="min-w-0 text-left">
-                <span class="fb-card-title" data-i18n="fb_entry_title">意見回饋</span>
-                <span class="fb-card-sub" data-i18n="fb_entry_sub">如有建議或發現價格錯誤，歡迎匿名告知</span>
-            </span>
-            <i class="fa-solid fa-chevron-right t-ink-3 text-[12px] ml-auto"></i>
-        </button>
-    </section>
-
+    <!-- 意見回饋只留右下角浮動按鈕（2026-12-13 重複入口整理：原本頁尾上方另有一張意見回饋卡片） -->
     <footer class="border-t b-line mt-4">
         <div class="site-footer max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
             <!-- 1. the site and what it does -->
@@ -421,13 +397,10 @@
             </div>
             <!-- 2. part of the 澳洲打工度假資訊平台 family of websites -->
             <p class="ft-family">
-                <span data-i18n="family_note">本站為「澳洲打工度假資訊平台」系列網站</span> ·
-                <a href="https://au-working-holiday.pages.dev/" class="ft-link"><span data-i18n="family_link">瀏覽其他網站</span></a>
+                <span data-i18n="family_note">本站為「澳洲打工度假資訊平台」系列網站</span>
             </p>
-            <!-- 3. feedback (shared suggestion page) and e-mail -->
+            <!-- 3. e-mail（意見回饋用右下角浮動按鈕） -->
             <p class="ft-feedback">
-                <span data-i18n="footer_feedback_note">發現資料有誤或有功能建議？</span>
-                <a href="https://au-working-holiday.pages.dev/?from=supermarket#suggest" class="ft-link"><span data-i18n="footer_feedback_link">歡迎告知</span></a>
                 <span class="ft-email">Email <a href="mailto:rick97005109@gmail.com?subject=澳洲超市特價資訊－聯絡我們">rick97005109@gmail.com</a></span>
             </p>
             <!-- 4. disclaimer -->
