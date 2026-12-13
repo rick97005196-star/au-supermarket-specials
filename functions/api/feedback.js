@@ -14,8 +14,12 @@
 import { checkOwner, authError } from '../_lib/auth.js';
 const TYPES = ['suggestion', 'data_error', 'bug', 'other'];
 const SITE = 'au-supermarket-specials.pages.dev';
-// 主網站的「打工度假政策指南」(/policy/) Q&A 提問也送到這個意見箱，站長在 /admin.html 一起看（2026-12-13）
-const PARTNERS = ['au-working-holiday.pages.dev'];
+// 全站共用一個意見箱（2026-12-13 整合）：主網站的意見表單、各網站左下角「意見回饋」按鈕（feedback-widget.js）、
+// 打工度假指南 Q&A 提問都送到這裡，站長在 /admin.html 一起看。訊息開頭加【意見回饋｜網站名】分辨來源。
+const PARTNERS = ['au-working-holiday.pages.dev', 'workingholiday-qld.pages.dev', 'au-pharmacy-specials.pages.dev',
+    'au-deals-map.pages.dev', 'au-road-guide.pages.dev', 'au-birthday-deals.pages.dev', 'au-store-guide.pages.dev'];
+const SITE_NAMES = { hub: '平台主網站', qld: '全澳打工職缺', postcode: '集簽郵遞區號查詢', pharmacy: 'Chemist Warehouse 特價',
+    deals: '活動優惠地圖', road: '交通法規', birthday: '生日優惠', stores: '商店對照', sim: '預付卡比較', policy: '打工度假指南' };
 
 const json = (obj, status = 200, headers = {}) => new Response(JSON.stringify(obj), {
     status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...headers }
@@ -61,8 +65,11 @@ export async function onRequestPost({ request, env }) {
     try { d = JSON.parse(raw); } catch (e) { return json({ ok: false, error: 'bad_json' }, 400, h); }
     if (!d || typeof d !== 'object' || Array.isArray(d)) return json({ ok: false, error: 'bad_json' }, 400, h);
     if (d.botcheck) return json({ ok: true }, 200, h);                       // robot: pretend success
-    const message = String(d.message || '').trim().slice(0, 1000);
+    let message = String(d.message || '').trim().slice(0, 1000);
     if (message.length < 2) return json({ ok: false, error: 'empty' }, 400, h);
+    // 其他網站送來的：開頭標出網站名（已自己標好【…】的，例如指南 Q&A，就不再加）
+    const siteName = SITE_NAMES[String(d.site || '')];
+    if (siteName && !message.startsWith('【')) message = `【意見回饋｜${siteName}】` + message;
     const type = TYPES.includes(d.type) ? d.type : 'other';
     const short = (v) => String(v || '').slice(0, 16);
 
