@@ -365,3 +365,7 @@ html.dark .tag-half,html.dark .badge.half{background:#c8321f;color:#fff}
 /* 站名改成 Chemist Warehouse：只在英文和中文之間換行，不把「查詢」拆開 */
 .brand-name{word-break:keep-all;overflow-wrap:anywhere}
 @media (max-width:640px){.hero-card h1{font-size:24px}}
+
+/* 2026-12-13 全站排版檢查：日文標題依詞換行（不再出現「未／発表」），韓文標題不在字中間斷開 */
+html[lang="ja"] :is(h1,h2,h3){word-break:auto-phrase}
+html[lang="ko"] :is(h1,h2,h3){word-break:keep-all;overflow-wrap:anywhere}
