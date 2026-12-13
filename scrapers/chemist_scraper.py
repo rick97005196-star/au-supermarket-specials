@@ -124,14 +124,32 @@ def saving_of(price: float, desc: str) -> Tuple[float, str]:
 
 
 def _first_uri(v) -> str:
+    """The first link in a Nexus field. The feed has used several shapes for the same field:
+    '[{"uri": "https://..."}]' (a JSON text), [{"uri": ...}], ["https://..."] (since the 14 Dec 2026 catalogue)
+    and a bare "https://..." text. All of them are read, so a change of shape never empties the pictures again."""
     if isinstance(v, str):
-        try:
-            v = json.loads(v)
-        except ValueError:
-            return ''
-    if isinstance(v, list) and v and isinstance(v[0], dict):
-        return v[0].get('uri') or ''
+        t = v.strip()
+        if t.startswith('[') or t.startswith('{'):
+            try:
+                v = json.loads(t)
+            except ValueError:
+                return ''
+        else:
+            return _fix_link(t)
+    if isinstance(v, dict):
+        v = [v]
+    if isinstance(v, list) and v:
+        first = v[0]
+        if isinstance(first, dict):
+            first = first.get('uri') or first.get('url') or ''
+        if isinstance(first, str):
+            return _fix_link(first.strip())
     return ''
+
+
+def _fix_link(u: str) -> str:
+    # the 14 Dec 2026 feed writes "https://www.www.chemistwarehouse.com.au/buy/..." (a typo in the feed)
+    return re.sub(r'^(https?://)(?:www\.)+', r'\1www.', u) if 'chemistwarehouse' in u else u
 
 
 def items_from_regions(regions) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:

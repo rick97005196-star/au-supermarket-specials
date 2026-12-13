@@ -157,6 +157,15 @@ function priceHTML(display, price) {
   return esc(txt);
 }
 
+// product photo box: the catalogue's own photo; with no photo (or one that fails to load) the box shows the
+// category's icon on a soft background, never a big empty white square
+function picBox(cls, it, lazy) {
+  const img = safeUrl(it.image_url, true);
+  const ph = `<span class="pic-ph">${icon(it.dept)}</span>`;
+  if (!img) return `<div class="${cls} no-img">${ph}</div>`;
+  return `<div class="${cls}">${ph}<img src="${esc(img)}" alt=""${lazy ? ' loading="lazy"' : ''} decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('no-img');this.remove()"></div>`;
+}
+
 function card(it, k) {
   const t = T();
   const url = safeUrl(it.url);
@@ -172,8 +181,7 @@ function card(it, k) {
     const thumb = /^\d+$/.test(it.pid) ? `<span class="thumb"><img src="https://static.chemistwarehouse.com.au/ams/media/pi/${it.pid}/2DF_200.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></span>` : '';
     return `${open('row')}${thumb}<div class="info">${dept}${title}</div><span class="go">${esc(t.go)}</span>${close}`;
   }
-  const img = safeUrl(it.image_url, true);
-  const pic = `<div class="pic">${img ? `<img src="${esc(img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}</div>`;
+  const pic = picBox('pic', it, true);
   if (it.ended) {
     // last catalogue, already ended: its price only as a reference, never as a saving on now
     const old = `<span class="badge ended">${esc(t.lastBadge)}</span>`;
@@ -194,7 +202,6 @@ let lastFocus = null;
 function openDlg(it) {
   const t = T();
   const url = safeUrl(it.url);
-  const img = safeUrl(it.image_url, true);
   const own = localName(it);
   const half = !it.ended && /1\/2 price/i.test(it.discount_desc);
   const tags = [`<span class="tag tag-dept">${icon(it.dept)}${esc(deptName(it.dept))}</span>`];
@@ -210,7 +217,7 @@ function openDlg(it) {
   const src = it.discount_desc ? `<div class="d-box"><div class="d-box-t">${esc(t.dlgSrc)}</div><p lang="en">${esc(it.discount_desc)}</p></div>` : '';
   $('dlgBody').innerHTML = `
     <div class="d-top">
-      <div class="d-pic">${img ? `<img src="${esc(img)}" alt="" decoding="async" referrerpolicy="no-referrer">` : ''}</div>
+      ${picBox('d-pic', it, false)}
       <div class="d-info">
         <h2 id="dlgTitle" class="d-title">${esc(own || it.title)}</h2>
         ${own ? `<p class="d-en" lang="en">${esc(it.title)}</p>` : ''}
