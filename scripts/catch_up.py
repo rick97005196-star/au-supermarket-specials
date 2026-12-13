@@ -66,24 +66,30 @@ def woolies_reasons(mem, week):
     return [f"Woolworths 其他特價還有 {len(missing)} 個清單沒讀完"] if missing else []
 
 
-def decide(coles_mem, woolies_mem, woolies_down, now=None):
+COLES_SLOW_AFTER_HOURS = 6     # Coles refusing us for this long: knock once an hour, not every 20 minutes
+
+
+def decide(coles_mem, woolies_mem, woolies_down, now=None, coles_refused=False):
     """(needed, pace, why)."""
     from scrapers.coles_web import coles_week_start
     from scrapers.woolies_scraper import woolies_week_start, woolies_switching
     now = now or datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
     coles = coles_reasons(coles_mem, coles_week_start(now))
     woolies = [] if woolies_switching(now) else woolies_reasons(woolies_mem, woolies_week_start(now))
+    if coles and coles_refused:
+        coles = [f"{coles[0]}（Coles 官網拒絕讀取超過 {COLES_SLOW_AFTER_HOURS} 小時，每小時試一次）"] + coles[1:]
     if woolies and woolies_down:
         woolies = [f"{woolies[0]}（官網目前無法使用，每小時看一次是否恢復）"] + woolies[1:]
     why = coles + woolies
-    pace = 'fast' if (coles or (woolies and not woolies_down)) else 'hourly'
+    pace = 'fast' if ((coles and not coles_refused) or (woolies and not woolies_down)) else 'hourly'
     return bool(why), pace, why
 
 
 def main():
     from scrapers import site_status
     down = bool(site_status.outage('woolworths'))
-    needed, pace, why = decide(_load('coles_web.json'), _load('woolies_web.json'), down)
+    refused = bool(site_status.failing_since('coles', COLES_SLOW_AFTER_HOURS))
+    needed, pace, why = decide(_load('coles_web.json'), _load('woolies_web.json'), down, coles_refused=refused)
     now = datetime.datetime.now(datetime.timezone.utc)
     out = {'needed': needed, 'pace': pace if needed else '', 'why': why, 'updated': now.strftime('%Y-%m-%dT%H:%M:%SZ')}
     # the same answer as last time: keep its time (no new commit just for the clock), unless it is getting old

@@ -48,6 +48,14 @@ class SiteStatus(unittest.TestCase):
         d = site_status.record('woolworths', False, 'unavailable (HTTP 503)', now=self.t0 + dt.timedelta(hours=3), path=self.path)
         self.assertFalse(d['alerted'])
 
+    def test_failing_since_counts_refusals_too(self):
+        site_status.record('coles', False, 'refused (HTTP 403)', now=self.t0, path=self.path)
+        self.assertEqual(site_status.failing_since('coles', 6, now=self.t0 + dt.timedelta(hours=5), path=self.path), '')
+        self.assertEqual(site_status.failing_since('coles', 6, now=self.t0 + dt.timedelta(hours=7), path=self.path),
+                         '2026-12-08T22:27:00Z')
+        site_status.record('coles', True, now=self.t0 + dt.timedelta(hours=8), path=self.path)
+        self.assertEqual(site_status.failing_since('coles', 6, now=self.t0 + dt.timedelta(hours=9), path=self.path), '')
+
     def test_reason_of(self):
         self.assertEqual(site_status.reason_of('HTTP 503'), 'unavailable')
         self.assertEqual(site_status.reason_of('unreachable'), 'unavailable')
@@ -101,6 +109,15 @@ class CatchUp(unittest.TestCase):
     def test_coles_missing_stays_fast_even_when_woolies_down(self):
         empty = {'week': self.WEEK, 'items': {}, 'last_full': 0, 'groups': {}}
         self.assertEqual(catch_up.decide(self.coles(pages_done=3), empty, True, now=self.NOW)[1], 'fast')
+
+    def test_coles_refused_for_long_slows_to_hourly(self):
+        needed, pace, why = catch_up.decide(self.coles(pages_done=3), woolies_done(self.WEEK), False, now=self.NOW,
+                                            coles_refused=True)
+        self.assertTrue(needed); self.assertEqual(pace, 'hourly'); self.assertIn('每小時', why[0])
+
+    def test_coles_refused_but_woolies_missing_and_up_stays_fast(self):
+        empty = {'week': self.WEEK, 'items': {}, 'last_full': 0, 'groups': {}}
+        self.assertEqual(catch_up.decide(self.coles(pages_done=3), empty, False, now=self.NOW, coles_refused=True)[1], 'fast')
 
 
 if __name__ == '__main__':

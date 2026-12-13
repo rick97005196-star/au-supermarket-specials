@@ -248,7 +248,8 @@ stats['next_ranges'] = sorted({it['date_range'] for it in _next if it.get('date_
 # Notices for visitors (shown above the products, app.js renderStoreNotices):
 #  * a supermarket website is down (scrapers/site_status.py) - e.g. Woolworths 8 Dec 2026, cyber incident:
 #    only its printed catalogue can be read, so it has far fewer products than usual
-#  * this week's Coles website lists are still being read (scripts/catch_up.py, written just before this)
+#  * this week's Coles website lists are still being read (scripts/catch_up.py, written just before this),
+#    or the Coles website has refused us for hours (only the catalogue and the pages read so far are shown)
 stats['notices'] = []
 try:
     from scrapers import site_status as _ss
@@ -261,7 +262,10 @@ try:
     with open('data/catch_up.json', encoding='utf-8') as _f:
         _cu = json.load(_f)
     if _cu.get('needed') and any(w.startswith('Coles') for w in _cu.get('why') or []):
-        stats['notices'].append({'store': 'Coles', 'kind': 'filling'})
+        # refused for long (9-13 Dec 2026: days): "complete within a day" would not be true - say what is shown
+        _cref = _ss.failing_since('coles', 6)
+        stats['notices'].append({'store': 'Coles', 'kind': 'refused', 'since': _cref} if _cref
+                                else {'store': 'Coles', 'kind': 'filling'})
 except Exception:
     pass
 stats['data_updated_at'] = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')

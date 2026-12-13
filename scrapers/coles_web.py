@@ -162,6 +162,7 @@ THIN_REFRESH_HOURS = 1
 # only after GOOD_REFRESH_HOURS, and only while All specials is not half way through.
 GOOD_REFRESH_HOURS = 24
 
+_read_any = []             # pages were read from the website in this update (site status)
 _session = []              # ONE browser identity for the whole update, shared by both lists
 
 
@@ -232,6 +233,18 @@ def _read_pages(mem, url, to_item, time_budget):
             mem['full_started'] = mem.get('pass_started') or mem['last_full']
             mem['pages_done'] = 0
             break
+    # Did the Coles website let us in this update? (scrapers/site_status.py: when it refuses us for long,
+    # the site says so instead of "still being added", and the extra catch-up updates slow down to hourly)
+    try:
+        from scrapers import site_status
+        if read:
+            _read_any.append(1)
+            site_status.record('coles', True)
+        elif is_blocked('coles') and not _read_any:
+            from scrapers.polite import summary
+            site_status.record('coles', False, f"refused ({summary()[1].get('coles', '')})")
+    except Exception as e:
+        print(f"Coles website status not saved: {e}")
     return read, added, start_page
 
 

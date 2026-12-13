@@ -1061,6 +1061,7 @@ function updateStatsDisplay() {
 // Short notices from stats.json "notices" (export_static_data.py), this week only:
 //   website_down - a supermarket's website is down, only its catalogue can be read (Woolworths 8 Dec 2026)
 //   filling      - this week's Coles website lists are still being read (catch-up mode)
+//   refused      - the Coles website has refused us for hours: only the catalogue and pages read so far
 function renderStoreNotices() {
     const box = document.getElementById('storeNotices');
     if (!box) return;
@@ -1077,6 +1078,7 @@ function renderStoreNotices() {
     notes.forEach(n => {
         if (n.kind === 'website_down' && n.store === 'Woolworths') lines.push(t('notice_woolies_down', { date: fmtDate(n.since) }));
         else if (n.kind === 'filling' && n.store === 'Coles') lines.push(t('notice_coles_filling'));
+        else if (n.kind === 'refused' && n.store === 'Coles') lines.push(t('notice_coles_refused', { date: fmtDate(n.since) }));
     });
     box.replaceChildren(...lines.map(text => {
         const p = document.createElement('p');

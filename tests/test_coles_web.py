@@ -16,6 +16,8 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from scrapers import coles_web  # noqa: E402
+from scrapers import site_status  # noqa: E402
+site_status.PATH = os.path.join(tempfile.mkdtemp(), 'site_status.json')   # never touch the real data/site_status.json
 from scrapers.coles_web import product_to_item, special_to_item  # noqa: E402
 from scrapers.regions import SPECIAL_DESC  # noqa: E402
 from scrapers.updater import _is_lasting  # noqa: E402
