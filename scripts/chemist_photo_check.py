@@ -6,7 +6,8 @@ On 13 Dec 2026 the catalogue feed changed the shape of its photo field and every
 with no error anywhere. This check makes that kind of change send the owner an email (the run is marked
 failed) instead of going unnoticed:
   1. the catalogue on now has 20+ products but fewer than 80% of them have a photo address, or
-  2. most of a small sample of photo addresses do not load (wrong address, the image host blocks us, ...).
+  2. most of a small sample of photo addresses do not load -> only a warning in the log, never an email:
+     the image host can refuse GitHub's servers while visitors' browsers load the photos fine (seen 13 Dec 2026).
 It never stops the update: the site goes up as usual (cards with no photo show the category icon instead).
 
   python scripts/chemist_photo_check.py        -> prints the result for static/data/specials.json
@@ -36,7 +37,8 @@ def share_problem(items):
 
 def loads(url, timeout=20):
     try:
-        req = urllib.request.Request(url, headers={'User-Agent': UA, 'Referer': 'https://au-pharmacy-specials.pages.dev/'})
+        # no Referer, like the site's own <img referrerpolicy="no-referrer">
+        req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'image/avif,image/webp,image/png,image/*,*/*;q=0.8'})
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return r.status == 200 and (r.headers.get('Content-Type') or '').startswith('image/')
     except Exception:
@@ -57,7 +59,12 @@ def load_problem(items, fetch=loads):
 
 
 def check(items, fetch=loads):
-    return [p for p in (share_problem(items), load_problem(items, fetch)) if p]
+    """Problems that email the owner: photo addresses missing. Photos that do not load from here are printed
+    as a warning only."""
+    warn = load_problem(items, fetch)
+    if warn:
+        print(f"::warning::{warn}（只記錄不寄信：GitHub 伺服器可能被圖片主機擋，瀏覽器通常正常）")
+    return [p for p in (share_problem(items),) if p]
 
 
 if __name__ == '__main__':

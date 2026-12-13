@@ -96,7 +96,7 @@ from chemist_photo_check import check as photo_check
 ok = [{'store': 'Chemist Warehouse', 'image_url': f'https://x/{i}.png'} for i in range(30)]
 assert photo_check(ok, fetch=lambda u: True) == []
 assert len(photo_check([dict(it, image_url='') for it in ok], fetch=lambda u: True)) == 1          # no photo addresses
-assert len(photo_check(ok, fetch=lambda u: False)) == 1                                           # addresses that do not load
+assert photo_check(ok, fetch=lambda u: False) == []                                               # do not load from here: warning only, no email
 assert photo_check(ok[:5], fetch=lambda u: False) == []                                           # too few to judge (catalogue gap)
 print('photo checks OK')
 
