@@ -3,6 +3,11 @@
 網址：https://au-supermarket-specials.pages.dev ｜ GitHub：au-supermarket-specials
 （本機「252 超市」資料夾是刻意保留的舊版，最新版以 GitHub 為準）
 
+## 2026-12-13 全站排版檢查：日韓標題換行
+| 改了什麼 | 為什麼 | 版本 |
+|---|---|---|
+| 小黃屋 chemist/style.css、超市 static/design.css：日文標題（h1–h3）改依詞換行（auto-phrase），韓文標題不在字中間斷開；CSS 版本號更新 | 小黃屋日文首屏標題「次回カタログはまだ未発表」被拆成「未／発表」 | 本 PR |
+
 ## 2026-12-13 站長後台：回國前併進打工度假指南
 | 改了什麼 | 為什麼 | 版本 |
 |---|---|---|
