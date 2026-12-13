@@ -12,8 +12,8 @@ import { checkOwner, authError } from '../_lib/auth.js';
 const SITES = [
     { code: 'hub', name: '主網站', host: 'au-working-holiday.pages.dev' },
     { code: 'sim', name: '預付卡比較', host: 'au-working-holiday.pages.dev', path: '/sim', since: '2026-11-29' },
-    { code: 'leaving', name: '報稅與退休金', host: 'au-working-holiday.pages.dev', path: '/leaving', since: '2026-11-28' },
-    { code: 'policy', name: '打工度假政策指南', host: 'au-working-holiday.pages.dev', path: '/policy', since: '2026-12-13' },
+    // 回國前（原 /leaving/）2026-12-13 併進打工度假指南 /policy/leaving.html，舊網址自動轉過去，所以合成一列
+    { code: 'policy', name: '打工度假指南', host: 'au-working-holiday.pages.dev', path: '/policy', since: '2026-12-13' },
     { code: 'supermarket', name: '超市特價', host: 'au-supermarket-specials.pages.dev' },
     { code: 'pharmacy', name: 'Chemist Warehouse（小黃屋）', host: 'au-pharmacy-specials.pages.dev', since: '2026-11-29' },
     { code: 'qld', name: '集簽職缺', host: 'workingholiday-qld.pages.dev' },
@@ -26,7 +26,7 @@ const SITES = [
 ];
 // since: the day its statistics began (a new page, or Web Analytics switched on later; Brisbane date). The owner page
 // marks the row and does not compare weeks before it. A new site or page added here should get one too.
-// A site with a path lives inside another site's address (主網站 /sim/, /leaving/ and /policy/, 集簽 /postcode/).
+// A site with a path lives inside another site's address (主網站 /sim/, /policy/ and /stores/, 集簽 /postcode/).
 // It gets its own row; its visits are left out of the parent site's row so nothing is counted twice.
 const MAIN = SITES.filter(s => !s.path);
 const SUB = SITES.filter(s => s.path);

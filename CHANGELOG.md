@@ -3,6 +3,11 @@
 網址：https://au-supermarket-specials.pages.dev ｜ GitHub：au-supermarket-specials
 （本機「252 超市」資料夾是刻意保留的舊版，最新版以 GitHub 為準）
 
+## 2026-12-13 站長後台：回國前併進打工度假指南
+| 改了什麼 | 為什麼 | 版本 |
+|---|---|---|
+| 「所有網站」拿掉「報稅與退休金」（/leaving）一列，「打工度假政策指南」改名「打工度假指南」 | 主網站把 /leaving/ 併進 /policy/leaving.html，舊網址自動轉過去 | 本 PR |
+
 ## 2026-12-13 站長後台：商店對照改算主網站 /stores/
 | 改了什麼 | 為什麼 | 版本 |
 |---|---|---|
