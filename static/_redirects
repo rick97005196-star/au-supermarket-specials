@@ -1,0 +1,5 @@
+# 舊的 /chemist/ 小黃屋頁已獨立成 au-pharmacy-specials.pages.dev（2026-11-24）。
+# 沒有這條時 /chemist/ 會顯示超市首頁，舊書籤、舊連結一律轉到小黃屋網站。
+/chemist https://au-pharmacy-specials.pages.dev/ 301
+/chemist/ https://au-pharmacy-specials.pages.dev/ 301
+/chemist/* https://au-pharmacy-specials.pages.dev/ 301
