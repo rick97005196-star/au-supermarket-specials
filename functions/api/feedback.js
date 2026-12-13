@@ -14,10 +14,28 @@
 import { checkOwner, authError } from '../_lib/auth.js';
 const TYPES = ['suggestion', 'data_error', 'bug', 'other'];
 const SITE = 'au-supermarket-specials.pages.dev';
+// 主網站的「打工度假政策指南」(/policy/) Q&A 提問也送到這個意見箱，站長在 /admin.html 一起看（2026-12-13）
+const PARTNERS = ['au-working-holiday.pages.dev'];
 
-const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
-    status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }
+const json = (obj, status = 200, headers = {}) => new Response(JSON.stringify(obj), {
+    status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...headers }
 });
+
+// Which site sent the request: '' = not allowed; for the hub, CORS headers let its page read the reply
+function sender(request) {
+    const origin = request.headers.get('Origin') || request.headers.get('Referer') || '';
+    let host = '';
+    try { host = new URL(origin).hostname; } catch (e) {}
+    if (host === SITE || host.endsWith('.' + SITE) || host === 'localhost' || host === '127.0.0.1') return { ok: true, cors: host === SITE || host.endsWith('.' + SITE) ? {} : { 'Access-Control-Allow-Origin': new URL(origin).origin, Vary: 'Origin' } };
+    if (PARTNERS.some(h => host === h || host.endsWith('.' + h))) return { ok: true, cors: { 'Access-Control-Allow-Origin': new URL(origin).origin, Vary: 'Origin' } };
+    return { ok: false, cors: {} };
+}
+
+export function onRequestOptions({ request }) {
+    const s = sender(request);
+    if (!s.ok || !s.cors['Access-Control-Allow-Origin']) return new Response(null, { status: 403 });
+    return new Response(null, { status: 204, headers: { ...s.cors, 'Access-Control-Allow-Methods': 'POST', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400' } });
+}
 
 async function sha256(text) {
     const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
@@ -34,19 +52,17 @@ async function ensureTable(db) {
 
 
 export async function onRequestPost({ request, env }) {
-    const origin = request.headers.get('Origin') || request.headers.get('Referer') || '';
-    let host = '';
-    try { host = new URL(origin).hostname; } catch (e) {}
-    if (!(host === SITE || host.endsWith('.' + SITE) || host === 'localhost' || host === '127.0.0.1')) return json({ ok: false, error: 'Forbidden' }, 403);
-    if (!env.FEEDBACK_DB) return json({ ok: false, error: 'no_db' });
+    const s = sender(request), h = s.cors;
+    if (!s.ok) return json({ ok: false, error: 'Forbidden' }, 403, h);
+    if (!env.FEEDBACK_DB) return json({ ok: false, error: 'no_db' }, 200, h);
     const raw = await request.text();
-    if (raw.length > 8000) return json({ ok: false, error: 'too_long' }, 413);
+    if (raw.length > 8000) return json({ ok: false, error: 'too_long' }, 413, h);
     let d;
-    try { d = JSON.parse(raw); } catch (e) { return json({ ok: false, error: 'bad_json' }, 400); }
-    if (!d || typeof d !== 'object' || Array.isArray(d)) return json({ ok: false, error: 'bad_json' }, 400);
-    if (d.botcheck) return json({ ok: true });                       // robot: pretend success
+    try { d = JSON.parse(raw); } catch (e) { return json({ ok: false, error: 'bad_json' }, 400, h); }
+    if (!d || typeof d !== 'object' || Array.isArray(d)) return json({ ok: false, error: 'bad_json' }, 400, h);
+    if (d.botcheck) return json({ ok: true }, 200, h);                       // robot: pretend success
     const message = String(d.message || '').trim().slice(0, 1000);
-    if (message.length < 2) return json({ ok: false, error: 'empty' }, 400);
+    if (message.length < 2) return json({ ok: false, error: 'empty' }, 400, h);
     const type = TYPES.includes(d.type) ? d.type : 'other';
     const short = (v) => String(v || '').slice(0, 16);
 
@@ -56,11 +72,11 @@ export async function onRequestPost({ request, env }) {
     const ipHash = (await sha256((request.headers.get('CF-Connecting-IP') || 'x') + '|' + day + '|au-specials')).slice(0, 16);
     const since = new Date(Date.now() - 3600 * 1000).toISOString();
     const recent = await db.prepare('SELECT COUNT(*) AS n FROM feedback WHERE ip_hash = ? AND created_at > ?').bind(ipHash, since).first();
-    if (recent && recent.n >= 5) return json({ ok: false, error: 'too_many' }, 429);
+    if (recent && recent.n >= 5) return json({ ok: false, error: 'too_many' }, 429, h);
 
     const res = await db.prepare('INSERT INTO feedback (created_at, type, message, lang, region, device, ip_hash) VALUES (?, ?, ?, ?, ?, ?, ?)')
         .bind(new Date().toISOString(), type, message, short(d.lang), short(d.region), short(d.device), ipHash).run();
-    return json({ ok: true, id: res.meta && res.meta.last_row_id });
+    return json({ ok: true, id: res.meta && res.meta.last_row_id }, 200, h);
 }
 
 export async function onRequestGet({ request, env }) {
