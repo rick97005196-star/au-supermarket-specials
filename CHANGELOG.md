@@ -3,6 +3,11 @@
 網址：https://au-supermarket-specials.pages.dev ｜ GitHub：au-supermarket-specials
 （本機「252 超市」資料夾是刻意保留的舊版，最新版以 GitHub 為準）
 
+## 2026-12-13 意見箱接收主網站「打工度假政策指南」提問；站長後台加這頁流量
+| 改了什麼 | 為什麼 | 版本 |
+|---|---|---|
+| functions/api/feedback.js 允許主網站（au-working-holiday.pages.dev）送出並回 CORS，訊息開頭標【打工度假政策・Q&A 建議｜類別】、地區欄顯示「打工度假政策」；functions/api/sites.js 加 /policy 一列（12/13 起統計） | 主網站新增 /policy/，使用者要在站長後台看到訪客提出的問題並篩選，也要看流量 | 本 PR |
+
 ## 2026-12-13 舊的 /chemist/ 網址轉到小黃屋網站
 | 改了什麼 | 為什麼 | 版本 |
 |---|---|---|
