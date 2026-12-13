@@ -99,3 +99,20 @@ assert len(photo_check([dict(it, image_url='') for it in ok], fetch=lambda u: Tr
 assert len(photo_check(ok, fetch=lambda u: False)) == 1                                           # addresses that do not load
 assert photo_check(ok[:5], fetch=lambda u: False) == []                                           # too few to judge (catalogue gap)
 print('photo checks OK')
+
+# a saved catalogue with no photos at all (read by the older reader) is read again at once, not after 6 hours
+import shutil, sqlite3, tempfile
+import database
+from scrapers.updater import _cw_saved_no_photos
+if os.path.exists(database.DB_PATH):
+    _tmp = tempfile.mkdtemp(); shutil.copy(database.DB_PATH, os.path.join(_tmp, 's.db')); _orig = database.DB_PATH
+    database.DB_PATH = os.path.join(_tmp, 's.db')
+    _c = sqlite3.connect(database.DB_PATH)
+    _c.execute("DELETE FROM specials WHERE store = 'Chemist Warehouse'")
+    _c.executemany("INSERT INTO specials (store, period, title, price, image_url) VALUES ('Chemist Warehouse', 'current', ?, 1, '')",
+                   [(f'T{i}',) for i in range(25)]); _c.commit()
+    assert _cw_saved_no_photos()
+    _c.execute("UPDATE specials SET image_url = 'https://x/a.png' WHERE store = 'Chemist Warehouse'"); _c.commit()
+    assert not _cw_saved_no_photos()
+    database.DB_PATH = _orig
+    print('re-read when no photos OK')

@@ -148,6 +148,17 @@ def _cw_saved_range_over(today):
     return not ends or max(ends) < today
 
 
+def _cw_saved_no_photos():
+    """The saved catalogue (20+ products) has no photo addresses at all: it was read by an older reader that
+    did not understand the feed (13 Dec 2026), so it is read again now instead of waiting 6 hours."""
+    from database import get_db
+    with get_db() as conn:
+        n, with_photo = conn.execute(
+            "SELECT COUNT(*), SUM(CASE WHEN image_url LIKE 'https://%' THEN 1 ELSE 0 END) FROM specials WHERE store = ?",
+            (CW,)).fetchone()
+    return (n or 0) >= 20 and not with_photo
+
+
 def update_chemist_warehouse(now=None):
     import datetime as _dt
     from scrapers.chemist_scraper import scrape_chemist_warehouse, _today
@@ -155,7 +166,7 @@ def update_chemist_warehouse(now=None):
     now = now or _dt.datetime.utcnow()
     today = _today()
     last = _meta('cw_last_read')
-    if last and not _cw_saved_range_over(today):
+    if last and not _cw_saved_range_over(today) and not _cw_saved_no_photos():
         try:
             if (now - _dt.datetime.strptime(last, '%Y-%m-%d %H:%M:%S')).total_seconds() < CW_EVERY_HOURS * 3600:
                 print(f" Chemist Warehouse was read less than {CW_EVERY_HOURS} hours ago - keeping the saved catalogue")
