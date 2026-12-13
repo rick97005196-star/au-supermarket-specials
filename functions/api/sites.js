@@ -10,19 +10,19 @@
  */
 import { checkOwner, authError } from '../_lib/auth.js';
 const SITES = [
-    { code: 'hub', name: '主網站', host: 'au-working-holiday.pages.dev' },
-    { code: 'sim', name: '預付卡比較', host: 'au-working-holiday.pages.dev', path: '/sim', since: '2026-11-29' },
+    { code: 'hub', name: '澳洲打工度假資訊平台', host: 'au-working-holiday.pages.dev' },
+    { code: 'sim', name: '澳洲預付卡方案比較', host: 'au-working-holiday.pages.dev', path: '/sim', since: '2026-11-29' },
     // 回國前（原 /leaving/）2026-12-13 併進打工度假指南 /policy/leaving.html，舊網址自動轉過去，所以合成一列
-    { code: 'policy', name: '打工度假指南', host: 'au-working-holiday.pages.dev', path: '/policy', since: '2026-12-13' },
-    { code: 'supermarket', name: '超市特價', host: 'au-supermarket-specials.pages.dev' },
-    { code: 'pharmacy', name: 'Chemist Warehouse（小黃屋）', host: 'au-pharmacy-specials.pages.dev', since: '2026-11-29' },
-    { code: 'qld', name: '集簽職缺', host: 'workingholiday-qld.pages.dev' },
-    { code: 'postcode', name: '郵遞區號查詢', host: 'workingholiday-qld.pages.dev', path: '/postcode', since: '2026-11-29' },
-    { code: 'deals', name: '活動優惠', host: 'au-deals-map.pages.dev' },
-    { code: 'road', name: '交通法規', host: 'au-road-guide.pages.dev' },
-    { code: 'birthday', name: '生日優惠', host: 'au-birthday-deals.pages.dev' },
+    { code: 'policy', name: '澳洲打工度假指南', host: 'au-working-holiday.pages.dev', path: '/policy', since: '2026-12-13' },
+    { code: 'supermarket', name: '澳洲超市特價資訊', host: 'au-supermarket-specials.pages.dev' },
+    { code: 'pharmacy', name: 'Chemist Warehouse 特價查詢', host: 'au-pharmacy-specials.pages.dev', since: '2026-11-29' },
+    { code: 'qld', name: '澳洲打工度假職缺', host: 'workingholiday-qld.pages.dev' },
+    { code: 'postcode', name: '指定工作郵遞區號查詢', host: 'workingholiday-qld.pages.dev', path: '/postcode', since: '2026-11-29' },
+    { code: 'deals', name: '澳洲活動與優惠地圖', host: 'au-deals-map.pages.dev' },
+    { code: 'road', name: '澳洲道路交通規則指南', host: 'au-road-guide.pages.dev' },
+    { code: 'birthday', name: '澳洲生日優惠指南', host: 'au-birthday-deals.pages.dev' },
     // 商店對照 2026-12-13 搬進主網站 /stores/（舊網址 au-store-guide 自動轉過去）；之前的數字留在 Cloudflare 舊網站
-    { code: 'stores', name: '商店對照', host: 'au-working-holiday.pages.dev', path: '/stores', since: '2026-12-13' }
+    { code: 'stores', name: '澳洲商店對照指南', host: 'au-working-holiday.pages.dev', path: '/stores', since: '2026-12-13' }
 ];
 // since: the day its statistics began (a new page, or Web Analytics switched on later; Brisbane date). The owner page
 // marks the row and does not compare weeks before it. A new site or page added here should get one too.
