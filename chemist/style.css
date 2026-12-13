@@ -178,13 +178,13 @@ html[data-theme="dark"]{--oz-mark:rgba(255,212,92,.38)}
 @media (min-width:641px),(hover:hover) and (pointer:fine){.chips{flex-wrap:wrap;overflow:visible}.hot{flex-wrap:wrap;overflow:visible;row-gap:6px}}
 
 /* ===== 全站統一語言按鈕（2026-12-06：讓切換語言更明顯）=====
-   黃色底＋地球＋下拉箭頭；手機也顯示地球。各站同一套，改這裡要一起改其他網站。 */
-.lang-pill{background:#F1E6D6!important;border:1.5px solid #CDB394!important;border-radius:10px!important;color:#4A3826!important;font-weight:700!important;gap:6px!important;padding:0 10px!important;box-shadow:none!important}
-.lang-pill:hover{background:#E9DAC6!important}
-.lang-pill .lp-g{display:inline-block!important;flex:none;width:17px!important;height:17px!important;color:#8A6A45!important}
-html.dark .lang-pill{background:rgba(255,212,92,.14)!important;border-color:rgba(255,212,92,.6)!important;color:#FFE7A3!important}
-html.dark .lang-pill:hover{background:rgba(255,212,92,.24)!important}
-html.dark .lang-pill .lp-g{color:#FFD45C!important}
+   地球＋下拉箭頭；手機也顯示地球。2026-12-13 起底色、框線、字重跟其他頁首按鈕一致（白底細框）。各站同一套，改這裡要一起改其他網站。 */
+.lang-pill{background:#FFFDFA!important;border:1px solid #D3C3AE!important;border-radius:10px!important;color:#2A2F36!important;font-weight:600!important;gap:6px!important;padding:0 12px!important;box-shadow:none!important}
+.lang-pill:hover{background:#F1E6D6!important}
+.lang-pill .lp-g{display:inline-block!important;flex:none;width:17px!important;height:17px!important;color:currentColor!important}
+html.dark .lang-pill{background:#1A1A1D!important;border-color:#4A4A52!important;color:#ECEAE4!important}
+html.dark .lang-pill:hover{background:#2B2A24!important}
+html.dark .lang-pill .lp-g{color:currentColor!important}
 .lang-pill::after{content:"";flex:none;width:6px;height:6px;margin:-3px 1px 0 1px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);opacity:.8}
 @media (max-width:430px){.lang-pill::after{display:none}.lang-pill{padding:0 8px!important;gap:5px!important}}
 
@@ -380,3 +380,18 @@ html[lang="ko"] :is(h1,h2,h3){word-break:keep-all;overflow-wrap:anywhere}
 /* 奶茶色（2026-12-13，全站統一淡色系） */
 html:not(.dark){--bg:#F5EFE7;--surface:#FFFDFA;--surface-2:#F8F1E7;--surface-3:#F1E6D6;--ink:#2A2F36;--ink-2:#50565F;--ink-3:#646A73;
 --line:#E8DDCF;--line-strong:#D3C3AE;--accent:#2A2F36;--accent-ink:#FFFFFF;--accent-soft:#F1E6D6;--accent-text:#85592E;--y-soft:#F1E6D6;--y:#E9DAC6;--ozfb-accent:#2A2F36;--ozfb-on-accent:#FFFFFF}
+
+/* ===== 頁首按鈕統一（2026-12-13，使用者：右上按鈕顏色要一致）=====
+   頁首每個按鈕（語言、深色模式、所有網站）同一種：白底、1px 奶茶框、高 40、圓角 10、字重 600。各站同一套，改這裡要一起改其他網站。 */
+html .head-actions .lang-pill,html .head-actions .icon-btn,html .head-actions .cart-btn{height:40px!important;border:1px solid #D3C3AE!important;border-radius:10px!important;background:#FFFDFA!important;background-image:none!important;box-shadow:none!important;color:#2A2F36!important;font-weight:600!important;font-size:13.5px!important;opacity:1}
+html .head-actions .icon-btn{width:40px!important}
+html .head-actions .cart-btn i,html .head-actions .icon-btn i{color:currentColor!important}
+html .head-actions .cart-btn .cart-count{background:#2A2F36!important;color:#FFFDFA!important}
+@media (hover:hover){html .head-actions .lang-pill:hover,html .head-actions .icon-btn:hover,html .head-actions .cart-btn:hover{background:#F1E6D6!important}}
+html.dark .head-actions .lang-pill,html.dark .head-actions .icon-btn,html.dark .head-actions .cart-btn{background:#1A1A1D!important;border-color:#4A4A52!important;color:#ECEAE4!important}
+html.dark .head-actions .cart-btn .cart-count{background:#ECEAE4!important;color:#1A1A1D!important}
+@media (hover:hover){html.dark .head-actions .lang-pill:hover,html.dark .head-actions .icon-btn:hover,html.dark .head-actions .cart-btn:hover{background:#2B2A24!important}}
+.ozwh-hubnav-btn{border:1px solid #D3C3AE!important;border-radius:10px!important;background:#FFFDFA!important;color:#2A2F36!important;font-weight:600!important}
+.ozwh-hubnav-btn:hover{background:#F1E6D6!important}
+html.dark .ozwh-hubnav-btn{background:#1A1A1D!important;border-color:#4A4A52!important;color:#ECEAE4!important}
+html.dark .ozwh-hubnav-btn:hover{background:#2B2A24!important}
