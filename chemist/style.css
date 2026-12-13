@@ -369,3 +369,10 @@ html.dark .tag-half,html.dark .badge.half{background:#c8321f;color:#fff}
 /* 2026-12-13 全站排版檢查：日文標題依詞換行（不再出現「未／発表」），韓文標題不在字中間斷開 */
 html[lang="ja"] :is(h1,h2,h3){word-break:auto-phrase}
 html[lang="ko"] :is(h1,h2,h3){word-break:keep-all;overflow-wrap:anywhere}
+
+/* photo missing or failed: the category icon on a soft background instead of an empty white box */
+.pic,.d-pic{position:relative}
+.pic-ph{display:none}
+.pic.no-img,.d-pic.no-img,html.dark .pic.no-img,html.dark .d-pic.no-img{background:var(--surface-2)}
+.no-img .pic-ph{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+.no-img .pic-ph .ic{width:38%;height:38%;max-width:96px;max-height:96px;opacity:.85}

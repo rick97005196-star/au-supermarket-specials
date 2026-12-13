@@ -307,6 +307,13 @@ def pre():
 
     # Quick searches (熱門搜尋): how many products each one shows this week, with a few examples,
     # so an odd result can be spotted on the run page. Never blocks the update.
+    # 小黃屋商品照片：大量消失或打不開時寄信通知（不擋上線）
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from chemist_photo_check import check as photo_check
+        problems += photo_check([it for it in items if it.get('period') == 'current'])
+    except Exception as e:
+        print(f"[WARN] 小黃屋 photo check skipped: {e}")
     try:
         js = ("const r=require(process.argv[1]);const a=JSON.parse(require('fs').readFileSync(0,'utf8'));"
               "const o={};for(const k in r.QUICK_SEARCH){const m=a.filter(i=>r.quickSearchMatch(i,k));"

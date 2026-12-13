@@ -3,6 +3,13 @@
 網址：https://au-supermarket-specials.pages.dev ｜ GitHub：au-supermarket-specials
 （本機「252 超市」資料夾是刻意保留的舊版，最新版以 GitHub 為準）
 
+## 2026-12-13 小黃屋商品照片全部不見：修好＋自動檢查
+| 改了什麼 | 為什麼 | 版本 |
+|---|---|---|
+| scrapers/chemist_scraper.py `_first_uri` 改成各種格式都讀得懂（JSON 文字、清單、純網址），並修正官方資料裡的 `www.www.` 錯字網址 | 12/14 起的新型錄（Give the Gift of Wellness）官方資料把照片欄位從 `[{"uri":...}]` 改成 `["https://..."]`，舊程式讀不懂 → 409 件照片網址全空、商品連結也全變搜尋頁。修好後 409 件全部有照片、348 件直接連商品頁 | 本 PR |
+| chemist/app.js、style.css：沒有照片或照片載入失敗時，方框改顯示該分類的小圖示（淡灰底），不再是一大片空白；CSS/JS 版本號更新 | 以後就算拿不到圖也不會整片空白 | 本 PR |
+| 新增 scripts/chemist_photo_check.py，由 check_data.py pre 每次更新都跑：本期型錄 ≥20 件但有照片的不到 80%，或抽查 5 張有一半以上打不開 → 標記失敗寄信通知（不擋上線） | 這次格式改了沒有任何錯誤訊息，要能自動發現 | 本 PR |
+
 ## 2026-12-13 全站排版檢查：日韓標題換行
 | 改了什麼 | 為什麼 | 版本 |
 |---|---|---|

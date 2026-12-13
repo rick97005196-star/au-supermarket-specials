@@ -77,3 +77,25 @@ assert classify_for_store('Chemist Warehouse', 'Wagner Milk Thistle One A Day 50
 assert classify_for_store('Coles', 'Coles Full Cream Milk 2L') == classify_for_store('Woolworths', 'Coles Full Cream Milk 2L')
 
 print('test_chemist: OK', len(items), 'items', skipped)
+
+# 2026-12-13: the feed changed the shape of its photo / link fields; every shape is read
+from scrapers.chemist_scraper import _first_uri
+assert _first_uri(['https://d1.cloudfront.net/a.png']) == 'https://d1.cloudfront.net/a.png'          # list of addresses
+assert _first_uri('[{"uri":"https://x/a.png"}]') == 'https://x/a.png'                                 # older JSON text
+assert _first_uri([{'uri': 'https://x/b.png'}]) == 'https://x/b.png'
+assert _first_uri('https://www.www.chemistwarehouse.com.au/buy/76939/x') == 'https://www.chemistwarehouse.com.au/buy/76939/x'
+assert _first_uri('') == '' and _first_uri('[]') == '' and _first_uri(None) == ''
+new = one(field_product_image=['https://d1hcup9y1az71f.cloudfront.net/images/2026-08/1/2.png'],
+          field_product_buynow='https://www.www.chemistwarehouse.com.au/buy/76939/police-to-be-camouflage')
+assert new['image_url'] == 'https://d1hcup9y1az71f.cloudfront.net/images/2026-08/1/2.png'
+assert new['product_url'] == 'https://www.chemistwarehouse.com.au/buy/76939/police-to-be-camouflage'
+
+# photo check: an alert when photos go missing or stop loading
+sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+from chemist_photo_check import check as photo_check
+ok = [{'store': 'Chemist Warehouse', 'image_url': f'https://x/{i}.png'} for i in range(30)]
+assert photo_check(ok, fetch=lambda u: True) == []
+assert len(photo_check([dict(it, image_url='') for it in ok], fetch=lambda u: True)) == 1          # no photo addresses
+assert len(photo_check(ok, fetch=lambda u: False)) == 1                                           # addresses that do not load
+assert photo_check(ok[:5], fetch=lambda u: False) == []                                           # too few to judge (catalogue gap)
+print('photo checks OK')
