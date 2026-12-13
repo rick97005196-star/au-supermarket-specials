@@ -3,6 +3,11 @@
 網址：https://au-supermarket-specials.pages.dev ｜ GitHub：au-supermarket-specials
 （本機「252 超市」資料夾是刻意保留的舊版，最新版以 GitHub 為準）
 
+## 2026-12-13 舊的 /chemist/ 網址轉到小黃屋網站
+| 改了什麼 | 為什麼 | 版本 |
+|---|---|---|
+| 新增 static/_redirects：/chemist、/chemist/ 及底下所有網址 301 轉到 au-pharmacy-specials.pages.dev；快速部署 workflow 也會在這個檔變動時上架 | 小黃屋 11/24 已獨立成自己的網站，但打開 /chemist/ 還是會顯示超市首頁，舊書籤看起來像壞掉（全站整合清理） | 本 PR |
+
 ## 2026-12-09 Woolworths 停擺說明的日期改正
 | 改了什麼 | 為什麼 | 版本 |
 |---|---|---|
