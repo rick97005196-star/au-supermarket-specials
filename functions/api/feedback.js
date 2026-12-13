@@ -67,9 +67,12 @@ export async function onRequestPost({ request, env }) {
     if (d.botcheck) return json({ ok: true }, 200, h);                       // robot: pretend success
     let message = String(d.message || '').trim().slice(0, 1000);
     if (message.length < 2) return json({ ok: false, error: 'empty' }, 400, h);
-    // 其他網站送來的：開頭標出網站名（已自己標好【…】的，例如指南 Q&A，就不再加）
-    const siteName = SITE_NAMES[String(d.site || '')];
-    if (siteName && !message.startsWith('【')) message = `【意見回饋｜${siteName}】` + message;
+    // 其他網站送來的：開頭一律標出網站名，站長後台的「地區」欄也顯示網站名。
+    // 指南 Q&A 提問自己已標好【打工度假政策・Q&A 建議｜類別】，不再加（2026-12-13 實測：訪客自己用【】開頭時原本會漏標）
+    const site = String(d.site || '');
+    const siteName = SITE_NAMES[site];
+    if (siteName && site !== 'policy') message = `【意見回饋｜${siteName}】` + message;
+    if (siteName && !d.region) d.region = siteName;
     const type = TYPES.includes(d.type) ? d.type : 'other';
     const short = (v) => String(v || '').slice(0, 16);
 
