@@ -188,6 +188,10 @@ def _get(url):
         return None
     m = NEXT_DATA.search(r.text or '')
     if not m:
+        # what did the page say? A bot check ("Pardon Our Interruption") or a changed website (no product data)?
+        title = re.search(r'<title[^>]*>(.*?)</title>', r.text or '', re.S | re.I)
+        print(f"Coles website page without product data: status {r.status_code}, {len(r.text or '')} bytes, "
+              f"title '{(title.group(1).strip() if title else '')[:80]}', final address {str(getattr(r, 'url', ''))[:120]}")
         mark_blocked('coles', 'bot-check page')         # "Pardon Our Interruption": stop here
         return None
     try:
