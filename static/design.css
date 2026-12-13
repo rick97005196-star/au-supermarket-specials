@@ -4,7 +4,7 @@
    ========================================================================== */
 
 :root {
-    --bg: #f6f5f1;
+    --bg: #F5EFE7;
     --surface: #ffffff;
     --surface-2: #f1f0eb;
     --surface-3: #e9e7e1;
@@ -100,15 +100,15 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 .site-header.is-scrolled { border-bottom-color: var(--line); }
 /* 澳洲打工度假資訊平台 bar — copied from _品牌設計/品牌規範.md #6 (same on all sites, own system font);
    only change: the flex row lives in .ozwh-hubnav-in so it lines up with the header's centred width */
-.ozwh-hubnav{background:#fff;border-top:4px solid #FFD45C;border-bottom:1.5px solid #D9D7CF;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans TC",Roboto,sans-serif;line-height:1.3}
+.ozwh-hubnav{background:#FFFDFA;border-top:4px solid #CDB394;border-bottom:1.5px solid #D9D7CF;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans TC",Roboto,sans-serif;line-height:1.3}
 .ozwh-hubnav-in{display:flex;align-items:center;gap:12px;min-height:52px;padding-top:6px;padding-bottom:6px}
 .ozwh-hubnav-crumb{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0;font-size:14px}
-.ozwh-hubnav-crumb a{display:inline-flex;align-items:center;gap:6px;min-height:40px;color:#2A2F36;font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:#FFD45C}
+.ozwh-hubnav-crumb a{display:inline-flex;align-items:center;gap:6px;min-height:40px;color:#2A2F36;font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:#CDB394}
 .ozwh-hubnav-crumb img{width:26px;height:26px;flex:none}
 .ozwh-hubnav-sep{color:#9AA0A6}
 .ozwh-hubnav-here{color:#5B6169}
 .ozwh-hubnav-btn{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border:2px solid #2A2F36;border-radius:6px;background:#fff;color:#2A2F36;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
-.ozwh-hubnav-btn:hover{background:#F6F5F1}
+.ozwh-hubnav-btn:hover{background:#F5EFE7}
 .ozwh-hubnav-btn svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ozwh-hubnav a:focus-visible{outline:2px solid #2A2F36;outline-offset:2px}
 @media (max-width:560px){.ozwh-hubnav-sep,.ozwh-hubnav-here{display:none}}
@@ -1381,15 +1381,15 @@ html:not(.dark) {
     --ctl-track-inset: inset 0 1px 2px rgba(90, 65, 25, 0.07);
     --ctl-thumb-shadow: 0 0 0 0.5px rgba(90, 65, 25, 0.12), 0 1px 1px rgba(90, 65, 25, 0.04), 0 3px 8px -2px rgba(90, 65, 25, 0.16);
     /* main buttons: warm yellow with charcoal text (contrast about 9:1) */
-    --pebble-top: #ffdc70;
-    --pebble-bottom: #ffcd47;
+    --pebble-top: #F1E6D6;
+    --pebble-bottom: #E3D2BC;
     --pebble-text: #2a2f36;
-    --pebble-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(150, 95, 0, 0.22),
-                     0 1px 2px rgba(150, 95, 0, 0.14), 0 6px 14px -6px rgba(170, 110, 0, 0.42);
-    --pebble-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 0 rgba(150, 95, 0, 0.22),
-                     0 1px 2px rgba(150, 95, 0, 0.16), 0 10px 20px -8px rgba(170, 110, 0, 0.5);
+    --pebble-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(110, 80, 45, 0.18),
+                     0 1px 2px rgba(110, 80, 45, 0.10), 0 6px 14px -6px rgba(110, 80, 45, 0.22);
+    --pebble-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 0 rgba(110, 80, 45, 0.18),
+                     0 1px 2px rgba(110, 80, 45, 0.12), 0 10px 20px -8px rgba(110, 80, 45, 0.28);
 }
-html:not(.dark) ::selection { background: #ffe79e; color: var(--ink); }
+html:not(.dark) ::selection { background: #E9DAC6; color: var(--ink); }
 html:not(.dark) .search-field:focus, html:not(.dark) .fb-text:focus { box-shadow: 0 0 0 1px var(--ctl-ring-strong), 0 0 0 4px rgba(255, 212, 92, 0.35); }
 /* the selected category's picture: a white ring reads better on yellow than a dark one */
 html:not(.dark) .chip.is-active .chip-icon.chip-svg { box-shadow: 0 0 0 2px #fff, 0 2px 5px rgba(150, 95, 0, 0.28); }
@@ -1736,9 +1736,9 @@ html:root.dark .p-flag { background: rgba(32,33,37,.92); color: #E9E5DC; }
 
 /* ===== 全站統一語言按鈕（2026-12-06：讓切換語言更明顯）=====
    黃色底＋地球＋下拉箭頭；手機也顯示地球。各站同一套，改這裡要一起改其他網站。 */
-.header-actions .lang-pill{background:#FFF4CC!important;border:1.5px solid #E8B52E!important;border-radius:10px!important;color:#3D2E00!important;font-weight:700!important;gap:6px!important;padding:0 10px!important;box-shadow:none!important}
-.header-actions .lang-pill:hover{background:#FFE9A3!important}
-.header-actions .lang-pill .fa-globe{display:inline-block!important;flex:none;width:17px!important;height:17px!important;color:#A86B00!important}
+.header-actions .lang-pill{background:#F1E6D6!important;border:1.5px solid #CDB394!important;border-radius:10px!important;color:#4A3826!important;font-weight:700!important;gap:6px!important;padding:0 10px!important;box-shadow:none!important}
+.header-actions .lang-pill:hover{background:#E9DAC6!important}
+.header-actions .lang-pill .fa-globe{display:inline-block!important;flex:none;width:17px!important;height:17px!important;color:#8A6A45!important}
 html.dark .header-actions .lang-pill{background:rgba(255,212,92,.14)!important;border-color:rgba(255,212,92,.6)!important;color:#FFE7A3!important}
 html.dark .header-actions .lang-pill:hover{background:rgba(255,212,92,.24)!important}
 html.dark .header-actions .lang-pill .fa-globe{color:#FFD45C!important}
@@ -1808,3 +1808,7 @@ html.dark .cmp-banner-title mark { background: linear-gradient(transparent 62%, 
 /* 2026-12-13 全站排版檢查：日文標題依詞換行，韓文標題不在字中間斷開 */
 html[lang="ja"] :is(h1,h2,h3){word-break:auto-phrase}
 html[lang="ko"] :is(h1,h2,h3){word-break:keep-all;overflow-wrap:anywhere}
+
+/* 奶茶色（2026-12-13，全站統一淡色系） */
+html:not(.dark){--bg:#F5EFE7;--surface:#FFFDFA;--surface-2:#F8F1E7;--surface-3:#F1E6D6;--ink:#2A2F36;--ink-2:#50565F;--ink-3:#646A73;
+--line:#E8DDCF;--line-strong:#D3C3AE;--accent:#2A2F36;--accent-ink:#FFFFFF;--accent-soft:#F1E6D6;--accent-text:#85592E;--y-soft:#F1E6D6;--ozfb-accent:#2A2F36;--ozfb-on-accent:#FFFFFF;--next-soft:#F1E6D6;--next:#85592E;--glass:rgba(255,253,250,.88);--fill:rgba(140,105,65,.08)}
