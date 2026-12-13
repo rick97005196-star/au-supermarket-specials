@@ -21,7 +21,8 @@ const SITES = [
     { code: 'deals', name: '活動優惠', host: 'au-deals-map.pages.dev' },
     { code: 'road', name: '交通法規', host: 'au-road-guide.pages.dev' },
     { code: 'birthday', name: '生日優惠', host: 'au-birthday-deals.pages.dev' },
-    { code: 'stores', name: '商店對照', host: 'au-store-guide.pages.dev' }
+    // 商店對照 2026-12-13 搬進主網站 /stores/（舊網址 au-store-guide 自動轉過去）；之前的數字留在 Cloudflare 舊網站
+    { code: 'stores', name: '商店對照', host: 'au-working-holiday.pages.dev', path: '/stores', since: '2026-12-13' }
 ];
 // since: the day its statistics began (a new page, or Web Analytics switched on later; Brisbane date). The owner page
 // marks the row and does not compare weeks before it. A new site or page added here should get one too.

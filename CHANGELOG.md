@@ -3,6 +3,11 @@
 網址：https://au-supermarket-specials.pages.dev ｜ GitHub：au-supermarket-specials
 （本機「252 超市」資料夾是刻意保留的舊版，最新版以 GitHub 為準）
 
+## 2026-12-13 站長後台：商店對照改算主網站 /stores/
+| 改了什麼 | 為什麼 | 版本 |
+|---|---|---|
+| functions/api/sites.js 商店對照那一列改成主網站 /stores/（since 2026-12-13） | 商店對照搬進主網站（使用者選的整合方案），舊網址自動轉過去；12/13 以前的數字在 Cloudflare 舊網站 au-store-guide 的 Web Analytics 還看得到 | 本 PR |
+
 ## 2026-12-13 意見箱接收主網站「打工度假政策指南」提問；站長後台加這頁流量
 | 改了什麼 | 為什麼 | 版本 |
 |---|---|---|
