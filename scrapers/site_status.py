@@ -33,18 +33,19 @@ def _parse(s):
         return None
 
 
-def load(path=PATH):
+def load(path=None):
     try:
-        with open(path, encoding='utf-8') as f:
+        with open(path or PATH, encoding='utf-8') as f:
             d = json.load(f)
         return d if isinstance(d, dict) else {}
     except Exception:
         return {}
 
 
-def record(site, ok, reason='', now=None, path=PATH):
+def record(site, ok, reason='', now=None, path=None):
     """ok=True: the website answered normally this update. ok=False: it was unavailable (reason)."""
     now = now or _now()
+    path = path or PATH          # read at call time: tests point PATH at a scratch file
     data = load(path)
     s = data.get(site) or {}
     if ok:
@@ -61,7 +62,7 @@ def record(site, ok, reason='', now=None, path=PATH):
     return s
 
 
-def outage(site, now=None, path=PATH, data=None):
+def outage(site, now=None, path=None, data=None):
     """The start time (ISO, UTC) when the website has been unavailable for DOWN_AFTER_HOURS or more, else ''."""
     s = (data if data is not None else load(path)).get(site) or {}
     if s.get('ok', True) or 'unavailable' not in (s.get('reason') or ''):
@@ -76,3 +77,16 @@ def reason_of(blocked_reason):
     """polite.py's block reason -> 'unavailable' (outage) or 'refused' (the site works but refused us)."""
     r = blocked_reason or ''
     return 'unavailable' if ('503' in r or '502' in r or '504' in r or 'unreachable' in r) else 'refused'
+
+
+def failing_since(site, hours, now=None, path=None, data=None):
+    """The start time (ISO, UTC) when the website has refused us or been down for `hours` or more
+    without a single normal answer in between, else ''. Used for Coles, whose website has refused the
+    GitHub servers for days at a time (9-13 Dec 2026: HTTP 403 / bot check on every first page)."""
+    s = (data if data is not None else load(path)).get(site) or {}
+    if s.get('ok', True):
+        return ''
+    since = _parse(s.get('down_since') or '')
+    if not since or ((now or _now()) - since).total_seconds() < hours * 3600:
+        return ''
+    return s['down_since']
