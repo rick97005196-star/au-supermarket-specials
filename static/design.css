@@ -1827,3 +1827,13 @@ html.dark .header-actions .cart-btn .cart-count{background:#ECEAE4!important;col
 .ozwh-hubnav-btn:hover{background:#F1E6D6!important}
 html.dark .ozwh-hubnav-btn{background:#1A1A1D!important;border-color:#4A4A52!important;color:#ECEAE4!important}
 html.dark .ozwh-hubnav-btn:hover{background:#2B2A24!important}
+
+/* ===== 2026-12-14 手機頁首：深色模式移到右上 ☰ 選單，騰出空間 → 窄手機也顯示站名；在詞與詞之間換行 ===== */
+@media (max-width: 640px) {
+    .brand-link [data-i18n="app_title"] { display: block; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
+    html[lang="ja"] .brand-link [data-i18n="app_title"] { word-break: auto-phrase; font-size: 13px; }
+}
+@media (max-width: 370px) {
+    .brand-link [data-i18n="app_title"] { display: block; font-size: 13.5px; }
+    html[lang="ja"] .brand-link [data-i18n="app_title"] { font-size: 12px; }
+}
