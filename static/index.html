@@ -77,6 +77,13 @@
             </a>
 
             <div class="header-actions flex items-center gap-2 shrink-0">
+                <!-- 2026-12-14 全站按鈕位置統一：本站功能鈕（採買清單）放左邊，最右邊固定是 語言 → 深色模式 → ☰ -->
+                <button onclick="toggleShoppingDrawer()" class="cart-btn" aria-label="採買清單">
+                    <i class="fa-solid fa-basket-shopping text-[13px]"></i>
+                    <span data-i18n="shopping_manifest" class="hidden sm:inline">我的採買清單</span>
+                    <span id="cartCountBadge" class="cart-count num">0</span>
+                </button>
+
                 <label class="lang-pill" title="Language / 語言">
                     <i class="fa-solid fa-globe"></i>
                     <span id="langPillText">中文</span>
@@ -90,11 +97,6 @@
 
                 <button id="themeBtn" type="button" class="icon-btn theme-btn" aria-pressed="false" aria-label="深色模式"><i class="fa-solid fa-moon i-moon" aria-hidden="true"></i><i class="fa-solid fa-sun i-sun" aria-hidden="true"></i></button>
 
-                <button onclick="toggleShoppingDrawer()" class="cart-btn" aria-label="採買清單">
-                    <i class="fa-solid fa-basket-shopping text-[13px]"></i>
-                    <span data-i18n="shopping_manifest" class="hidden sm:inline">我的採買清單</span>
-                    <span id="cartCountBadge" class="cart-count num">0</span>
-                </button>
             </div>
         </div>
     </header>
