@@ -1874,3 +1874,13 @@ html.dark:root .seg-btn.is-active .seg-meta{color:#50565F}
 :lang(ja),[data-lang="ja"]{--oz-serif:"Noto Serif JP","Source Han Serif JP","Hiragino Mincho ProN","Yu Mincho",serif}
 :lang(ko),[data-lang="ko"]{--oz-serif:"Noto Serif KR","Source Han Serif KR","AppleMyungjo",serif}
 :is(h1.hero-title){font-family:var(--oz-serif);font-weight:700;letter-spacing:.03em}
+/* ==== 全站正式內文字體＋重點加強（2026-12-14，使用者選「A 內文思源黑體」）====
+   內文、按鈕、輸入框用思源黑體（Noto Sans TC／JP／KR 400、700），每台電腦看起來一樣、字距不再過寬；標題維持上面的明體。
+   重點黃色畫線加寬到字高一半以上（深色模式加深），重點字加粗。各站同一套，改這裡要一起改其他網站。 */
+:root{--oz-sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;--oz-mark2:#FFD45C}
+:lang(ja),[data-lang="ja"]{--oz-sans:"Noto Sans JP","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif}
+:lang(ko),[data-lang="ko"]{--oz-sans:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+html[data-theme="dark"],html.dark{--oz-mark2:rgba(255,212,92,.5)}
+:root:root body,:root:root body :is(button,input,select,textarea),:root:root body [lang]{font-family:var(--oz-sans)}
+:is(.hero-title .num, .hl){background-image:linear-gradient(transparent 45%,var(--oz-mark2) 45%)!important;background-color:transparent!important;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+:is(b,strong):is(.hero-title .num, .hl){font-weight:700}
