@@ -4,7 +4,7 @@
    ========================================================================== */
 
 :root {
-    --bg: #F2E3D0;
+    --bg: #F2EFEA;
     --surface: #ffffff;
     --surface-2: #f1f0eb;
     --surface-3: #e9e7e1;
@@ -100,15 +100,15 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 .site-header.is-scrolled { border-bottom-color: var(--line); }
 /* 澳洲打工度假資訊平台 bar — copied from _品牌設計/品牌規範.md #6 (same on all sites, own system font);
    only change: the flex row lives in .ozwh-hubnav-in so it lines up with the header's centred width */
-.ozwh-hubnav{background:#F9EDDF;border-top:4px solid #D2AE86;border-bottom:1.5px solid #D9D7CF;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans TC",Roboto,sans-serif;line-height:1.3}
+.ozwh-hubnav{background:#FAF8F4;border-top:4px solid #CDBFAE;border-bottom:1.5px solid #D9D7CF;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans TC",Roboto,sans-serif;line-height:1.3}
 .ozwh-hubnav-in{display:flex;align-items:center;gap:12px;min-height:52px;padding-top:6px;padding-bottom:6px}
 .ozwh-hubnav-crumb{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0;font-size:14px}
-.ozwh-hubnav-crumb a{display:inline-flex;align-items:center;gap:6px;min-height:40px;color:#2A2F36;font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:#D2AE86}
+.ozwh-hubnav-crumb a{display:inline-flex;align-items:center;gap:6px;min-height:40px;color:#2A2F36;font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:#CDBFAE}
 .ozwh-hubnav-crumb img{width:26px;height:26px;flex:none}
 .ozwh-hubnav-sep{color:#9AA0A6}
 .ozwh-hubnav-here{color:#5B6169}
 .ozwh-hubnav-btn{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border:2px solid #2A2F36;border-radius:6px;background:#fff;color:#2A2F36;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
-.ozwh-hubnav-btn:hover{background:#F2E3D0}
+.ozwh-hubnav-btn:hover{background:#F2EFEA}
 .ozwh-hubnav-btn svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ozwh-hubnav a:focus-visible{outline:2px solid #2A2F36;outline-offset:2px}
 @media (max-width:560px){.ozwh-hubnav-sep,.ozwh-hubnav-here{display:none}}
@@ -1381,7 +1381,7 @@ html:not(.dark) {
     --ctl-track-inset: inset 0 1px 2px rgba(90, 65, 25, 0.07);
     --ctl-thumb-shadow: 0 0 0 0.5px rgba(90, 65, 25, 0.12), 0 1px 1px rgba(90, 65, 25, 0.04), 0 3px 8px -2px rgba(90, 65, 25, 0.16);
     /* main buttons: warm yellow with charcoal text (contrast about 9:1) */
-    --pebble-top: #F3E1CC;
+    --pebble-top: #EEEAE3;
     --pebble-bottom: #E3D2BC;
     --pebble-text: #2a2f36;
     --pebble-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(110, 80, 45, 0.18),
@@ -1389,7 +1389,7 @@ html:not(.dark) {
     --pebble-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 0 rgba(110, 80, 45, 0.18),
                      0 1px 2px rgba(110, 80, 45, 0.12), 0 10px 20px -8px rgba(110, 80, 45, 0.28);
 }
-html:not(.dark) ::selection { background: #EBCBA6; color: var(--ink); }
+html:not(.dark) ::selection { background: #E6DFD4; color: var(--ink); }
 html:not(.dark) .search-field:focus, html:not(.dark) .fb-text:focus { box-shadow: 0 0 0 1px var(--ctl-ring-strong), 0 0 0 4px rgba(255, 212, 92, 0.35); }
 /* the selected category's picture: a white ring reads better on yellow than a dark one */
 html:not(.dark) .chip.is-active .chip-icon.chip-svg { box-shadow: 0 0 0 2px #fff, 0 2px 5px rgba(150, 95, 0, 0.28); }
@@ -1736,8 +1736,8 @@ html:root.dark .p-flag { background: rgba(32,33,37,.92); color: #E9E5DC; }
 
 /* ===== 全站統一語言按鈕（2026-12-06：讓切換語言更明顯）=====
    地球＋下拉箭頭；手機也顯示地球。2026-12-13 起底色、框線、字重跟其他頁首按鈕一致（白底細框）。各站同一套，改這裡要一起改其他網站。 */
-.header-actions .lang-pill{background:#F9EDDF!important;border:1px solid #D9BF9F!important;border-radius:10px!important;color:#2A2F36!important;font-weight:600!important;gap:6px!important;padding:0 12px!important;box-shadow:none!important}
-.header-actions .lang-pill:hover{background:#F3E1CC!important}
+.header-actions .lang-pill{background:#FAF8F4!important;border:1px solid #D3CBBF!important;border-radius:10px!important;color:#2A2F36!important;font-weight:600!important;gap:6px!important;padding:0 12px!important;box-shadow:none!important}
+.header-actions .lang-pill:hover{background:#EEEAE3!important}
 .header-actions .lang-pill .fa-globe{display:inline-block!important;flex:none;width:17px!important;height:17px!important;color:currentColor!important}
 html.dark .header-actions .lang-pill{background:#1E1B18!important;border-color:#4A433C!important;color:#ECEAE4!important}
 html.dark .header-actions .lang-pill:hover{background:#2A2622!important}
@@ -1810,21 +1810,21 @@ html[lang="ja"] :is(h1,h2,h3){word-break:auto-phrase}
 html[lang="ko"] :is(h1,h2,h3){word-break:keep-all;overflow-wrap:anywhere}
 
 /* 奶茶色（2026-12-13，全站統一淡色系） */
-html:not(.dark){--bg:#F2E3D0;--surface:#F9EDDF;--surface-2:#F8F1E7;--surface-3:#F3E1CC;--ink:#2A2F36;--ink-2:#50565F;--ink-3:#646A73;
---line:#E8DDCF;--line-strong:#D9BF9F;--accent:#2A2F36;--accent-ink:#FFFFFF;--accent-soft:#F3E1CC;--accent-text:#85592E;--y-soft:#F3E1CC;--ozfb-accent:#2A2F36;--ozfb-on-accent:#FFFFFF;--next-soft:#F3E1CC;--next:#85592E;--glass:rgba(255,253,250,.88);--fill:rgba(140,105,65,.08)}
+html:not(.dark){--bg:#F2EFEA;--surface:#FAF8F4;--surface-2:#F8F1E7;--surface-3:#EEEAE3;--ink:#2A2F36;--ink-2:#50565F;--ink-3:#646A73;
+--line:#E8DDCF;--line-strong:#D3CBBF;--accent:#2A2F36;--accent-ink:#FFFFFF;--accent-soft:#EEEAE3;--accent-text:#85592E;--y-soft:#EEEAE3;--ozfb-accent:#2A2F36;--ozfb-on-accent:#FFFFFF;--next-soft:#EEEAE3;--next:#85592E;--glass:rgba(255,253,250,.88);--fill:rgba(140,105,65,.08)}
 
 /* ===== 頁首按鈕統一（2026-12-13，使用者：右上按鈕顏色要一致）=====
    頁首每個按鈕（語言、深色模式、採買清單、所有網站）同一種：白底、1px 奶茶框、高 40、圓角 10、字重 600。各站同一套，改這裡要一起改其他網站。 */
-html .header-actions .lang-pill,html .header-actions .icon-btn,html .header-actions .cart-btn{height:40px!important;border:1px solid #D9BF9F!important;border-radius:10px!important;background:#F9EDDF!important;background-image:none!important;box-shadow:none!important;color:#2A2F36!important;font-weight:600!important;font-size:13.5px!important;opacity:1}
+html .header-actions .lang-pill,html .header-actions .icon-btn,html .header-actions .cart-btn{height:40px!important;border:1px solid #D3CBBF!important;border-radius:10px!important;background:#FAF8F4!important;background-image:none!important;box-shadow:none!important;color:#2A2F36!important;font-weight:600!important;font-size:13.5px!important;opacity:1}
 html .header-actions .icon-btn{width:40px!important}
 html .header-actions .cart-btn i,html .header-actions .icon-btn i{color:currentColor!important}
-html .header-actions .cart-btn .cart-count{background:#2A2F36!important;color:#F9EDDF!important}
-@media (hover:hover){html .header-actions .lang-pill:hover,html .header-actions .icon-btn:hover,html .header-actions .cart-btn:hover{background:#F3E1CC!important}}
+html .header-actions .cart-btn .cart-count{background:#2A2F36!important;color:#FAF8F4!important}
+@media (hover:hover){html .header-actions .lang-pill:hover,html .header-actions .icon-btn:hover,html .header-actions .cart-btn:hover{background:#EEEAE3!important}}
 html.dark .header-actions .lang-pill,html.dark .header-actions .icon-btn,html.dark .header-actions .cart-btn{background:#1E1B18!important;border-color:#4A433C!important;color:#ECEAE4!important}
 html.dark .header-actions .cart-btn .cart-count{background:#ECEAE4!important;color:#1E1B18!important}
 @media (hover:hover){html.dark .header-actions .lang-pill:hover,html.dark .header-actions .icon-btn:hover,html.dark .header-actions .cart-btn:hover{background:#2A2622!important}}
-.ozwh-hubnav-btn{border:1px solid #D9BF9F!important;border-radius:10px!important;background:#F9EDDF!important;color:#2A2F36!important;font-weight:600!important}
-.ozwh-hubnav-btn:hover{background:#F3E1CC!important}
+.ozwh-hubnav-btn{border:1px solid #D3CBBF!important;border-radius:10px!important;background:#FAF8F4!important;color:#2A2F36!important;font-weight:600!important}
+.ozwh-hubnav-btn:hover{background:#EEEAE3!important}
 html.dark .ozwh-hubnav-btn{background:#1E1B18!important;border-color:#4A433C!important;color:#ECEAE4!important}
 html.dark .ozwh-hubnav-btn:hover{background:#2A2622!important}
 
