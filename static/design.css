@@ -1846,3 +1846,13 @@ html.dark .ozwh-hubnav-btn:hover{background:#2B2A24!important}
     .header-actions .cart-btn { padding: 0 8px !important; gap: 4px !important; }
     html[lang="en"] .brand-link [data-i18n="app_title"] { font-size: 13px; letter-spacing: 0; }
 }
+
+/* ===== 配色檢查（2026-12-14）=====
+   1. 標題黃色螢光筆：本站深色模式用 html.dark（不是 data-theme），原本深色仍是亮黃整條、白字壓在亮黃上看不清 → 改成和其他網站一樣的淡黃。
+   2. 深色模式的灰色小字（分類列、商品說明）對比補到 4.5 以上；淺色「本週特價」綠字同樣補到 4.5 以上。
+   3. 深色模式商品照片：白底照片放在純白框裡，暗底上一格一格很刺眼 → 框改淡灰、照片用 multiply 疊上去（白底變成框色，商品本身顏色不變）。 */
+html.dark{--oz-mark:rgba(255,212,92,.38);--ink-3:#A6A6AB}
+html:not(.dark){--fresh:#176F3C}
+html:not(.dark) .p-regular{color:var(--ink-2)}
+html.dark .p-media{background:#E4E1DA}
+html.dark .p-media img.p-img{mix-blend-mode:multiply}

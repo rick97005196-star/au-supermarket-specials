@@ -395,3 +395,10 @@ html.dark .head-actions .cart-btn .cart-count{background:#ECEAE4!important;color
 .ozwh-hubnav-btn:hover{background:#F1E6D6!important}
 html.dark .ozwh-hubnav-btn{background:#1A1A1D!important;border-color:#4A4A52!important;color:#ECEAE4!important}
 html.dark .ozwh-hubnav-btn:hover{background:#2B2A24!important}
+/* ===== 配色檢查（2026-12-14）=====
+   淺色：「省 $」紅字與分頁上的件數，對比補到 4.5 以上（WCAG AA）。
+   深色：商品照片多是白底，放在米白框裡會有一圈白邊、在暗底上很亮 → 照片用 multiply 疊在淡灰底上，白底自然變成框的顏色、整張不刺眼。 */
+html:not(.dark){--sale:#B5321F}
+html:not(.dark) .seg-btn:not(.is-active) .seg-meta{color:var(--ink-2)}
+html.dark .pic:not(.no-img),html.dark .thumb,html.dark .d-pic:not(.no-img){background:#E4E1DA}
+html.dark .pic img,html.dark .thumb img,html.dark .d-pic img{mix-blend-mode:multiply}
