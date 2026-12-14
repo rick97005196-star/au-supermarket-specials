@@ -3,6 +3,12 @@
 網址：https://au-supermarket-specials.pages.dev ｜ GitHub：au-supermarket-specials
 （本機「252 超市」資料夾是刻意保留的舊版，最新版以 GitHub 為準）
 
+## 2026-12-14 流量不灌水：站長模式＋自動程式不計入
+| 改了什麼 | 為什麼 | 版本 |
+|---|---|---|
+| 站長後台「🌐 所有網站」下方加「站長模式」方框：一鍵開啟／關閉（依序經過 7 個網站設定，約 10 秒回到後台並顯示完成）、個別網站連結、「流量裡排除了什麼」說明（含排除不了的部分：Cloudflare Web Analytics 沒有排除機器人的開關） | 使用者：「我希望這資料不要是那種灌水的」（自己改網站時的瀏覽、每天自動拍照的機器人都被算進站長後台流量） | static/admin.html |
+| admin.html 本身不計入 Cloudflare 流量；超市自己的「📈 瀏覽統計」（/api/hit）與熱門排序（/api/track）也不算站長模式裝置與自動瀏覽器（?shot=、webdriver、HeadlessChrome） | 同上 | app.js v=15.17 |
+
 ## 2026-12-14 全站按鈕位置統一
 | 改了什麼 | 為什麼 | 版本 |
 |---|---|---|

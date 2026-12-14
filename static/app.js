@@ -4607,12 +4607,24 @@ function initApp() {
     setTimeout(recordVisit, 1500);
 }
 
+// 2026-12-14 the owner's own devices (站長模式 ?owner=1, see platform.js) and automated browsers
+// (preview screenshots ?shot=, Playwright / headless checks) are not counted anywhere.
+function notCounted() {
+    try {
+        if (window.OZWHOwner && !window.OZWHOwner.counted) return true;
+        if (localStorage.getItem('ozwh-owner')) return true;
+        if (navigator.webdriver === true || /[?&]shot=/.test(location.search)) return true;
+        return /HeadlessChrome|Lighthouse/i.test(navigator.userAgent || '');
+    } catch (e) { return false; }
+}
+
 // Anonymous visitor count for the owner's dashboard: a random id made up by this browser
 // (no name, email or IP), phone/computer, language and state. "Do Not Track" is respected.
 function recordVisit() {
     try {
         if (navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
         if (!/pages\.dev$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) return;
+        if (notCounted()) return;
         let vid = safeStore.getItem('vid');
         if (!vid || !/^[a-f0-9]{16,32}$/.test(vid)) {
             const a = new Uint8Array(12);
@@ -4637,6 +4649,7 @@ function trackInterest(item, ev) {
         if (isRegularPrice(item)) return;     // regular prices stay out of 熱門
         if (navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
         if (!/pages\.dev$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) return;
+        if (notCounted()) return;
         const k = String(item.title).trim().replace(/\s+/g, ' ').toLowerCase().slice(0, 160);
         const day = new Date(Date.now() + 10 * 3600 * 1000).toISOString().slice(0, 10);
         let h = 2166136261;                                     // short fingerprint of "action|product"

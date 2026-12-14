@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
+<script>/* 2026-12-14 後台／拍照專用頁不計入流量 */window.__cfBeacon={load:"single"};</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="robots" content="noindex, nofollow">
@@ -91,6 +92,18 @@
         details.tbl table { width: 100%; border-collapse: collapse; margin-top: 8px; font-variant-numeric: tabular-nums; }
         details.tbl td, details.tbl th { padding: 5px 6px; border-bottom: 1px solid var(--line); text-align: right; }
         details.tbl td:first-child, details.tbl th:first-child { text-align: left; }
+        .owner { margin-top: 18px; }
+        .owner h3 { margin: 0 0 6px; font-size: 15px; }
+        .owner p { margin: 6px 0; font-size: 13px; line-height: 1.7; color: var(--ink-2); }
+        .owner .ostate { display: inline-block; margin: 4px 0 10px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 13px; font-weight: 700; }
+        .owner .ostate.on { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+        .owner .orow { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+        .owner a.btn { display: inline-flex; align-items: center; text-decoration: none; }
+        .owner details { margin-top: 10px; font-size: 13px; }
+        .owner summary { cursor: pointer; color: var(--ink-2); font-weight: 600; }
+        .owner .olinks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+        .owner ul { margin: 6px 0; padding-left: 20px; font-size: 13px; line-height: 1.75; color: var(--ink-2); }
+        .owner b.mk { background: linear-gradient(transparent 55%, #ffe98a 55%); font-weight: 700; }
         .note { font-size: 12px; color: var(--ink-3); margin-top: 12px; line-height: 1.6; }
         /* ---- all sites ---- */
         .hb .row > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -283,6 +296,30 @@
                     <div class="card hb wide"><h3>熱門頁面（近 30 天瀏覽次數）</h3><div id="sPages"></div></div>
                 </div>
                 <dl class="defs" id="sDefs"></dl>
+            </div>
+            <div class="card owner" id="ownerCard">
+                <h3>站長模式：<mark class="hl">自己的瀏覽不計入</mark></h3>
+                <span class="ostate" id="oState"></span>
+                <p>在<b class="mk">每一支手機、每一台電腦、每一個瀏覽器</b>各按一次「一鍵開啟」。會自動依序經過 7 個網站（約 10 秒）再回到這裡，之後這台裝置瀏覽任何網站都不會算進流量。</p>
+                <div class="orow">
+                    <a class="btn primary" id="oOn">這台裝置一鍵開啟（全部網站）</a>
+                    <a class="btn" id="oOff">關閉站長模式</a>
+                </div>
+                <p class="note">清除瀏覽資料、換瀏覽器或用無痕模式後要再按一次。主網站的預付卡比較、打工度假指南、商店對照也一起包含在內。</p>
+                <details>
+                    <summary>個別網站連結（只想設定某一個網站時用）</summary>
+                    <div class="olinks" id="oLinks"></div>
+                </details>
+                <details>
+                    <summary>流量裡排除了什麼？（2026-12-14 起）</summary>
+                    <ul>
+                        <li><b>站長模式的裝置</b>：上面按過開啟的手機、電腦。</li>
+                        <li><b>自動拍照與檢查程式</b>：每天替首頁拍預覽圖、四語預覽圖，以及 Claude 檢查網站時用的自動瀏覽器，都不送流量資料。</li>
+                        <li><b>不會執行網頁程式的機器人</b>（搜尋引擎爬蟲、連結預覽、一般抓取程式）：Cloudflare Web Analytics 靠訪客瀏覽器裡的計數程式，這類機器人本來就不會被算到。</li>
+                    </ul>
+                    <p><b class="mk">排除不了的部分</b>：別人用會執行網頁程式、又假裝成一般瀏覽器的機器人，仍可能被算到。Cloudflare Web Analytics 沒有「排除機器人」的設定可以開，所以這部分無法保證。數字是 Cloudflare 的抽樣估算，常見整十。</p>
+                    <p>2026-12-14 以前的數字含站長自己與自動程式的瀏覽，週變化在這幾天可能看起來下降，屬正常。「📈 瀏覽統計」分頁（超市自己的計數）也套用相同規則。</p>
+                </details>
             </div>
         </section>
     </div>
@@ -653,6 +690,23 @@
         return ok;
     };
     if (key) load();
+
+    // 2026-12-14 站長模式（自己的瀏覽不計入流量）：連結依序經過各網站設定 ozwh-owner（做法在主網站 platform.js）
+    (function ownerMode() {
+        const ADMIN = location.origin + location.pathname;
+        const HOSTS = [['au-working-holiday.pages.dev', '主網站（含預付卡、指南、商店對照）'], ['workingholiday-qld.pages.dev', '打工度假職缺（含集簽郵遞區號）'], ['au-supermarket-specials.pages.dev', '超市特價資訊'], ['au-pharmacy-specials.pages.dev', 'Chemist Warehouse 特價'], ['au-deals-map.pages.dev', '活動與優惠地圖'], ['au-birthday-deals.pages.dev', '生日優惠指南'], ['au-road-guide.pages.dev', '道路交通規則指南']];
+        const link = v => { const u = new URL('https://' + HOSTS[0][0] + '/'); u.searchParams.set('owner', v); u.searchParams.set('chain', HOSTS.slice(1).map(h => h[0]).join(',')); u.searchParams.set('back', ADMIN); return u.href; };
+        document.getElementById('oOn').href = link('1');
+        document.getElementById('oOff').href = link('0');
+        document.getElementById('oLinks').innerHTML = HOSTS.map(([h, n]) => '<a class="btn small" target="_blank" rel="noopener" href="https://' + h + '/?owner=1">' + esc(n) + '</a>').join('');
+        const q = new URLSearchParams(location.search), set = q.get('ownerset');
+        try { if (set === '1') localStorage.setItem('ozwh-owner', new Date().toISOString().slice(0, 10)); else if (set === '0') localStorage.removeItem('ozwh-owner'); } catch (e) {}
+        let on = false; try { on = !!localStorage.getItem('ozwh-owner'); } catch (e) {}
+        const st = document.getElementById('oState');
+        st.textContent = set === '1' ? '✓ 已完成：這台裝置在全部網站都不計入流量' : set === '0' ? '已關閉：這台裝置會照常計入流量' : on ? '這台裝置：已開啟（不計入流量）' : '這台裝置：尚未開啟';
+        st.classList.toggle('on', on);
+        if (set) { q.delete('ownerset'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '')); try { localStorage.setItem('admin_tab', 'sites'); } catch (e) {} }
+    })();
 </script>
 </body>
 </html>
