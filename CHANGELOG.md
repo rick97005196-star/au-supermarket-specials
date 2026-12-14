@@ -3,6 +3,11 @@
 網址：https://au-supermarket-specials.pages.dev ｜ GitHub：au-supermarket-specials
 （本機「252 超市」資料夾是刻意保留的舊版，最新版以 GitHub 為準）
 
+## 2026-12-14 分享連結預覽圖換成暖色卡片
+| 改了什麼 | 為什麼 | 版本 |
+|---|---|---|
+| 分享連結（LINE、Messenger、Threads 等）的預覽圖 og:image 改成主網站每天產生的 1200×630 暖色卡片（au-working-holiday.pages.dev/images/og/<站>.jpg），補齊 og:title／description、twitter:card | 使用者：傳給別人的網站連結也要有最適合的縮圖；和主網站首頁縮圖同一款 | ?v=20261214 |
+
 ## 2026-12-14 大標題換成正式的明體（使用者選 A）
 | 改了什麼 | 為什麼 | 版本 |
 |---|---|---|
