@@ -1856,3 +1856,13 @@ html:not(.dark){--fresh:#176F3C}
 html:not(.dark) .p-regular{color:var(--ink-2)}
 html.dark .p-media{background:#E4E1DA}
 html.dark .p-media img.p-img{mix-blend-mode:multiply}
+
+/* ===== 深色模式配色跟全站一致（2026-12-14，使用者選「深色模式統一米白」）=====
+   原本超市深色是蘋果風：純黑底 #000、白色主按鈕；改成和其他網站同一套：深灰底 #0E0E10、卡片 #1A1A1D、米白主按鈕 #E6E1D8＋深色字。 */
+html.dark{--bg:#0E0E10;--surface:#1A1A1D;--surface-2:#242428;--surface-3:#2E2E33;--ink:#ECEAE4;--ink-2:#BFC3C9;--ink-3:#A6A9AF;
+--line:#38383E;--line-strong:#48484F;--accent:#E6E1D8;--accent-ink:#1A1A1D;--glass:rgba(14,14,16,.86)}
+html.dark .suggest-chip.is-active,html.dark .toggle-pill.is-on-accent{color:var(--accent-ink)}
+/* 主按鈕（購物車、開始比價、分類已選、意見回饋）原本深色是純白漸層 → 米白漸層；「本週特價／下週預告」已選分頁也改米白，和其他網站已選狀態一致 */
+html.dark{--pebble-top:#EDE9E2;--pebble-bottom:#DCD6CB;--pebble-text:#1A1A1D}
+html.dark:root .seg-btn.is-active,html.dark:root .lang-btn.is-active{background:#E6E1D8;color:#1A1A1D}
+html.dark:root .seg-btn.is-active .seg-meta{color:#50565F}
