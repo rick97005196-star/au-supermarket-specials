@@ -406,3 +406,11 @@ html.dark .pic img,html.dark .thumb img,html.dark .d-pic img{mix-blend-mode:mult
 html.dark{--bg:#0E0E10;--surface:#1A1A1D;--surface-2:#242428;--surface-3:#2E2E33;--ink:#ECEAE4;--ink-2:#BFC3C9;--ink-3:#A6A9AF;--line:#38383E;--line-strong:#48484F}
 html.dark .seg-btn.is-active{background:#E6E1D8;color:#1A1A1D}
 html.dark .seg-btn.is-active .seg-meta{color:#50565F}
+
+/* ==== 全站正式標題字體（2026-12-14，使用者選「明體」）====
+   大標題、段落標題、重點數字用思源宋體（Noto Serif TC／JP／KR，字重 700），內文維持系統黑體。
+   字型在 <head> 由 Google Fonts 載入，依頁面用到的字分批下載。各站同一套，改這裡要一起改其他網站。 */
+:root{--oz-serif:"Noto Serif TC","Source Han Serif TC","Songti TC","PMingLiU",serif}
+:lang(ja),[data-lang="ja"]{--oz-serif:"Noto Serif JP","Source Han Serif JP","Hiragino Mincho ProN","Yu Mincho",serif}
+:lang(ko),[data-lang="ko"]{--oz-serif:"Noto Serif KR","Source Han Serif KR","AppleMyungjo",serif}
+:is(.hero h1){font-family:var(--oz-serif);font-weight:700;letter-spacing:.03em}
