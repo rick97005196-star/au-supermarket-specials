@@ -555,7 +555,7 @@ const I18N = {
         aria_scroll_right: '右へスクロール',
         aria_scroll_left: '左へスクロール',
         name: '日本語',
-        app_title: 'オーストラリア・スーパー特売情報',
+        app_title: 'オーストラリア・\u200bスーパー\u200b特売情報',
         app_subtitle: 'Woolworths · Coles · ALDI 週間特売情報',
         whv_badge: 'ワーキングホリデー生活情報',
         current_cycle: '今週のセール',

@@ -1837,3 +1837,12 @@ html.dark .ozwh-hubnav-btn:hover{background:#2B2A24!important}
     .brand-link [data-i18n="app_title"] { display: block; font-size: 13.5px; }
     html[lang="ja"] .brand-link [data-i18n="app_title"] { font-size: 12px; }
 }
+
+/* ===== 2026-12-14 語言鈕改成「地球＋中／EN／日／한」：窄手機（400px 以下）logo、間距、採買清單鈕收小一點，站名不在詞中間斷開（英文 Supermarket、日文 オーストラリア・スーパー・特売情報） ===== */
+@media (max-width: 400px) {
+    .site-header > div { gap: 4px !important; }
+    .site-header .brand-link { gap: 8px !important; }
+    .site-header .brand-mark { width: 32px !important; height: 32px !important; }
+    .header-actions .cart-btn { padding: 0 8px !important; gap: 4px !important; }
+    html[lang="en"] .brand-link [data-i18n="app_title"] { font-size: 13px; letter-spacing: 0; }
+}
