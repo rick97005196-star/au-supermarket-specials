@@ -1,6 +1,6 @@
 /* 小黃屋特價查詢 — same look as the supermarket site (static/design.css) and the platform's brand rules */
-:root{--bg:#F5EFE7;--surface:#fff;--surface-2:#f1f0eb;--surface-3:#e9e7e1;--ink:#1b1b19;--ink-2:#57564f;--ink-3:#5c5a54;--line:#e6e4dd;--line-strong:#d6d3ca;
-  --accent:#1d6b47;--accent-soft:#e7f1ea;--sale:#d23b2a;--sale-soft:#fcebe8;--cw:#a87b00;--y:#FFD45C;--y-soft:#F1E6D6;
+:root{--bg:#F2E3D0;--surface:#fff;--surface-2:#f1f0eb;--surface-3:#e9e7e1;--ink:#1b1b19;--ink-2:#57564f;--ink-3:#5c5a54;--line:#e6e4dd;--line-strong:#d6d3ca;
+  --accent:#1d6b47;--accent-soft:#e7f1ea;--sale:#d23b2a;--sale-soft:#fcebe8;--cw:#a87b00;--y:#FFD45C;--y-soft:#F3E1CC;
   --shadow-sm:0 1px 2px rgba(27,27,25,.04);--shadow-md:0 1px 2px rgba(27,27,25,.04),0 8px 24px -12px rgba(27,27,25,.14);--radius:16px;--radius-sm:10px;color-scheme:light}
 html.dark{--bg:#121211;--surface:#1b1b1a;--surface-2:#242422;--surface-3:#2e2e2b;--ink:#f3f2ed;--ink-2:#b5b3ab;--ink-3:#a3a198;--line:#2b2b29;--line-strong:#3a3a37;
   --accent:#5cbf8c;--accent-soft:#1b2c23;--sale:#ff7a67;--sale-soft:#3a1f1b;--cw:#f2c94c;--y-soft:#3A3320;
@@ -27,17 +27,17 @@ button,input,select{font:inherit;color:inherit}
 .brand-sub{font-size:12px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* 澳洲打工度假資訊平台 bar (品牌規範 #6, same on every site) */
-.ozwh-hubnav{background:#FFFDFA;border-top:4px solid #CDB394;border-bottom:1.5px solid #D9D7CF;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans TC",Roboto,sans-serif;line-height:1.3}
+.ozwh-hubnav{background:#F9EDDF;border-top:4px solid #D2AE86;border-bottom:1.5px solid #D9D7CF;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans TC",Roboto,sans-serif;line-height:1.3}
 .ozwh-hubnav-in{display:flex;align-items:center;gap:12px;min-height:52px;padding-top:6px;padding-bottom:6px}
 .ozwh-hubnav-crumb{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0;font-size:14px}
-.ozwh-hubnav-crumb a{display:inline-flex;align-items:center;gap:6px;min-height:40px;color:#2A2F36;font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:#CDB394}
+.ozwh-hubnav-crumb a{display:inline-flex;align-items:center;gap:6px;min-height:40px;color:#2A2F36;font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:#D2AE86}
 .ozwh-hubnav-crumb img{width:26px;height:26px;flex:none}
 .ozwh-hubnav-sep{color:#9AA0A6}.ozwh-hubnav-here{color:#5B6169}
 .ozwh-hubnav-btn{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border:2px solid #2A2F36;border-radius:6px;background:#fff;color:#2A2F36;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
-.ozwh-hubnav-btn:hover{background:#F5EFE7}
+.ozwh-hubnav-btn:hover{background:#F2E3D0}
 .ozwh-hubnav-btn svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:560px){.ozwh-hubnav-sep,.ozwh-hubnav-here{display:none}}
-html.dark .ozwh-hubnav{background:#1A1A1D;border-bottom-color:#38383E}html.dark .ozwh-hubnav-crumb a{color:#ECEAE4}html.dark .ozwh-hubnav-crumb img{filter:drop-shadow(1px 0 0 #E9E5DC) drop-shadow(-1px 0 0 #E9E5DC) drop-shadow(0 1px 0 #E9E5DC) drop-shadow(0 -1px 0 #E9E5DC)}html.dark .ozwh-hubnav-sep{color:#9CA2AA}html.dark .ozwh-hubnav-here{color:#BFC3C9}html.dark .ozwh-hubnav-btn{border-color:#6B6B72;background:#1A1A1D;color:#ECEAE4}html.dark .ozwh-hubnav-btn:hover{background:#2A2A2F}
+html.dark .ozwh-hubnav{background:#342A22;border-bottom-color:#55453A}html.dark .ozwh-hubnav-crumb a{color:#ECEAE4}html.dark .ozwh-hubnav-crumb img{filter:drop-shadow(1px 0 0 #E9E5DC) drop-shadow(-1px 0 0 #E9E5DC) drop-shadow(0 1px 0 #E9E5DC) drop-shadow(0 -1px 0 #E9E5DC)}html.dark .ozwh-hubnav-sep{color:#9CA2AA}html.dark .ozwh-hubnav-here{color:#BFC3C9}html.dark .ozwh-hubnav-btn{border-color:#7A6656;background:#342A22;color:#ECEAE4}html.dark .ozwh-hubnav-btn:hover{background:#3A2E25}
 
 .top-disclaimer{background:color-mix(in srgb,var(--y) 16%,var(--bg));border-bottom:.5px solid var(--line);font-size:12.5px;line-height:1.6;color:var(--ink-2);padding:9px 0}
 .top-disclaimer b{color:var(--ink);margin-right:4px}
@@ -179,11 +179,11 @@ html[data-theme="dark"]{--oz-mark:rgba(255,212,92,.38)}
 
 /* ===== 全站統一語言按鈕（2026-12-06：讓切換語言更明顯）=====
    地球＋下拉箭頭；手機也顯示地球。2026-12-13 起底色、框線、字重跟其他頁首按鈕一致（白底細框）。各站同一套，改這裡要一起改其他網站。 */
-.lang-pill{background:#FFFDFA!important;border:1px solid #D3C3AE!important;border-radius:10px!important;color:#2A2F36!important;font-weight:600!important;gap:6px!important;padding:0 12px!important;box-shadow:none!important}
-.lang-pill:hover{background:#F1E6D6!important}
+.lang-pill{background:#F9EDDF!important;border:1px solid #D9BF9F!important;border-radius:10px!important;color:#2A2F36!important;font-weight:600!important;gap:6px!important;padding:0 12px!important;box-shadow:none!important}
+.lang-pill:hover{background:#F3E1CC!important}
 .lang-pill .lp-g{display:inline-block!important;flex:none;width:17px!important;height:17px!important;color:currentColor!important}
-html.dark .lang-pill{background:#1A1A1D!important;border-color:#4A4A52!important;color:#ECEAE4!important}
-html.dark .lang-pill:hover{background:#2B2A24!important}
+html.dark .lang-pill{background:#342A22!important;border-color:#66533F!important;color:#ECEAE4!important}
+html.dark .lang-pill:hover{background:#40342A!important}
 html.dark .lang-pill .lp-g{color:currentColor!important}
 .lang-pill::after{content:"";flex:none;width:6px;height:6px;margin:-3px 1px 0 1px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);opacity:.8}
 @media (max-width:430px){.lang-pill::after{display:none}.lang-pill{padding:0 8px!important;gap:5px!important}}
@@ -250,7 +250,7 @@ html.dark .st-sp .st-ic{color:#FFD45C}
 .chip .ic{width:28px;height:28px}
 .chip small{margin-left:0;font-variant-numeric:tabular-nums}
 .chip:hover{border-color:var(--line-strong)}
-.chip[aria-pressed=true]{background:#F1E6D6;border-color:#CDB394;color:#3b2c00;font-weight:700}
+.chip[aria-pressed=true]{background:#F3E1CC;border-color:#D2AE86;color:#3b2c00;font-weight:700}
 .chip[aria-pressed=true] small{color:#5a4600}
 html.dark .chip[aria-pressed=true]{background:rgba(255,212,92,.16);border-color:rgba(255,212,92,.6);color:#FFE7A3}
 html.dark .chip[aria-pressed=true] small{color:#FFE7A3}
@@ -258,10 +258,10 @@ html.dark .chip[aria-pressed=true] small{color:#FFE7A3}
 /* 搜尋方框 */
 .panel{border:1px solid var(--line);padding:14px}
 .search{border-radius:var(--r-btn);border:1px solid transparent}
-.search:focus-within{box-shadow:none;border-color:#CDB394;background:var(--surface)}
+.search:focus-within{box-shadow:none;border-color:#D2AE86;background:var(--surface)}
 .clear{border-radius:8px}
 .hot button{border-radius:var(--r-btn);padding:5px 12px;transition:background .15s,border-color .15s}
-.hot button:hover{background:#F1E6D6;border-color:#CDB394;color:#3b2c00}
+.hot button:hover{background:#F3E1CC;border-color:#D2AE86;color:#3b2c00}
 html.dark .hot button:hover{background:rgba(255,212,92,.16);color:#FFE7A3}
 
 /* 商品卡片 */
@@ -284,10 +284,10 @@ button.card{width:100%}
 .row .price{border:0}
 .thumb{border-radius:8px;border:1px solid var(--line)}
 .go{border-radius:var(--r-btn);background:var(--surface-2);border-color:transparent;padding:7px 12px}
-.row:hover .go{background:#F1E6D6;color:#3b2c00}
+.row:hover .go{background:#F3E1CC;color:#3b2c00}
 html.dark .row:hover .go{background:rgba(255,212,92,.16);color:#FFE7A3}
 .more button{border-radius:var(--r-btn)}
-.more button:hover{background:#F1E6D6;border-color:#CDB394;color:#3b2c00}
+.more button:hover{background:#F3E1CC;border-color:#D2AE86;color:#3b2c00}
 html.dark .more button:hover{background:rgba(255,212,92,.16);color:#FFE7A3}
 
 /* 頁尾：圓角方框 */
@@ -378,23 +378,23 @@ html[lang="ko"] :is(h1,h2,h3){word-break:keep-all;overflow-wrap:anywhere}
 .no-img .pic-ph .ic{width:38%;height:38%;max-width:96px;max-height:96px;opacity:.85}
 
 /* 奶茶色（2026-12-13，全站統一淡色系） */
-html:not(.dark){--bg:#F5EFE7;--surface:#FFFDFA;--surface-2:#F8F1E7;--surface-3:#F1E6D6;--ink:#2A2F36;--ink-2:#50565F;--ink-3:#646A73;
---line:#E8DDCF;--line-strong:#D3C3AE;--accent:#2A2F36;--accent-ink:#FFFFFF;--accent-soft:#F1E6D6;--accent-text:#85592E;--y-soft:#F1E6D6;--y:#E9DAC6;--ozfb-accent:#2A2F36;--ozfb-on-accent:#FFFFFF}
+html:not(.dark){--bg:#F2E3D0;--surface:#F9EDDF;--surface-2:#F8F1E7;--surface-3:#F3E1CC;--ink:#2A2F36;--ink-2:#50565F;--ink-3:#646A73;
+--line:#E8DDCF;--line-strong:#D9BF9F;--accent:#2A2F36;--accent-ink:#FFFFFF;--accent-soft:#F3E1CC;--accent-text:#85592E;--y-soft:#F3E1CC;--y:#EBCBA6;--ozfb-accent:#2A2F36;--ozfb-on-accent:#FFFFFF}
 
 /* ===== 頁首按鈕統一（2026-12-13，使用者：右上按鈕顏色要一致）=====
    頁首每個按鈕（語言、深色模式、所有網站）同一種：白底、1px 奶茶框、高 40、圓角 10、字重 600。各站同一套，改這裡要一起改其他網站。 */
-html .head-actions .lang-pill,html .head-actions .icon-btn,html .head-actions .cart-btn{height:40px!important;border:1px solid #D3C3AE!important;border-radius:10px!important;background:#FFFDFA!important;background-image:none!important;box-shadow:none!important;color:#2A2F36!important;font-weight:600!important;font-size:13.5px!important;opacity:1}
+html .head-actions .lang-pill,html .head-actions .icon-btn,html .head-actions .cart-btn{height:40px!important;border:1px solid #D9BF9F!important;border-radius:10px!important;background:#F9EDDF!important;background-image:none!important;box-shadow:none!important;color:#2A2F36!important;font-weight:600!important;font-size:13.5px!important;opacity:1}
 html .head-actions .icon-btn{width:40px!important}
 html .head-actions .cart-btn i,html .head-actions .icon-btn i{color:currentColor!important}
-html .head-actions .cart-btn .cart-count{background:#2A2F36!important;color:#FFFDFA!important}
-@media (hover:hover){html .head-actions .lang-pill:hover,html .head-actions .icon-btn:hover,html .head-actions .cart-btn:hover{background:#F1E6D6!important}}
-html.dark .head-actions .lang-pill,html.dark .head-actions .icon-btn,html.dark .head-actions .cart-btn{background:#1A1A1D!important;border-color:#4A4A52!important;color:#ECEAE4!important}
-html.dark .head-actions .cart-btn .cart-count{background:#ECEAE4!important;color:#1A1A1D!important}
-@media (hover:hover){html.dark .head-actions .lang-pill:hover,html.dark .head-actions .icon-btn:hover,html.dark .head-actions .cart-btn:hover{background:#2B2A24!important}}
-.ozwh-hubnav-btn{border:1px solid #D3C3AE!important;border-radius:10px!important;background:#FFFDFA!important;color:#2A2F36!important;font-weight:600!important}
-.ozwh-hubnav-btn:hover{background:#F1E6D6!important}
-html.dark .ozwh-hubnav-btn{background:#1A1A1D!important;border-color:#4A4A52!important;color:#ECEAE4!important}
-html.dark .ozwh-hubnav-btn:hover{background:#2B2A24!important}
+html .head-actions .cart-btn .cart-count{background:#2A2F36!important;color:#F9EDDF!important}
+@media (hover:hover){html .head-actions .lang-pill:hover,html .head-actions .icon-btn:hover,html .head-actions .cart-btn:hover{background:#F3E1CC!important}}
+html.dark .head-actions .lang-pill,html.dark .head-actions .icon-btn,html.dark .head-actions .cart-btn{background:#342A22!important;border-color:#66533F!important;color:#ECEAE4!important}
+html.dark .head-actions .cart-btn .cart-count{background:#ECEAE4!important;color:#342A22!important}
+@media (hover:hover){html.dark .head-actions .lang-pill:hover,html.dark .head-actions .icon-btn:hover,html.dark .head-actions .cart-btn:hover{background:#40342A!important}}
+.ozwh-hubnav-btn{border:1px solid #D9BF9F!important;border-radius:10px!important;background:#F9EDDF!important;color:#2A2F36!important;font-weight:600!important}
+.ozwh-hubnav-btn:hover{background:#F3E1CC!important}
+html.dark .ozwh-hubnav-btn{background:#342A22!important;border-color:#66533F!important;color:#ECEAE4!important}
+html.dark .ozwh-hubnav-btn:hover{background:#40342A!important}
 /* ===== 配色檢查（2026-12-14）=====
    淺色：「省 $」紅字與分頁上的件數，對比補到 4.5 以上（WCAG AA）。
    深色：商品照片多是白底，放在米白框裡會有一圈白邊、在暗底上很亮 → 照片用 multiply 疊在淡灰底上，白底自然變成框的顏色、整張不刺眼。 */
@@ -403,8 +403,8 @@ html:not(.dark) .seg-btn:not(.is-active) .seg-meta{color:var(--ink-2)}
 html.dark .pic:not(.no-img),html.dark .thumb,html.dark .d-pic:not(.no-img){background:#E4E1DA}
 html.dark .pic img,html.dark .thumb img,html.dark .d-pic img{mix-blend-mode:multiply}
 /* ===== 深色模式配色跟全站一致（2026-12-14，使用者選「深色模式統一米白」）：底色、卡片改全站深灰；選中的分頁從亮黃改米白 ===== */
-html.dark{--bg:#0E0E10;--surface:#1A1A1D;--surface-2:#242428;--surface-3:#2E2E33;--ink:#ECEAE4;--ink-2:#BFC3C9;--ink-3:#A6A9AF;--line:#38383E;--line-strong:#48484F}
-html.dark .seg-btn.is-active{background:#E6E1D8;color:#1A1A1D}
+html.dark{--bg:#29201A;--surface:#342A22;--surface-2:#382C24;--surface-3:#40342A;--ink:#ECEAE4;--ink-2:#BFC3C9;--ink-3:#A6A9AF;--line:#55453A;--line-strong:#48484F}
+html.dark .seg-btn.is-active{background:#E6E1D8;color:#342A22}
 html.dark .seg-btn.is-active .seg-meta{color:#50565F}
 
 /* ==== 全站正式標題字體（2026-12-14，使用者選「明體」）====
