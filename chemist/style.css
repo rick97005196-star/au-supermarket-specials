@@ -37,7 +37,7 @@ button,input,select{font:inherit;color:inherit}
 .ozwh-hubnav-btn:hover{background:#F2E3D0}
 .ozwh-hubnav-btn svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:560px){.ozwh-hubnav-sep,.ozwh-hubnav-here{display:none}}
-html.dark .ozwh-hubnav{background:#342A22;border-bottom-color:#55453A}html.dark .ozwh-hubnav-crumb a{color:#ECEAE4}html.dark .ozwh-hubnav-crumb img{filter:drop-shadow(1px 0 0 #E9E5DC) drop-shadow(-1px 0 0 #E9E5DC) drop-shadow(0 1px 0 #E9E5DC) drop-shadow(0 -1px 0 #E9E5DC)}html.dark .ozwh-hubnav-sep{color:#9CA2AA}html.dark .ozwh-hubnav-here{color:#BFC3C9}html.dark .ozwh-hubnav-btn{border-color:#7A6656;background:#342A22;color:#ECEAE4}html.dark .ozwh-hubnav-btn:hover{background:#3A2E25}
+html.dark .ozwh-hubnav{background:#1E1B18;border-bottom-color:#3A342E}html.dark .ozwh-hubnav-crumb a{color:#ECEAE4}html.dark .ozwh-hubnav-crumb img{filter:drop-shadow(1px 0 0 #E9E5DC) drop-shadow(-1px 0 0 #E9E5DC) drop-shadow(0 1px 0 #E9E5DC) drop-shadow(0 -1px 0 #E9E5DC)}html.dark .ozwh-hubnav-sep{color:#9CA2AA}html.dark .ozwh-hubnav-here{color:#BFC3C9}html.dark .ozwh-hubnav-btn{border-color:#6A6058;background:#1E1B18;color:#ECEAE4}html.dark .ozwh-hubnav-btn:hover{background:#26221F}
 
 .top-disclaimer{background:color-mix(in srgb,var(--y) 16%,var(--bg));border-bottom:.5px solid var(--line);font-size:12.5px;line-height:1.6;color:var(--ink-2);padding:9px 0}
 .top-disclaimer b{color:var(--ink);margin-right:4px}
@@ -182,8 +182,8 @@ html[data-theme="dark"]{--oz-mark:rgba(255,212,92,.38)}
 .lang-pill{background:#F9EDDF!important;border:1px solid #D9BF9F!important;border-radius:10px!important;color:#2A2F36!important;font-weight:600!important;gap:6px!important;padding:0 12px!important;box-shadow:none!important}
 .lang-pill:hover{background:#F3E1CC!important}
 .lang-pill .lp-g{display:inline-block!important;flex:none;width:17px!important;height:17px!important;color:currentColor!important}
-html.dark .lang-pill{background:#342A22!important;border-color:#66533F!important;color:#ECEAE4!important}
-html.dark .lang-pill:hover{background:#40342A!important}
+html.dark .lang-pill{background:#1E1B18!important;border-color:#4A433C!important;color:#ECEAE4!important}
+html.dark .lang-pill:hover{background:#2A2622!important}
 html.dark .lang-pill .lp-g{color:currentColor!important}
 .lang-pill::after{content:"";flex:none;width:6px;height:6px;margin:-3px 1px 0 1px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);opacity:.8}
 @media (max-width:430px){.lang-pill::after{display:none}.lang-pill{padding:0 8px!important;gap:5px!important}}
@@ -388,13 +388,13 @@ html .head-actions .icon-btn{width:40px!important}
 html .head-actions .cart-btn i,html .head-actions .icon-btn i{color:currentColor!important}
 html .head-actions .cart-btn .cart-count{background:#2A2F36!important;color:#F9EDDF!important}
 @media (hover:hover){html .head-actions .lang-pill:hover,html .head-actions .icon-btn:hover,html .head-actions .cart-btn:hover{background:#F3E1CC!important}}
-html.dark .head-actions .lang-pill,html.dark .head-actions .icon-btn,html.dark .head-actions .cart-btn{background:#342A22!important;border-color:#66533F!important;color:#ECEAE4!important}
-html.dark .head-actions .cart-btn .cart-count{background:#ECEAE4!important;color:#342A22!important}
-@media (hover:hover){html.dark .head-actions .lang-pill:hover,html.dark .head-actions .icon-btn:hover,html.dark .head-actions .cart-btn:hover{background:#40342A!important}}
+html.dark .head-actions .lang-pill,html.dark .head-actions .icon-btn,html.dark .head-actions .cart-btn{background:#1E1B18!important;border-color:#4A433C!important;color:#ECEAE4!important}
+html.dark .head-actions .cart-btn .cart-count{background:#ECEAE4!important;color:#1E1B18!important}
+@media (hover:hover){html.dark .head-actions .lang-pill:hover,html.dark .head-actions .icon-btn:hover,html.dark .head-actions .cart-btn:hover{background:#2A2622!important}}
 .ozwh-hubnav-btn{border:1px solid #D9BF9F!important;border-radius:10px!important;background:#F9EDDF!important;color:#2A2F36!important;font-weight:600!important}
 .ozwh-hubnav-btn:hover{background:#F3E1CC!important}
-html.dark .ozwh-hubnav-btn{background:#342A22!important;border-color:#66533F!important;color:#ECEAE4!important}
-html.dark .ozwh-hubnav-btn:hover{background:#40342A!important}
+html.dark .ozwh-hubnav-btn{background:#1E1B18!important;border-color:#4A433C!important;color:#ECEAE4!important}
+html.dark .ozwh-hubnav-btn:hover{background:#2A2622!important}
 /* ===== 配色檢查（2026-12-14）=====
    淺色：「省 $」紅字與分頁上的件數，對比補到 4.5 以上（WCAG AA）。
    深色：商品照片多是白底，放在米白框裡會有一圈白邊、在暗底上很亮 → 照片用 multiply 疊在淡灰底上，白底自然變成框的顏色、整張不刺眼。 */
@@ -403,8 +403,8 @@ html:not(.dark) .seg-btn:not(.is-active) .seg-meta{color:var(--ink-2)}
 html.dark .pic:not(.no-img),html.dark .thumb,html.dark .d-pic:not(.no-img){background:#E4E1DA}
 html.dark .pic img,html.dark .thumb img,html.dark .d-pic img{mix-blend-mode:multiply}
 /* ===== 深色模式配色跟全站一致（2026-12-14，使用者選「深色模式統一米白」）：底色、卡片改全站深灰；選中的分頁從亮黃改米白 ===== */
-html.dark{--bg:#29201A;--surface:#342A22;--surface-2:#382C24;--surface-3:#40342A;--ink:#ECEAE4;--ink-2:#BFC3C9;--ink-3:#A6A9AF;--line:#55453A;--line-strong:#48484F}
-html.dark .seg-btn.is-active{background:#E6E1D8;color:#342A22}
+html.dark{--bg:#141210;--surface:#1E1B18;--surface-2:#23201C;--surface-3:#2A2622;--ink:#ECEAE4;--ink-2:#BFC3C9;--ink-3:#A6A9AF;--line:#3A342E;--line-strong:#48484F}
+html.dark .seg-btn.is-active{background:#E6E1D8;color:#1E1B18}
 html.dark .seg-btn.is-active .seg-meta{color:#50565F}
 
 /* ==== 全站正式標題字體（2026-12-14，使用者選「明體」）====

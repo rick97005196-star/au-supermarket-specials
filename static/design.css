@@ -113,13 +113,13 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 .ozwh-hubnav a:focus-visible{outline:2px solid #2A2F36;outline-offset:2px}
 @media (max-width:560px){.ozwh-hubnav-sep,.ozwh-hubnav-here{display:none}}
 @media (max-width:360px){.ozwh-hubnav-in{gap:8px}.ozwh-hubnav-btn{padding:0 10px}}
-html.dark .ozwh-hubnav{background:#342A22;border-bottom-color:#55453A}
+html.dark .ozwh-hubnav{background:#1E1B18;border-bottom-color:#3A342E}
 html.dark .ozwh-hubnav-crumb a{color:#ECEAE4}
 html.dark .ozwh-hubnav-crumb img{filter:drop-shadow(1px 0 0 #E9E5DC) drop-shadow(-1px 0 0 #E9E5DC) drop-shadow(0 1px 0 #E9E5DC) drop-shadow(0 -1px 0 #E9E5DC)}
 html.dark .ozwh-hubnav-sep{color:#9CA2AA}
 html.dark .ozwh-hubnav-here{color:#BFC3C9}
-html.dark .ozwh-hubnav-btn{border-color:#7A6656;background:#342A22;color:#ECEAE4}
-html.dark .ozwh-hubnav-btn:hover{background:#3A2E25}
+html.dark .ozwh-hubnav-btn{border-color:#6A6058;background:#1E1B18;color:#ECEAE4}
+html.dark .ozwh-hubnav-btn:hover{background:#26221F}
 html.dark .ozwh-hubnav a:focus-visible{outline-color:#ECEAE4}
 .brand-mark { width: 36px; height: 36px; border-radius: 10px; object-fit: cover; box-shadow: 0 0 0 1px var(--line); }
 .icon-btn {
@@ -1739,8 +1739,8 @@ html:root.dark .p-flag { background: rgba(32,33,37,.92); color: #E9E5DC; }
 .header-actions .lang-pill{background:#F9EDDF!important;border:1px solid #D9BF9F!important;border-radius:10px!important;color:#2A2F36!important;font-weight:600!important;gap:6px!important;padding:0 12px!important;box-shadow:none!important}
 .header-actions .lang-pill:hover{background:#F3E1CC!important}
 .header-actions .lang-pill .fa-globe{display:inline-block!important;flex:none;width:17px!important;height:17px!important;color:currentColor!important}
-html.dark .header-actions .lang-pill{background:#342A22!important;border-color:#66533F!important;color:#ECEAE4!important}
-html.dark .header-actions .lang-pill:hover{background:#40342A!important}
+html.dark .header-actions .lang-pill{background:#1E1B18!important;border-color:#4A433C!important;color:#ECEAE4!important}
+html.dark .header-actions .lang-pill:hover{background:#2A2622!important}
 html.dark .header-actions .lang-pill .fa-globe{color:currentColor!important}
 .header-actions .lang-pill::after{content:"";flex:none;width:6px;height:6px;margin:-3px 1px 0 1px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);opacity:.8}
 @media (max-width:430px){.header-actions .lang-pill::after{display:none}.header-actions .lang-pill{padding:0 8px!important;gap:5px!important}}
@@ -1820,13 +1820,13 @@ html .header-actions .icon-btn{width:40px!important}
 html .header-actions .cart-btn i,html .header-actions .icon-btn i{color:currentColor!important}
 html .header-actions .cart-btn .cart-count{background:#2A2F36!important;color:#F9EDDF!important}
 @media (hover:hover){html .header-actions .lang-pill:hover,html .header-actions .icon-btn:hover,html .header-actions .cart-btn:hover{background:#F3E1CC!important}}
-html.dark .header-actions .lang-pill,html.dark .header-actions .icon-btn,html.dark .header-actions .cart-btn{background:#342A22!important;border-color:#66533F!important;color:#ECEAE4!important}
-html.dark .header-actions .cart-btn .cart-count{background:#ECEAE4!important;color:#342A22!important}
-@media (hover:hover){html.dark .header-actions .lang-pill:hover,html.dark .header-actions .icon-btn:hover,html.dark .header-actions .cart-btn:hover{background:#40342A!important}}
+html.dark .header-actions .lang-pill,html.dark .header-actions .icon-btn,html.dark .header-actions .cart-btn{background:#1E1B18!important;border-color:#4A433C!important;color:#ECEAE4!important}
+html.dark .header-actions .cart-btn .cart-count{background:#ECEAE4!important;color:#1E1B18!important}
+@media (hover:hover){html.dark .header-actions .lang-pill:hover,html.dark .header-actions .icon-btn:hover,html.dark .header-actions .cart-btn:hover{background:#2A2622!important}}
 .ozwh-hubnav-btn{border:1px solid #D9BF9F!important;border-radius:10px!important;background:#F9EDDF!important;color:#2A2F36!important;font-weight:600!important}
 .ozwh-hubnav-btn:hover{background:#F3E1CC!important}
-html.dark .ozwh-hubnav-btn{background:#342A22!important;border-color:#66533F!important;color:#ECEAE4!important}
-html.dark .ozwh-hubnav-btn:hover{background:#40342A!important}
+html.dark .ozwh-hubnav-btn{background:#1E1B18!important;border-color:#4A433C!important;color:#ECEAE4!important}
+html.dark .ozwh-hubnav-btn:hover{background:#2A2622!important}
 
 /* ===== 2026-12-14 手機頁首：深色模式移到右上 ☰ 選單，騰出空間 → 窄手機也顯示站名；在詞與詞之間換行 ===== */
 @media (max-width: 640px) {
@@ -1858,13 +1858,13 @@ html.dark .p-media{background:#E4E1DA}
 html.dark .p-media img.p-img{mix-blend-mode:multiply}
 
 /* ===== 深色模式配色跟全站一致（2026-12-14，使用者選「深色模式統一米白」）=====
-   原本超市深色是蘋果風：純黑底 #000、白色主按鈕；改成和其他網站同一套：深灰底 #29201A、卡片 #342A22、米白主按鈕 #E6E1D8＋深色字。 */
-html.dark{--bg:#29201A;--surface:#342A22;--surface-2:#382C24;--surface-3:#40342A;--ink:#ECEAE4;--ink-2:#BFC3C9;--ink-3:#A6A9AF;
---line:#55453A;--line-strong:#48484F;--accent:#E6E1D8;--accent-ink:#342A22;--glass:rgba(41,32,26,.86)}
+   原本超市深色是蘋果風：純黑底 #000、白色主按鈕；改成和其他網站同一套：深灰底 #141210、卡片 #1E1B18、米白主按鈕 #E6E1D8＋深色字。 */
+html.dark{--bg:#141210;--surface:#1E1B18;--surface-2:#23201C;--surface-3:#2A2622;--ink:#ECEAE4;--ink-2:#BFC3C9;--ink-3:#A6A9AF;
+--line:#3A342E;--line-strong:#48484F;--accent:#E6E1D8;--accent-ink:#1E1B18;--glass:rgba(20,18,16,.86)}
 html.dark .suggest-chip.is-active,html.dark .toggle-pill.is-on-accent{color:var(--accent-ink)}
 /* 主按鈕（購物車、開始比價、分類已選、意見回饋）原本深色是純白漸層 → 米白漸層；「本週特價／下週預告」已選分頁也改米白，和其他網站已選狀態一致 */
-html.dark{--pebble-top:#EDE9E2;--pebble-bottom:#DCD6CB;--pebble-text:#342A22}
-html.dark:root .seg-btn.is-active,html.dark:root .lang-btn.is-active{background:#E6E1D8;color:#342A22}
+html.dark{--pebble-top:#EDE9E2;--pebble-bottom:#DCD6CB;--pebble-text:#1E1B18}
+html.dark:root .seg-btn.is-active,html.dark:root .lang-btn.is-active{background:#E6E1D8;color:#1E1B18}
 html.dark:root .seg-btn.is-active .seg-meta{color:#50565F}
 
 /* ==== 全站正式標題字體（2026-12-14，使用者選「明體」）====
