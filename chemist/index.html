@@ -2,6 +2,7 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
+<script>/* 2026-12-14 跨網站深淺色一致：從平台其他網站點過來時網址帶 ?theme=dark|light|auto，先記住再從網址拿掉（各網站同一段，要放在讀 ozwh-theme 之前） */(function(){try{var q=new URLSearchParams(location.search),t=q.get('theme');if(!/^(dark|light|auto)$/.test(t||''))return;if(t==='auto')localStorage.removeItem('ozwh-theme');else localStorage.setItem('ozwh-theme',t);q.delete('theme');history.replaceState(history.state,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chemist Warehouse 特價查詢（小黃屋）</title>
 <!-- 分享連結的預覽圖（2026-12-14 統一暖色卡片，主網站每天產生 images/og/） -->
