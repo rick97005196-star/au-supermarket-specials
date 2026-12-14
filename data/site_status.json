@@ -1,14 +1,14 @@
 {
  "coles": {
   "alerted": false,
-  "checked": "2026-12-14T01:17:46Z",
+  "checked": "2026-12-14T01:47:57Z",
   "down_since": "2026-12-09T03:09:31Z",
   "ok": false,
   "reason": "refused (HTTP 403)"
  },
  "woolworths": {
   "alerted": true,
-  "checked": "2026-12-14T01:19:38Z",
+  "checked": "2026-12-14T01:49:48Z",
   "down_since": "2026-12-08T07:39:52Z",
   "ok": false,
   "reason": "unavailable (HTTP 503)"
