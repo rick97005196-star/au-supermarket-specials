@@ -31,7 +31,7 @@ const I18N = {
         aria_scroll_right: '向右捲動',
         aria_scroll_left: '向左捲動',
         name: '繁體中文',
-        app_title: '澳洲超市特價資訊',
+        app_title: '澳洲超市\u200b特價資訊',
         app_subtitle: 'Woolworths · Coles · ALDI 每週特價彙整',
         whv_badge: '打工度假實用資訊',
         current_cycle: '本週特價',
