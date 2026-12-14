@@ -402,3 +402,7 @@ html:not(.dark){--sale:#B5321F}
 html:not(.dark) .seg-btn:not(.is-active) .seg-meta{color:var(--ink-2)}
 html.dark .pic:not(.no-img),html.dark .thumb,html.dark .d-pic:not(.no-img){background:#E4E1DA}
 html.dark .pic img,html.dark .thumb img,html.dark .d-pic img{mix-blend-mode:multiply}
+/* ===== 深色模式配色跟全站一致（2026-12-14，使用者選「深色模式統一米白」）：底色、卡片改全站深灰；選中的分頁從亮黃改米白 ===== */
+html.dark{--bg:#0E0E10;--surface:#1A1A1D;--surface-2:#242428;--surface-3:#2E2E33;--ink:#ECEAE4;--ink-2:#BFC3C9;--ink-3:#A6A9AF;--line:#38383E;--line-strong:#48484F}
+html.dark .seg-btn.is-active{background:#E6E1D8;color:#1A1A1D}
+html.dark .seg-btn.is-active .seg-meta{color:#50565F}
