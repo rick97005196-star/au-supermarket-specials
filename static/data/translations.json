@@ -1398,9 +1398,10 @@
     "src": "ai"
   },
   "Bibigo Korean Style Fried Chicken 350g – From the Freezer": {
-    "zh": "必品閣 Bibigo 韓式冷凍炸雞 (350克裝)",
-    "ja": "ビビゴ 韓国風フライドチキン 350g（冷凍）",
-    "ko": "비비고 한국식 냉동 치킨 350g (냉동)"
+    "zh": "Bibigo 韓式炸雞 350克",
+    "ja": "Bibigo 韓国風フライドチキン 350g",
+    "ko": "Bibigo 한국식 치킨 350g",
+    "src": "ai"
   },
   "Birds Eye Golden Crunch Chips 900g": {
     "zh": "Birds Eye 黃金脆薯條 900克",
@@ -1540,14 +1541,17 @@
     "ko": "저스트 콧 바삭 오징어링 튀김 1kg (냉동)"
   },
   "Just Caught Fish Portions 450g – From the Freezer": {
-    "zh": "Just Caught 酥脆炸魚塊 (450克裝)",
-    "ja": "ジャストコート 冷凍白身魚フライ 450g",
-    "ko": "저스트 콧 흰살생선 튀김 포션 450g"
+    "zh": "Just Caught 魚排 450克",
+    "ja": "Just Caught 切り身魚 450g",
+    "ko": "Just Caught 생선 토막 450g",
+    "src": "ai"
   },
   "Just Cook Hargow or Gyoza 750g – From the Freezer": {
-    "zh": "Just Cook 冷凍蝦餃 / 日式煎餃 (750克裝)",
-    "ja": "ジャストクック ハーガウ（海老蒸し餃子）/ 焼き餃子 750g",
-    "ko": "저스트 쿡 새우 딤섬 하가우 / 교자만두 750g"
+    "zh": "Just Cook 蝦餃或煎餃 750克",
+    "ja": "Just Cook ハーガオまたは餃子 750g",
+    "ko": "Just Cook 하가우 또는 교자 750g",
+    "src": "ai",
+    "qa_tries": 1
   },
   "Marathon Dim Sims 1.5 kg – From the Freezer": {
     "zh": "Marathon 冷凍點心 1.5公斤",
@@ -265448,6 +265452,594 @@
     "zh": "BAUHN 5K 超薄行動電源或 iOS 智慧標籤卡",
     "ja": "BAUHN 5K スリムモバイルバッテリーまたは iOS スマートタグカード",
     "ko": "BAUHN 5K 슬림 보조배터리 또는 iOS 스마트 태그 카드",
+    "src": "ai"
+  },
+  "Bali Body Clear Self Tanning Gel 400ml": {
+    "zh": "Bali Body 透明助曬凝膠 400毫升",
+    "ja": "Bali Body クリア セルフタンニング ジェル 400mL",
+    "ko": "Bali Body 클리어 셀프 태닝 젤 400mL",
+    "src": "ai"
+  },
+  "Four'N Twenty Party Pies or Sausage Rolls 500-600g Pk 12 – From the Freezer": {
+    "zh": "Four'N Twenty 派對肉派或香腸捲 500-600克（12入）",
+    "ja": "Four'N Twenty パーティーパイまたはソーセージロール 500-600g（12個入）",
+    "ko": "Four'N Twenty 파티용 미니 파이 또는 소시지 롤 500-600g（12개입）",
+    "src": "ai"
+  },
+  "Cancer Council SPF 50+ Kids Sunscreen Spray 300ml": {
+    "zh": "Cancer Council SPF 50+ 兒童防曬噴霧 300毫升",
+    "ja": "Cancer Council SPF 50+ キッズ サンスクリーン スプレー 300mL",
+    "ko": "Cancer Council SPF 50+ 키즈 선스크린 스프레이 300mL",
+    "src": "ai"
+  },
+  "Oscar & Friends Toys – Assorted": {
+    "zh": "Oscar & Friends 玩具 綜合款",
+    "ja": "Oscar & Friends おもちゃ アソート",
+    "ko": "Oscar & Friends 장난감 모음",
+    "src": "ai"
+  },
+  "Bonds Boys' Trunk Assorted Pk 3": {
+    "zh": "Bonds 男童四角褲 綜合款 3入",
+    "ja": "Bonds ボーイズトランクス アソート 3個入",
+    "ko": "Bonds 남아용 트렁크 모음 3개입",
+    "src": "ai"
+  },
+  "Australian Fresh Cooked Banana Prawns": {
+    "zh": "澳洲新鮮熟香蕉蝦",
+    "ja": "オーストラリア産ボイルバナナエビ",
+    "ko": "호주산 신선한 자숙 바나나새우",
+    "src": "ai"
+  },
+  "Woolworths Beetroot & Fetta Salad Kit 270g Pack": {
+    "zh": "Woolworths 甜菜根費塔起司沙拉組 270克",
+    "ja": "Woolworths ビーツとフェタチーズのサラダキット 270g",
+    "ko": "Woolworths 비트와 페타치즈 샐러드 키트 270g",
+    "src": "ai"
+  },
+  "Decorated Pavlova with Fresh Cream": {
+    "zh": "鮮奶油裝飾帕芙洛娃蛋糕",
+    "ja": "フレッシュクリームのデコレーションパブロバ",
+    "ko": "생크림 장식 파블로바",
+    "src": "ai"
+  },
+  "Chapmans Kabanos – From the Deli": {
+    "zh": "Chapmans 卡巴諾斯香腸",
+    "ja": "Chapmans カバノスソーセージ",
+    "ko": "Chapmans 카바노스 소시지",
+    "src": "ai"
+  },
+  "Christmas Luxury Bon Bons Pk 6 – Assorted": {
+    "zh": "聖誕豪華拉炮 綜合款 6入",
+    "ja": "クリスマス ラグジュアリーボンボン アソート 6個入",
+    "ko": "크리스마스 럭셔리 본본 모음 6개입",
+    "src": "ai"
+  },
+  "Patties Party Pack 1.25 kg – From the Freezer": {
+    "zh": "Patties 派對點心組 1.25公斤",
+    "ja": "Patties パーティーパック 1.25kg",
+    "ko": "Patties 파티 팩 1.25kg",
+    "src": "ai"
+  },
+  "Lynx Africa Giftset Duo Pack": {
+    "zh": "Lynx Africa 禮盒組 2入",
+    "ja": "Lynx Africa ギフトセット 2個入",
+    "ko": "Lynx Africa 선물세트 2개입",
+    "src": "ai"
+  },
+  "Coca-Cola Classic, Zero Sugar or Diet Soft Drink Varieties 10 x 375ml": {
+    "zh": "Coca-Cola 可口可樂 經典、零糖或健怡汽水 多款口味 375毫升 x 10入",
+    "ja": "Coca-Cola クラシック、ゼロシュガーまたはダイエット 炭酸飲料 各種 375ml x 10本入",
+    "ko": "Coca-Cola 클래식, 제로 슈거 또는 다이어트 탄산음료 종류별 375ml x 10개입",
+    "src": "ai"
+  },
+  "McCain Pub Style Chips 750g – From the Freezer": {
+    "zh": "McCain 酒館風洋芋片 750克",
+    "ja": "McCain パブスタイルチップス 750g",
+    "ko": "McCain 펍 스타일 칩스 750g",
+    "src": "ai"
+  },
+  "Heat Beads Original BBQ Briquettes 4 kg": {
+    "zh": "Heat Beads 經典款烤肉炭精 4公斤",
+    "ja": "Heat Beads オリジナル BBQブリケット 4kg",
+    "ko": "Heat Beads 오리지널 BBQ 브리켓 4kg",
+    "src": "ai"
+  },
+  "Meredith Dairy Marinated Goat Cheese 320g – From the Deli": {
+    "zh": "Meredith Dairy 醃漬羊奶起司 320克",
+    "ja": "Meredith Dairy マリネ山羊チーズ 320g",
+    "ko": "Meredith Dairy 마리네이드 염소 치즈 320g",
+    "src": "ai"
+  },
+  "Ingham's Frozen Turkey Breast Traditional Roast 1 kg^ – From the Freezer": {
+    "zh": "Ingham's 冷凍火雞胸肉經典烤肉 1公斤",
+    "ja": "Ingham's 冷凍七面鳥胸肉ロースト 1kg",
+    "ko": "Ingham's 냉동 칠면조 가슴살 로스트 1kg",
+    "src": "ai"
+  },
+  "Ferrero Rocher 200g Pk 16 or Ferrero Collection 172g Pk 15": {
+    "zh": "Ferrero Rocher 200克 16入 或 Ferrero Collection 172克 15入",
+    "ja": "Ferrero Rocher 200g 16個入 または Ferrero Collection 172g 15個入",
+    "ko": "Ferrero Rocher 200g 16개입 또는 Ferrero Collection 172g 15개입",
+    "src": "ai"
+  },
+  "Christmas Traditional Plates or Character Plates Pk 8 or Traditional Napkins Pk 25": {
+    "zh": "聖誕經典盤或造型盤 8入 或 經典餐巾紙 25入",
+    "ja": "クリスマス トラディショナルプレートまたはキャラクタープレート 8枚入 または トラディショナルナプキン 25枚入",
+    "ko": "크리스마스 전통 접시 또는 캐릭터 접시 8개입 또는 전통 냅킨 25개입",
+    "src": "ai"
+  },
+  "Bulla Real Dairy Ice Cream 2 Litre": {
+    "zh": "Bulla 真牛乳冰淇淋 2公升",
+    "ja": "Bulla リアルデイリーアイスクリーム 2L",
+    "ko": "Bulla 리얼 데일리 아이스크림 2L",
+    "src": "ai"
+  },
+  "Bulla Thickened Cream 600ml – From the Fridge": {
+    "zh": "Bulla 濃縮鮮奶油 600毫升",
+    "ja": "Bulla シックンドクリーム 600ml",
+    "ko": "Bulla 시큰드 크림 600ml",
+    "src": "ai"
+  },
+  "Christmas Foil Wrap 5 Metre – Assorted": {
+    "zh": "聖誕鋁箔包裝紙 5公尺 綜合款",
+    "ja": "クリスマス ホイルラップ 5m アソート",
+    "ko": "크리스마스 호일 랩 5m 모음",
+    "src": "ai"
+  },
+  "Nivea Men Shower Gel & Body Wash 500ml": {
+    "zh": "Nivea Men 男士沐浴乳 500毫升",
+    "ja": "Nivea Men シャワージェル＆ボディウォッシュ 500ml",
+    "ko": "Nivea Men 남성용 샤워젤 및 바디워시 500ml",
+    "src": "ai"
+  },
+  "Jack The Barber Hair Styler 95g or Shower Gel 1 Litre": {
+    "zh": "Jack The Barber 髮型造型品 95克 或 沐浴乳 1公升",
+    "ja": "Jack The Barber ヘアスタイラー 95g または シャワージェル 1L",
+    "ko": "Jack The Barber 헤어 스타일러 95g 또는 샤워젤 1L",
+    "src": "ai"
+  },
+  "Nivea Hydrocare SPF 15 Lip Balm 4.8g": {
+    "zh": "Nivea 水漾保濕防曬護唇膏 SPF 15 4.8克",
+    "ja": "Nivea ハイドロケア SPF 15 リップバーム 4.8g",
+    "ko": "Nivea 하이드로케어 SPF 15 립밤 4.8g",
+    "src": "ai"
+  },
+  "Cadbury Christmas Gift Box 415g": {
+    "zh": "Cadbury 聖誕禮盒 415克",
+    "ja": "Cadbury クリスマスギフトボックス 415g",
+    "ko": "Cadbury 크리스마스 선물세트 415g",
+    "src": "ai"
+  },
+  "MCoBeauty Merry & Glossy Mini Lip Kit": {
+    "zh": "MCoBeauty 聖誕光澤迷你唇彩組",
+    "ja": "MCoBeauty メリー＆グロッシー ミニリップキット",
+    "ko": "MCoBeauty 메리 & 글로시 미니 립 키트",
+    "src": "ai"
+  },
+  "Banana Boat SPF 50+ Sunscreen 400g": {
+    "zh": "Banana Boat 防曬乳 SPF 50+ 400克",
+    "ja": "Banana Boat 日焼け止め SPF 50+ 400g",
+    "ko": "Banana Boat 선크림 SPF 50+ 400g",
+    "src": "ai"
+  },
+  "Christmas Licensed Wrap 4 Metre – Assorted": {
+    "zh": "Christmas 授權款包裝紙 4公尺 綜合款",
+    "ja": "Christmas ライセンス包装紙 4メートル アソート",
+    "ko": "Christmas 라이선스 포장지 4미터 모둠",
+    "src": "ai"
+  },
+  "MCoBeauty The Perfect Pair Fragrance Mist Duo 30ml x Pk 2": {
+    "zh": "MCoBeauty The Perfect Pair 雙件組香氛噴霧 30毫升 x 2入",
+    "ja": "MCoBeauty The Perfect Pair フレグランスミスト デュオ 30ml x 2個入",
+    "ko": "MCoBeauty The Perfect Pair 프래그런스 미스트 듀오 30ml x 2개입",
+    "src": "ai"
+  },
+  "Schweppes Mixers or Soda Water 4 x 300ml": {
+    "zh": "Schweppes 調酒汽水或氣泡水 300毫升 x 4入",
+    "ja": "Schweppes ミキサーまたはソーダウォーター 300ml x 4個入",
+    "ko": "Schweppes 믹서 또는 소다 워터 300ml x 4개입",
+    "src": "ai"
+  },
+  "Nivea 72H Rich Nourishing Body Lotion 400ml": {
+    "zh": "Nivea 72H 濃郁滋養身體乳液 400毫升",
+    "ja": "Nivea 72H リッチナリッシング ボディーローション 400ml",
+    "ko": "Nivea 72H 리치 너리싱 바디 로션 400ml",
+    "src": "ai"
+  },
+  "Lynx Fine Fragrance Black Vanilla Bodyspray & Bodywash Duo Set": {
+    "zh": "Lynx Fine Fragrance 黑香草身體噴霧與沐浴乳 雙件組",
+    "ja": "Lynx Fine Fragrance ブラックバニラ ボディスプレー ＆ ボディーウォッシュ デュオセット",
+    "ko": "Lynx Fine Fragrance 블랙 바닐라 바디스프레이 & 바디워시 듀오 세트",
+    "src": "ai"
+  },
+  "Woolworths Black Forest Gateau 1.1 kg": {
+    "zh": "Woolworths 黑森林蛋糕 1.1公斤",
+    "ja": "Woolworths ブラックフォレスト ガトー 1.1kg",
+    "ko": "Woolworths 블랙 포레스트 가토 1.1kg",
+    "src": "ai"
+  },
+  "Primo Cabanossi Traditional – From the Deli": {
+    "zh": "Primo 傳統卡巴諾西香腸",
+    "ja": "Primo カバノシ トラディショナル",
+    "ko": "Primo 카바노시 트래디셔널",
+    "src": "ai"
+  },
+  "Handee Ultra Paper Towel Pk 6": {
+    "zh": "Handee Ultra 超強吸水廚房紙巾 6入",
+    "ja": "Handee Ultra ペーパータオル 6個入",
+    "ko": "Handee Ultra 페이퍼 타월 6개입",
+    "src": "ai"
+  },
+  "Nivea Time to Nourish Gift Bag or Nivea Men Time to Soothe Gift Bag": {
+    "zh": "Nivea Time to Nourish 禮袋 或 Nivea Men Time to Soothe 禮袋",
+    "ja": "Nivea Time to Nourish ギフトバッグ または Nivea Men Time to Soothe ギフトバッグ",
+    "ko": "Nivea Time to Nourish 기프트 백 또는 Nivea Men Time to Soothe 기프트 백",
+    "src": "ai"
+  },
+  "Just Caught Raw Prawns Tail On X-Large 850g": {
+    "zh": "Just Caught 生蝦仁 帶尾 特大 850克",
+    "ja": "Just Caught 生エビ 尾付き 特大 850g",
+    "ko": "Just Caught 생새우 꼬리 있음 특대 850g",
+    "src": "ai"
+  },
+  "Maggie Beer Pate 110g – From the Deli": {
+    "zh": "Maggie Beer 肉醬 110克",
+    "ja": "Maggie Beer パテ 110g",
+    "ko": "Maggie Beer 파테 110g",
+    "src": "ai"
+  },
+  "Don Kabana Continental – From the Deli": {
+    "zh": "Don 歐式卡巴諾西香腸",
+    "ja": "Don カバノシ コンチネンタル",
+    "ko": "Don 카바노시 콘티넨탈",
+    "src": "ai"
+  },
+  "Christmas Wrap 5 Metre – Assorted": {
+    "zh": "Christmas 包裝紙 5公尺 綜合款",
+    "ja": "Christmas 包装紙 5メートル アソート",
+    "ko": "Christmas 포장지 5미터 모둠",
+    "src": "ai"
+  },
+  "Pantene Pro-V Shampoo or Conditioner 800-900ml": {
+    "zh": "Pantene Pro-V 洗髮精 或 潤髮乳 800-900毫升",
+    "ja": "Pantene Pro-V シャンプー または コンディショナー 800-900ml",
+    "ko": "Pantene Pro-V 샴푸 또는 컨디셔너 800-900ml",
+    "src": "ai"
+  },
+  "Cadbury Roses or Dairy Milk Tin 430-485g": {
+    "zh": "Cadbury Roses 或 Dairy Milk 鐵盒巧克力 430-485克",
+    "ja": "Cadbury Roses または Dairy Milk 缶 430-485g",
+    "ko": "Cadbury Roses 또는 Dairy Milk 틴 430-485g",
+    "src": "ai"
+  },
+  "Vege Rice Crackers or Prawn Crackers 75g – From the Health Food Aisle": {
+    "zh": "Vege 米餅 或 蝦餅 75克",
+    "ja": "Vege ライスクラッカー または プラウンクラッカー 75g",
+    "ko": "Vege 쌀과자 또는 새우과자 75g",
+    "src": "ai"
+  },
+  "Christmas Kraft Wrap 5 Metre – Assorted": {
+    "zh": "Christmas 牛皮紙包裝紙 5公尺 綜合款",
+    "ja": "Christmas クラフト包装紙 5メートル アソート",
+    "ko": "Christmas 크라프트 포장지 5미터 모둠",
+    "src": "ai"
+  },
+  "Darrell Lea Christmas Pudding Milk Chocolate 150g": {
+    "zh": "Darrell Lea 聖誕布丁牛奶巧克力 150克",
+    "ja": "Darrell Lea クリスマスプディング ミルクチョコレート 150g",
+    "ko": "Darrell Lea 크리스마스 푸딩 밀크 초콜릿 150g",
+    "src": "ai"
+  },
+  "Woolworths Gold Collection Pork Belly Rib Rack with Pork Scratching, Rosemary & Pepitas Crumb & Spiced Apple Sauce – From the Meat Dept": {
+    "zh": "Woolworths Gold Collection 帶豬皮、迷迭香與南瓜籽碎及香料蘋果醬的豬五花肋排 1入",
+    "ja": "Woolworths Gold Collection ポークベリー リブラック ポークスクラッチング、ローズマリー＆ペピタスクラム ＆ スパイスアップルソース付",
+    "ko": "Woolworths Gold Collection 포크 벨리 립 랙 (포크 스크래칭, 로즈마리 & 페피타스 크럼 & 스파이스 애플 소스 포함)",
+    "src": "ai"
+  },
+  "MCoBeauty Kissmas Lip Kit Peptide Lip Treatment Trio or Scent of the Season Fragrance Discovery Collection": {
+    "zh": "MCoBeauty Kissmas 胜肽護唇膏三重奏禮盒 或 Scent of the Season 香氛探索系列禮盒",
+    "ja": "MCoBeauty Kissmas リップキット ペプチドリップトリートメント トリオ または Scent of the Season フレグランス ディスカバリーコレクション",
+    "ko": "MCoBeauty Kissmas 립 키트 펩타이드 립 트리트먼트 트리오 또는 Scent of the Season 프래그런스 디스커버리 컬렉션",
+    "src": "ai"
+  },
+  "Woolworths Baby Leaf Mix with Carrot 300g Pack": {
+    "zh": "Woolworths 嫩葉沙拉混合胡蘿蔔 300克",
+    "ja": "Woolworths ベビーリーフミックス キャロット入 300gパック",
+    "ko": "Woolworths 베이비 잎채소 믹스 당근 포함 300g 팩",
+    "src": "ai"
+  },
+  "Cadbury Large Chocolate Blocks 315-345g": {
+    "zh": "Cadbury 大塊巧克力磚 315-345克",
+    "ja": "Cadbury ラージチョコレートブロック 315-345g",
+    "ko": "Cadbury 라지 초콜릿 블록 315-345g",
+    "src": "ai"
+  },
+  "Armada 1 Ply Serviettes White Pk 100": {
+    "zh": "Armada 單層白色餐巾紙 100入",
+    "ja": "Armada 1プライ ナプキン ホワイト 100個入",
+    "ko": "Armada 1겹 냅킨 화이트 100개입",
+    "src": "ai"
+  },
+  "Armada Foil Trays Large Pk 2": {
+    "zh": "Armada 大號鋁箔托盤 2入",
+    "ja": "Armada アルミトレイ ラージ 2個入",
+    "ko": "Armada 알루미늄 트레이 라지 2개입",
+    "src": "ai"
+  },
+  "Much Moore Ice Cream 2 Litre": {
+    "zh": "Much Moore 冰淇淋 2公升",
+    "ja": "Much Moore アイスクリーム 2リットル",
+    "ko": "Much Moore 아이스크림 2리터",
+    "src": "ai"
+  },
+  "Palmolive Ultra Strength Dishwashing Liquid 950ml": {
+    "zh": "Palmolive 強效洗碗精 950毫升",
+    "ja": "Palmolive 強力食器用洗剤 950ml",
+    "ko": "Palmolive 강력 주방세제 950ml",
+    "src": "ai"
+  },
+  "Lebara $35 Starter PackΔ": {
+    "zh": "Lebara 35元預付卡入門包",
+    "ja": "Lebara 35ドルスターターパック",
+    "ko": "Lebara 35달러 스타터 팩",
+    "src": "ai"
+  },
+  "Optus $54 SIM": {
+    "zh": "Optus 54元 SIM卡",
+    "ja": "Optus 54ドル SIMカード",
+    "ko": "Optus 54달러 SIM카드",
+    "src": "ai"
+  },
+  "Lebara $250 Starter Pack∞": {
+    "zh": "Lebara 250元預付卡入門包",
+    "ja": "Lebara 250ドルスターターパック",
+    "ko": "Lebara 250달러 스타터 팩",
+    "src": "ai"
+  },
+  "Thawed Lobster Tails": {
+    "zh": "解凍龍蝦尾",
+    "ja": "解凍ロブスターテール",
+    "ko": "해동 랍스터 테일",
+    "src": "ai"
+  },
+  "Rustic White Baguette": {
+    "zh": "鄉村白法式長棍麵包",
+    "ja": "ラスティックホワイトバゲット",
+    "ko": "러스틱 화이트 바게트",
+    "src": "ai"
+  },
+  "Tassal Smoked Salmon 150g – From the Fridge": {
+    "zh": "Tassal 煙燻鮭魚 150克",
+    "ja": "Tassal スモークサーモン 150g",
+    "ko": "Tassal 훈제 연어 150g",
+    "src": "ai"
+  },
+  "Grillworx Push Button Lighter Pk 1": {
+    "zh": "Grillworx 按壓式點火器 1入",
+    "ja": "Grillworx プッシュボタン式ライター 1個入",
+    "ko": "Grillworx 푸시 버튼 라이터 1개입",
+    "src": "ai"
+  },
+  "Christmas Entertaining Bon Bons Pk 12 – Assorted": {
+    "zh": "聖誕派對拉炮 12入（綜合款）",
+    "ja": "クリスマスパーティー用クラッカー 12個入（アソート）",
+    "ko": "크리스마스 파티용 크래커 12개입 (종합)",
+    "src": "ai"
+  },
+  "Birch & Waite Salad Dressing Varieties 250ml – From the Produce Dept": {
+    "zh": "Birch & Waite 沙拉醬 250毫升（多款口味）",
+    "ja": "Birch & Waite サラダドレッシング 250ml（各種）",
+    "ko": "Birch & Waite 샐러드 드레싱 250ml (다양한 맛)",
+    "src": "ai"
+  },
+  "Bonds Ladies' Quarter Crew Socks Assorted Pk 3": {
+    "zh": "Bonds 女款短筒襪 3入（綜合款）",
+    "ja": "Bonds レディース クォータークルーソックス 3足入（アソート）",
+    "ko": "Bonds 여성용 쿼터 크루 양말 3켤레입 (종합)",
+    "src": "ai"
+  },
+  "Coca-Cola Classic, Diet or Zero Sugar Soft Drink Varieties 24 x 375ml": {
+    "zh": "Coca-Cola 經典、健怡或零糖汽水 375毫升 x 24入",
+    "ja": "Coca-Cola クラシック、ダイエットまたはゼロシュガー炭酸飲料 375ml x 24本入",
+    "ko": "Coca-Cola 클래식, 다이어트 또는 제로 슈거 탄산음료 375ml x 24개입",
+    "src": "ai"
+  },
+  "Fresh Tasmanian Salmon Fillets Skin On": {
+    "zh": "新鮮塔斯馬尼亞帶皮鮭魚排",
+    "ja": "新鮮タスマニア産鮭切り身（皮付き）",
+    "ko": "신선한 태즈메이니아산 연어 필렛 (껍질 포함)",
+    "src": "ai"
+  },
+  "Nivea Gentle Biodegradable Face Cleansing Makeup Wipes Pk 25": {
+    "zh": "Nivea 溫和可生物降解卸妝棉 25入",
+    "ja": "Nivea 優しい生分解性メイク落としシート 25枚入",
+    "ko": "Nivea 순한 생분해성 메이크업 클렌징 티슈 25매입",
+    "src": "ai"
+  },
+  "Australian Fresh Cooked Tiger Prawns": {
+    "zh": "澳洲新鮮熟虎蝦",
+    "ja": "オーストラリア産新鮮ボイルタイガー海老",
+    "ko": "호주산 신선한 자숙 타이거 새우",
+    "src": "ai"
+  },
+  "Optus Samsung Galaxy A17 5G": {
+    "zh": "Optus Samsung Galaxy A17 5G",
+    "ja": "Optus Samsung Galaxy A17 5G",
+    "ko": "Optus Samsung Galaxy A17 5G",
+    "src": "ai"
+  },
+  "Woolworths Spring Water 24 x 600ml": {
+    "zh": "Woolworths 礦泉水 600毫升 x 24入",
+    "ja": "Woolworths 天然水 600ml x 24本入",
+    "ko": "Woolworths 생수 600ml x 24개입",
+    "src": "ai"
+  },
+  "Bonds Ladies' Hipster Boyleg Assorted Pk 2": {
+    "zh": "Bonds 女款平口內褲 2入（綜合款）",
+    "ja": "Bonds レディース ヒップスターボーイレッグショーツ 2枚入（アソート）",
+    "ko": "Bonds 여성용 힙스터 보이레그 팬티 2개입 (종합)",
+    "src": "ai"
+  },
+  "Huggies Ultra Dry Nappy Pants Bulk Pack Pk 48-62": {
+    "zh": "Huggies 超乾爽尿布褲量販包 48-62入",
+    "ja": "Huggies ウルトラドライパンツ型おむつ 大容量パック 48-62枚入",
+    "ko": "Huggies 울트라 드라이 팬티 기저귀 대용량 팩 48-62개입",
+    "src": "ai"
+  },
+  "Rafferty's Garden Snack Bars 128g Pk 8": {
+    "zh": "Rafferty's Garden 點心棒 128克（8入）",
+    "ja": "Rafferty's Garden スナックバー 128g（8個入）",
+    "ko": "Rafferty's Garden 스낵바 128g (8개입)",
+    "src": "ai"
+  },
+  "Invisible Zinc SPF 50+ Sport Mineral Sunscreen Cream 100ml": {
+    "zh": "Invisible Zinc SPF 50+ 運動礦物防曬乳 100毫升",
+    "ja": "Invisible Zinc SPF 50+ スポーツ用ミネラル日焼け止めクリーム 100ml",
+    "ko": "Invisible Zinc SPF 50+ 스포츠용 미네랄 선크림 100ml",
+    "src": "ai"
+  },
+  "KRC Kabana – From the Deli": {
+    "zh": "KRC 卡巴納香腸",
+    "ja": "KRC カバナソーセージ",
+    "ko": "KRC 카바나 소시지",
+    "src": "ai"
+  },
+  "Oral-B Vitality Pro Rechargeable Toothbrush Deeper Clean Pk 1": {
+    "zh": "Oral-B Vitality Pro 充電式電動牙刷深層清潔款 1入",
+    "ja": "Oral-B Vitality Pro 充電式電動歯ブラシ ディープクリーン 1本入",
+    "ko": "Oral-B Vitality Pro 충전식 전동칫솔 딥 클린 1개입",
+    "src": "ai"
+  },
+  "Woolworths Cooking Chocolate Block 200g": {
+    "zh": "Woolworths 烘焙巧克力塊 200克",
+    "ja": "Woolworths 製菓用チョコレートブロック 200g",
+    "ko": "Woolworths 베이킹용 초콜릿 블록 200g",
+    "src": "ai"
+  },
+  "South Cape Fetta Cheese 200g – From the Fridge": {
+    "zh": "South Cape 菲達起司 200克",
+    "ja": "South Cape フェタチーズ 200g",
+    "ko": "South Cape 페타 치즈 200g",
+    "src": "ai"
+  },
+  "The Natural Confectionery Co. Large Share Bags 350-440g": {
+    "zh": "The Natural Confectionery Co. 大包裝軟糖 350-440克",
+    "ja": "The Natural Confectionery Co. 大袋グミ 350-440g",
+    "ko": "The Natural Confectionery Co. 대용량 젤리 350-440g",
+    "src": "ai"
+  },
+  "Don Easy Entertainers 80g – From the Deli": {
+    "zh": "Don 熟食拼盤 80克",
+    "ja": "Don デリ用盛り合わせ 80g",
+    "ko": "Don 델리용 모둠 80g",
+    "src": "ai"
+  },
+  "Toscano Brioche Burger Buns 200g Pk 4": {
+    "zh": "Toscano 布里歐漢堡麵包 200克（4入）",
+    "ja": "Toscano ブリオッシュバーガーバンズ 200g（4個入）",
+    "ko": "Toscano 브리오슈 버거 번 200g（4개입）",
+    "src": "ai"
+  },
+  "Open Paddock Dry Dog Food 5.5-6 kg": {
+    "zh": "Open Paddock 乾狗糧 5.5-6公斤",
+    "ja": "Open Paddock ドッグフード（ドライ） 5.5-6kg",
+    "ko": "Open Paddock 건식 사료 5.5-6kg",
+    "src": "ai"
+  },
+  "Woolworths Gourmet Leaf Mix 120g Pack": {
+    "zh": "Woolworths 精選綜合生菜 120克",
+    "ja": "Woolworths グルメリーフミックス 120g",
+    "ko": "Woolworths 고급 샐러드 믹스 120g",
+    "src": "ai"
+  },
+  "Multix Non-Stick Bake Paper Bulk 150m": {
+    "zh": "Multix 不沾烘焙紙 150公尺",
+    "ja": "Multix ノンスティッククッキングシート 150m",
+    "ko": "Multix 논스틱 베이킹 페이퍼 150m",
+    "src": "ai"
+  },
+  "Woolworths Gold Collection Slow Cooked Porchetta with Pork & Apple Cider Gravy – From the Meat Dept": {
+    "zh": "Woolworths Gold Collection 慢燉義式烤豬肉佐豬肉蘋果酒醬汁",
+    "ja": "Woolworths Gold Collection スロークックポルケッタ（ポーク＆アップルサイダーグレービーソース付）",
+    "ko": "Woolworths Gold Collection 슬로우 쿡 포르케타（돼지고기 및 애플 사이다 그레이비 소스 포함）",
+    "src": "ai"
+  },
+  "Sukin Hand or Body Wash 500ml": {
+    "zh": "Sukin 洗手乳或沐浴乳 500毫升",
+    "ja": "Sukin ハンドソープまたはボディウォッシュ 500ml",
+    "ko": "Sukin 핸드워시 또는 바디워시 500ml",
+    "src": "ai"
+  },
+  "Christmas Licensed Bon Bons Pk 6 – Assorted": {
+    "zh": "Christmas 授權版聖誕拉炮 6入（綜合款）",
+    "ja": "Christmas ライセンス版クリスマスボンボン 6個入（アソート）",
+    "ko": "Christmas 라이선스 크리스마스 본본 6개입（종합）",
+    "src": "ai"
+  },
+  "Little Urchin SPF 50 Kids Roll On Natural Clear Zinc Sunscreen 50g": {
+    "zh": "Little Urchin SPF 50 兒童滾珠式天然透明氧化鋅防曬乳 50克",
+    "ja": "Little Urchin SPF 50 キッズ用ロールオン天然透明亜鉛日焼け止め 50g",
+    "ko": "Little Urchin SPF 50 어린이용 롤온 천연 투명 징크 선크림 50g",
+    "src": "ai"
+  },
+  "Liquid Ears True Wireless Stem Style Earphones": {
+    "zh": "Liquid Ears 真無線耳機",
+    "ja": "Liquid Ears 完全ワイヤレスイヤホン",
+    "ko": "Liquid Ears 완전 무선 이어폰",
+    "src": "ai"
+  },
+  "Mr Kipling French Fancies Pk 8": {
+    "zh": "Mr Kipling 法式小蛋糕 8入",
+    "ja": "Mr Kipling フレンチファンシー 8個入",
+    "ko": "Mr Kipling 프렌치 팬시 8개입",
+    "src": "ai"
+  },
+  "Sard Laundry Soaker 900g-1 kg": {
+    "zh": "Sard 衣物浸泡去漬粉 900克-1公斤",
+    "ja": "Sard 衣類用浸け置き洗剤 900g-1kg",
+    "ko": "Sard 의류용 담금 세제 900g-1kg",
+    "src": "ai"
+  },
+  "Celebrations or Maltesers Gift Box 290-360g": {
+    "zh": "Celebrations 或 Maltesers 禮盒 290-360克",
+    "ja": "Celebrations または Maltesers ギフトボックス 290-360g",
+    "ko": "Celebrations 또는 Maltesers 선물 세트 290-360g",
+    "src": "ai"
+  },
+  "Mr Pitta Pita Bread 550g Pk 5": {
+    "zh": "Mr Pitta 口袋餅 550克（5入）",
+    "ja": "Mr Pitta ピタパン 550g（5枚入）",
+    "ko": "Mr Pitta 피타 브레드 550g（5개입）",
+    "src": "ai"
+  },
+  "Bulla Dollop Thick Cream 200ml – From the Fridge": {
+    "zh": "Bulla 濃縮鮮奶油 200毫升",
+    "ja": "Bulla ドロップ濃縮クリーム 200ml",
+    "ko": "Bulla 농축 크림 200ml",
+    "src": "ai"
+  },
+  "Cadbury Milk Tray 312g": {
+    "zh": "Cadbury Milk Tray 綜合巧克力禮盒 312克",
+    "ja": "Cadbury Milk Tray チョコレートギフトボックス 312g",
+    "ko": "Cadbury Milk Tray 초콜릿 선물 세트 312g",
+    "src": "ai"
+  },
+  "Woolworths Fruit Mince Pies Lattice Pk 6": {
+    "zh": "Woolworths 水果餡餅 6入",
+    "ja": "Woolworths フルーツミンスパイ 6個入",
+    "ko": "Woolworths 과일 민스 파이 6개입",
+    "src": "ai"
+  },
+  "Christmas Festive Bon Bons Pk 10 – Assorted": {
+    "zh": "Christmas 節慶聖誕拉炮 10入（綜合款）",
+    "ja": "Christmas フェスティバルボンボン 10個入（アソート）",
+    "ko": "Christmas 페스티벌 본본 10개입（종합）",
+    "src": "ai"
+  },
+  "Nivea 72H Aerosol Antiperspirant Deodorant 250ml": {
+    "zh": "Nivea 72小時噴霧式止汗劑 250毫升",
+    "ja": "Nivea 72時間スプレー制汗剤 250ml",
+    "ko": "Nivea 72시간 스프레이 데오도란트 250ml",
     "src": "ai"
   }
 }
