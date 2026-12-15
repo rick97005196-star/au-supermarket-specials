@@ -1547,11 +1547,11 @@
     "src": "ai"
   },
   "Just Cook Hargow or Gyoza 750g – From the Freezer": {
-    "zh": "Just Cook 蝦餃或煎餃 750克",
-    "ja": "Just Cook ハーガオまたは餃子 750g",
-    "ko": "Just Cook 하가우 또는 교자 750g",
+    "zh": "Just Cook 蝦餃或煎餃 750克（冷凍）",
+    "ja": "Just Cook ハーガオまたは餃子 750g（冷凍）",
+    "ko": "Just Cook 하가우 또는 교자 750g（냉동）",
     "src": "ai",
-    "qa_tries": 1
+    "qa_tries": 2
   },
   "Marathon Dim Sims 1.5 kg – From the Freezer": {
     "zh": "Marathon 冷凍點心 1.5公斤",
@@ -7227,9 +7227,10 @@
     "ko": "네슬레 난 컴포트 3단계 유아용 분유 음료 (800g)"
   },
   "Vodafone $40 Starter Pack¥": {
-    "zh": "Vodafone 沃達豐 40澳元 SIM卡入門套裝",
-    "ja": "ボーダフォン 40ドル SIMスターターパック",
-    "ko": "보다폰 40달러 SIM 스타터 팩"
+    "zh": "Vodafone 40元預付卡入門包",
+    "ja": "Vodafone 40ドル スターターパック",
+    "ko": "Vodafone 40달러 스타터 팩",
+    "src": "ai"
   },
   "Haribo Balla Bites Lollies Share Size 200g": {
     "zh": "Haribo Balla Bites 軟糖分享包 200克",
@@ -265863,9 +265864,9 @@
     "src": "ai"
   },
   "Optus Samsung Galaxy A17 5G": {
-    "zh": "Optus Samsung Galaxy A17 5G",
-    "ja": "Optus Samsung Galaxy A17 5G",
-    "ko": "Optus Samsung Galaxy A17 5G",
+    "zh": "Optus Samsung Galaxy A17 5G 手機",
+    "ja": "Optus Samsung Galaxy A17 5G スマートフォン",
+    "ko": "Optus Samsung Galaxy A17 5G 스마트폰",
     "src": "ai"
   },
   "Woolworths Spring Water 24 x 600ml": {
@@ -266019,10 +266020,11 @@
     "src": "ai"
   },
   "Cadbury Milk Tray 312g": {
-    "zh": "Cadbury Milk Tray 綜合巧克力禮盒 312克",
-    "ja": "Cadbury Milk Tray チョコレートギフトボックス 312g",
-    "ko": "Cadbury Milk Tray 초콜릿 선물 세트 312g",
-    "src": "ai"
+    "zh": "Cadbury 牛奶巧克力禮盒 312克",
+    "ja": "Cadbury ミルクチョコレートアソート 312g",
+    "ko": "Cadbury 밀크 초콜릿 선물세트 312g",
+    "src": "ai",
+    "qa_tries": 1
   },
   "Woolworths Fruit Mince Pies Lattice Pk 6": {
     "zh": "Woolworths 水果餡餅 6入",
