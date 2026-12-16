@@ -103,14 +103,22 @@ class OtherSites(unittest.TestCase):
         provs = [{'id': p, 'name': p.title(), 'checked': '2026-12-16'} for p in ('telstra', 'boost', 'aldi', 'vodafone', 'lebara')]
         provs.append({'id': 'optus', 'name': 'Optus', 'checked': '2026-11-29'})
         r = sh.check_sim({'providers': provs}, NOW)
-        self.assertEqual(keys(r), ['sim:stale:optus'])
-        self.assertIn('18 天', r[0][0][1])
-        self.assertIn('已先隱藏', r[0][0][1])
-        provs[-1]['checked'] = '2026-12-14'            # 3 days: warned before the page hides it
+        # hidden by the page for long (Optus since 29 Nov 2026): the page explains it, "know about it" only
+        self.assertEqual(keys(r), [])
+        self.assertIn('18 天', r[1][0])
+        self.assertIn('已先隱藏', r[1][0])
+        self.assertIn('沒更新：Optus', r[2])
+        provs[-1]['checked'] = '2026-12-14'            # 3 days: told before the page hides it
         r = sh.check_sim({'providers': provs}, NOW)
+        self.assertEqual(keys(r), ['sim:stale:optus'])
         self.assertIn('再過 2 天', r[0][0][1])
-        provs[-1]['checked'] = '2026-12-15'
+        provs[-1]['checked'] = '2026-12-13'            # 4 days: still shown, last day
+        self.assertIn('再過 1 天', sh.check_sim({'providers': provs}, NOW)[0][0][1])
+        provs[-1]['checked'] = '2026-12-12'            # 5 days: hidden now
         self.assertEqual(keys(sh.check_sim({'providers': provs}, NOW)), [])
+        provs[-1]['checked'] = '2026-12-15'
+        r = sh.check_sim({'providers': provs}, NOW)
+        self.assertEqual((keys(r), r[1]), ([], []))
 
 
 class RunChecks(unittest.TestCase):
@@ -205,8 +213,11 @@ class Telling(unittest.TestCase):
         other = {'number': 3, 'title': '超市網站已自動重新開放', 'body': ''}
         mine = {'number': 7, 'title': sh.ISSUE_TITLE, 'body': '<!-- health-keys: a -->'}
         api, calls = self.issue_api([other, mine])
-        self.assertEqual(sh.notify([], [], NOW, api=api), 'closed')
+        self.assertEqual(sh.notify([], ['Optus 已先隱藏'], NOW, api=api), 'closed')
         self.assertEqual(calls[-1], ('PATCH', '/issues/7', {'state': 'closed', 'state_reason': 'completed'}))
+        closing = calls[-2][2]['body']
+        self.assertIn('需要處理的問題都沒有了', closing)
+        self.assertIn('- Optus 已先隱藏', closing)          # what still goes on is said, not "all back to normal"
         api, calls = self.issue_api([other])
         self.assertEqual(sh.notify([], [], NOW, api=api), 'nothing to tell')
         self.assertEqual(len(calls), 1)
