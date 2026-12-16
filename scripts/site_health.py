@@ -205,7 +205,10 @@ def check_jobs(api, threads, now):
 
 
 def check_sim(data, now):
-    probs = []
+    """A carrier not updated for 3-4 days is a problem (told before the page hides it). After that the page has
+    hidden it and shows a note with the official link by itself: "know about it" only, so the alert is not kept
+    open for weeks (Optus: refused by its website since 29 Nov 2026, nothing to do but wait)."""
+    probs, info = [], []
     provs = (data or {}).get('providers') or []
     if len(provs) < MIN_COUNTS['sim_providers']:
         probs.append(('sim:count', f'預付卡比較：只剩 {len(provs)} 家電信（平常 6 家）'))
@@ -213,13 +216,17 @@ def check_sim(data, now):
     for p in provs:
         name = p.get('name') or p.get('id') or '?'
         days = days_behind(p.get('checked'), now)
-        if days is None or days >= SIM_WARN_DAYS:
-            stale.append(name)
-            hidden = '網站已先隱藏這家' if days is None or days > SIM_HIDE_DAYS else f'再過 {SIM_HIDE_DAYS + 1 - days} 天網站會先隱藏這家'
+        if days is not None and days < SIM_WARN_DAYS:
+            continue
+        stale.append(name)
+        if days is None or days > SIM_HIDE_DAYS:
+            info.append(f"預付卡比較：{name} 已經 {days if days is not None else '?'} 天沒有更新成功"
+                        f"（最後 {p.get('checked') or '?'}），網站已先隱藏這家並附官網連結")
+        else:
             probs.append((f"sim:stale:{p.get('id') or name}",
-                          f"預付卡比較：{name} 已經 {days if days is not None else '?'} 天沒有更新成功"
-                          f"（最後 {p.get('checked') or '?'}；{hidden}）"))
-    return probs, [], f'{len(provs)} 家' + (f'，沒更新：{"、".join(stale)}' if stale else '，全部是最新')
+                          f"預付卡比較：{name} 已經 {days} 天沒有更新成功（最後 {p.get('checked')}；"
+                          f"再過 {SIM_HIDE_DAYS + 1 - days} 天網站會先隱藏這家）"))
+    return probs, info, f'{len(provs)} 家' + (f'，沒更新：{"、".join(stale)}' if stale else '，全部是最新')
 
 
 PAGES = (('平台首頁', f'{HUB}/'), ('打工度假指南', f'{HUB}/policy/'), ('交通法規', f'{ROAD}/'),
@@ -381,8 +388,10 @@ def notify(conf, infos, now, api=gh):
             return 'updated quietly'
         if mine:
             num = mine[0]['number']
-            api('POST', f'/issues/{num}/comments',
-                {'body': f'{now.astimezone(BNE):%Y-%m-%d %H:%M}（布里斯本）檢查：全部恢復正常，自動關閉。'})
+            body = f'{now.astimezone(BNE):%Y-%m-%d %H:%M}（布里斯本）檢查：需要處理的問題都沒有了，自動關閉。'
+            if infos:       # say what still goes on, so "closed" is not read as "everything is back"
+                body += '\n\n仍在持續、但網站上已有說明的狀況（不用處理）：\n' + '\n'.join(f'- {t}' for t in infos)
+            api('POST', f'/issues/{num}/comments', {'body': body})
             api('PATCH', f'/issues/{num}', {'state': 'closed', 'state_reason': 'completed'})
             return 'closed'
     except Exception as e:
