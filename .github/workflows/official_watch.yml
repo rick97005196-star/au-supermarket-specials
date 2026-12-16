@@ -1,0 +1,86 @@
+name: 官方頁面變動監看
+
+# 2026-12-16（全站資料蒐集升級第 8 項）：每天打開打工度假指南、商店對照、免責聲明、平台首頁、交通法規引用的
+# 官方頁面（.gov.au、.gov.tw、.go.jp、.go.kr，清單從網站上自動找出），內容有變、頁面不見了、換網址、一直讀不到，
+# 或到了固定的核對日期（data/official_dates.json），就在 GitHub Issue「官方頁面變動提醒」留言（GitHub 會寄信）。
+# 各頁正文存在 data/official/（看檔案的修改紀錄就知道哪裡變了），狀態在 data/official_watch.json。
+# 誠實的 User-Agent、遵守 robots.txt、同一網站至少間隔 2 秒；被拒絕的頁面只列為「讀不到」，不繞過。
+# 準時的 Cloudflare 定時器（cloudflare/update-timer，EXTRA）每天布里斯本 06:17 啟動；GitHub 自己的排程
+# （07:17）只當備援，定時器 20 小時內跑過就略過。
+on:
+  schedule:
+    - cron: '17 21 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/official_watch.py'
+      - 'data/official_dates.json'
+      - '.github/workflows/official_watch.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: official-watch
+  cancel-in-progress: false
+
+jobs:
+  # GitHub's own schedule is only a backup (it often starts hours late, 9-16 Dec 2026). When the Cloudflare
+  # timer started this workflow in the last 20 hours, the late scheduled run is skipped.
+  gate:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      actions: read
+    outputs:
+      skip: ${{ steps.g.outputs.skip }}
+    steps:
+      - id: g
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MINUTES: '1200'
+        run: |
+          since=$(date -u -d "-${MINUTES} minutes" +%Y-%m-%dT%H:%M:%SZ)
+          wf=$(basename "${GITHUB_WORKFLOW_REF%%@*}")
+          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$wf/runs?event=workflow_dispatch&created=%3E%3D$since&per_page=1" --jq '.total_count' || echo 0)
+          if [ "${n:-0}" -gt 0 ] 2>/dev/null; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::準時定時器在 ${MINUTES} 分鐘內已經跑過這個工作，這次晚到的 GitHub 備援排程略過"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  watch:
+    needs: gate
+    if: ${{ !cancelled() && needs.gate.outputs.skip != 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write     # data/official/, data/official_watch.json
+      issues: write       # the reminder issue
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: 安裝套件
+        run: pip install requests beautifulsoup4
+      - name: 打開各官方頁面、比對內容
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/official_watch.py
+      - name: 存結果
+        run: |
+          git add -A data/official data/official_watch.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "官方頁面監看結果 [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin main && git push origin main && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
+          echo "::warning::結果這次沒存到（明天會再存）"

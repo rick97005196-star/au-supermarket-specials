@@ -122,6 +122,19 @@ class OtherSites(unittest.TestCase):
         r = sh.check_sim({'providers': provs}, NOW)
         self.assertEqual((keys(r), r[1]), ([], []))
 
+    def test_official_watch_ran(self):
+        ok = OFFICIAL_OK(None)
+        r = sh.check_official(ok, NOW)
+        self.assertEqual(keys(r), [])
+        self.assertIn('官方網址 119 個（比對內容 83、只看連結 36）；讀不到 2', r[2])
+        self.assertEqual(keys(sh.check_official(dict(ok, checked_at='2026-12-15T17:00:00Z'), NOW)), ['official:stale'])   # 31 hours
+        self.assertEqual(keys(sh.check_official(None, NOW)), ['official:none'])
+        r = sh.check_official(dict(ok, summary=dict(ok['summary'], last_change='2026-12-16T20:17:00Z')), NOW)
+        self.assertIn('最近一次內容有變 2026-12-16', r[2])
+
+
+OFFICIAL_OK = lambda path: {'checked_at': '2026-12-16T20:17:00Z', 'summary': {'pages': 119, 'watch': 83, 'link': 36, 'unreadable': 2, 'gone': 0}}   # noqa: E731
+
 
 class RunChecks(unittest.TestCase):
     def fake(self, broken=()):
@@ -146,15 +159,15 @@ class RunChecks(unittest.TestCase):
         return fetcher
 
     def test_all_fine(self):
-        problems, infos, sites = sh.run_checks(NOW, fetcher=self.fake(), runs=lambda wf, now: 2.0)
+        problems, infos, sites = sh.run_checks(NOW, fetcher=self.fake(), runs=lambda wf, now: 2.0, local=OFFICIAL_OK)
         self.assertEqual(problems, [])
-        self.assertEqual(len(sites), 6 + len(sh.PAGES))
+        self.assertEqual(len(sites), 7 + len(sh.PAGES))
         self.assertTrue(all(s['ok'] for s in sites))
         self.assertEqual(infos, ['超市網站暫停服務中（2026-12-16 起；件數恢復正常會自動重新開放）'])
 
     def test_a_file_or_page_that_does_not_open(self):
         broken = (f'{sh.JOBS}/threads.json', f'{sh.HUB}/policy/')
-        problems, _, sites = sh.run_checks(NOW, fetcher=self.fake(broken), runs=lambda wf, now: 2.0)
+        problems, _, sites = sh.run_checks(NOW, fetcher=self.fake(broken), runs=lambda wf, now: 2.0, local=OFFICIAL_OK)
         self.assertEqual([k for k, _ in problems], ['fetch:全澳打工職缺', 'page:打工度假指南'])
         self.assertEqual(sum(not s['ok'] for s in sites), 2)
 
@@ -165,7 +178,7 @@ class RunChecks(unittest.TestCase):
             if url.endswith('/deals.json'):
                 return 200, {'deals': 'not a list'}, ''
             return fetcher(url, want_json)
-        problems, _, _ = sh.run_checks(NOW, fetcher=odd, runs=lambda wf, now: 2.0)
+        problems, _, _ = sh.run_checks(NOW, fetcher=odd, runs=lambda wf, now: 2.0, local=OFFICIAL_OK)
         self.assertEqual([k for k, _ in problems], ['check:生日優惠'])
 
 
