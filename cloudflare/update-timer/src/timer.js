@@ -149,3 +149,70 @@ export async function tick(ms, env, fetchImpl = fetch, retryWaitMs = 5000) {
   }
   throw new Error(`${reason}: could not start the update - ${last}`);
 }
+
+// ---- The other scheduled jobs of this repository (added 16 Dec 2026) ----
+// GitHub's own schedule started them many hours late or skipped them. Measured 9-16 Dec 2026:
+//   * the daily data check (spot_check.yml), set for 09:43 Brisbane, ran between 20:00 and 03:00;
+//   * the Chemist Warehouse new-catalogue watch (chemist_watch.yml), set for every 2 hours, ran 10 times
+//     in 7 days instead of 84, so a new catalogue could wait half a day before it was read.
+// This timer now starts them on time too. Their GitHub schedule stays as a backup: each of these
+// workflows skips a scheduled run when this timer already started one recently (the "gate" job).
+// Times are Brisbane time and must be minutes the timer fires (1, 7, 17, 27, 37, 47, 57).
+export const EXTRA = [
+  { workflow: 'spot_check.yml', why: 'daily data check (09:47)',
+    at: (b) => b.hour === 9 && b.minute === 47 },
+  { workflow: 'chemist_watch.yml', why: 'Chemist Warehouse new-catalogue watch (every 2 hours)',
+    at: (b) => b.hour % 2 === 0 && b.minute === 57 },
+  { workflow: 'chemist_site.yml', why: 'Chemist Warehouse product list and names (03:37, 19:37)',
+    at: (b) => (b.hour === 3 || b.hour === 19) && b.minute === 37 },
+  { workflow: 'regular_prices.yml', why: 'weekly regular prices (Thu-Fri 13:37 and 19:37, Sat-Sun 13:37)',
+    at: (b) => b.minute === 37 && (((b.day === 4 || b.day === 5) && (b.hour === 13 || b.hour === 19))
+      || ((b.day === 6 || b.day === 0) && b.hour === 13)) },
+];
+
+/** The EXTRA jobs due at this moment. */
+export function extraDue(ms) {
+  const b = brisbaneTime(ms);
+  return EXTRA.filter((x) => x.at(b));
+}
+
+/** Starts the EXTRA jobs due now (each one only when none of it is already waiting). Never throws for
+ *  one job: every job is tried; problems are reported together at the end. Returns { workflow: result }. */
+export async function tickExtra(ms, env, fetchImpl = fetch) {
+  const due = extraDue(ms);
+  const out = {};
+  if (!due.length) return out;
+  if (!env.GH_DISPATCH_TOKEN) {
+    console.log('GitHub key (GH_DISPATCH_TOKEN) not set yet - nothing started');
+    for (const x of due) out[x.workflow] = 'no key';
+    return out;
+  }
+  const problems = [];
+  for (const x of due) {
+    try {
+      const r = await github(env, fetchImpl, `/actions/workflows/${x.workflow}/runs?per_page=5`);
+      if (r.ok && ((await r.json()).workflow_runs || []).some((run) => isWaiting(run, ms))) {
+        console.log(`${x.why}: already waiting in the queue - not adding another`);
+        out[x.workflow] = 'already queued';
+        continue;
+      }
+      const d = await github(env, fetchImpl, `/actions/workflows/${x.workflow}/dispatches`, {
+        method: 'POST',
+        body: JSON.stringify({ ref: 'main' }),
+      });
+      if (d.status === 204) {
+        console.log(`${x.why}: started`);
+        out[x.workflow] = 'started';
+      } else {
+        out[x.workflow] = `GitHub answered ${d.status}`;
+        problems.push(`${x.workflow}: GitHub answered ${d.status}: ${(await d.text()).slice(0, 200)}`);
+      }
+    } catch (e) {
+      out[x.workflow] = `error: ${e.message}`;
+      problems.push(`${x.workflow}: ${e.message}`);
+    }
+  }
+  if (problems.length) throw new Error(`could not start: ${problems.join(' | ')}`);
+  return out;
+}
+

@@ -16,7 +16,36 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # GitHub's own schedule is only a backup here: it often starts hours late or not at all (9-16 Dec
+  # 2026). The Cloudflare timer (cloudflare/update-timer, EXTRA) starts this workflow on time; when it
+  # did so in the last 1200 minutes, the late scheduled run is skipped instead of running twice.
+  gate:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      actions: read
+    outputs:
+      skip: ${{ steps.g.outputs.skip }}
+    steps:
+      - id: g
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MINUTES: '1200'
+        run: |
+          since=$(date -u -d "-${MINUTES} minutes" +%Y-%m-%dT%H:%M:%SZ)
+          wf=$(basename "${GITHUB_WORKFLOW_REF%%@*}")
+          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$wf/runs?event=workflow_dispatch&created=%3E%3D$since&per_page=1" --jq '.total_count' || echo 0)
+          if [ "${n:-0}" -gt 0 ] 2>/dev/null; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::準時定時器在 ${MINUTES} 分鐘內已經跑過這個工作，這次晚到的 GitHub 備援排程略過"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
   check:
+    needs: gate
+    if: ${{ !cancelled() && needs.gate.outputs.skip != 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
