@@ -1,0 +1,2010 @@
+{
+ "_說明": "官方頁面變動監看（scripts/official_watch.py，每天一次）。pages＝指南、交通法規、商店對照引用的官方網址；mode watch＝比對內容（正文存在 data/official/），link＝只看連結還在不在。status：ok／unreadable（讀不到）／gone（不見了）。",
+ "checked_at": "2026-12-16T13:29:19Z",
+ "summary": {
+  "pages": 113,
+  "watch": 77,
+  "link": 36,
+  "ok": 28,
+  "unreadable": 85,
+  "gone": 0,
+  "changed_today": 0,
+  "skipped": 0,
+  "last_change": null,
+  "sources_ok": true
+ },
+ "reminded": [],
+ "untold": [],
+ "pages": {
+  "https://abr.business.gov.au/": {
+   "mode": "link",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "abn",
+   "missing": 0,
+   "http": 200,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "fail_days": 0,
+   "gone_days": 0,
+   "status": "ok",
+   "why": "",
+   "ok_at": "2026-12-16T13:29:19Z",
+   "moved_days": 0,
+   "told": []
+  },
+  "https://applicant.tr.super.ato.gov.au/applicants/default.aspx?pid=1": {
+   "mode": "link",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "daspApp",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://immi.homeaffairs.gov.au/change-in-situation/passport-details": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "passportChange",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://immi.homeaffairs.gov.au/help-support/meeting-our-requirements/health/adequate-health-insurance": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "insurance",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://immi.homeaffairs.gov.au/help-support/meeting-our-requirements/health/arrange-your-health-examinations": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "healthArrange",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://immi.homeaffairs.gov.au/help-support/meeting-our-requirements/health/what-health-examinations-you-need": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "healthWhat",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://immi.homeaffairs.gov.au/help-support/who-can-help-with-your-application": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "helpVisa",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://immi.homeaffairs.gov.au/visas/already-have-a-visa/check-visa-details-and-conditions/check-conditions-online": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "vevo",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://immi.homeaffairs.gov.au/visas/cancelling-a-visa": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "visaCancel",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/changes-to-whm-visa-application-rules-subclasses-417-462": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "whmChanges",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/changes-to-whm-visa-application-rules-subclasses-417-462/faqs-applicants": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "whmFaq",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-417/6-month-work-limitation": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "sixMonth",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-417/first-working-holiday-417": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "v417",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-417/specified-work": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "平台首頁",
+    "打工度假指南"
+   ],
+   "key": "sw417",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-462": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "v462",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://minister.infrastructure.gov.au/c-king/media-release/digital-australia-travel-declaration-arrives-western-sydney-international-airport": {
+   "mode": "link",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "atd",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://my.gov.au/": {
+   "mode": "link",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "mygov",
+   "missing": 0,
+   "http": 200,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "fail_days": 0,
+   "gone_days": 0,
+   "status": "ok",
+   "why": "",
+   "ok_at": "2026-12-16T13:29:19Z",
+   "moved_days": 0,
+   "told": []
+  },
+  "https://nt.gov.au/driving/mvr": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "交通法規"
+   ],
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://nt.gov.au/driving/rego/existing-nt-registration/rego-check": {
+   "mode": "link",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "交通法規"
+   ],
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://online.immi.gov.au/lusc/login": {
+   "mode": "link",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "immi",
+   "missing": 0,
+   "http": 0,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "robots.txt 不允許自動程式讀這頁",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://service.dca.moi.gov.tw/departure/": {
+   "mode": "link",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "dca",
+   "missing": 0,
+   "http": 0,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "這個網站今天沒有回應",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://transport.vic.gov.au/news-and-resources/campaigns/tap-and-go": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": "transport-vic-gov-au-news-and-resources-campaigns-tap-and-go-7d5134.txt",
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "ptv",
+   "missing": 0,
+   "http": 200,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "title": "Tap and go with the flow - Transport Victoria",
+   "fail_days": 0,
+   "gone_days": 0,
+   "status": "ok",
+   "why": "",
+   "ok_at": "2026-12-16T13:29:19Z",
+   "moved_days": 0,
+   "told": [],
+   "hash": "938189000ed3ae30"
+  },
+  "https://www.abf.gov.au/entering-and-leaving-australia/can-you-bring-it-in/categories/food": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "food",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.abf.gov.au/entering-and-leaving-australia/can-you-bring-it-in/categories/medicines-and-substances": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "medsAbf",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.abf.gov.au/entering-and-leaving-australia/can-you-bring-it-in/declare-it": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "declare",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.abf.gov.au/entering-and-leaving-australia/can-you-bring-it-in/list-of-items": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "cash",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.abf.gov.au/entering-and-leaving-australia/crossing-the-border/at-the-border/incoming-passenger-card-(ipc)": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "ipc",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.abf.gov.au/entering-and-leaving-australia/tourist-refund-scheme": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "trs",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.abf.gov.au/entering-and-leaving-australia/tourist-refund-scheme/making-the-claim": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "trsClaim",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.abf.gov.au/entering-and-leaving-australia/tourist-refund-scheme/use-our-trs-apps": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "trsApp",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.abf.gov.au/entering-leaving-australia/files/ipc-sample-chinese-traditional.pdf": {
+   "mode": "link",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "ipcZh",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.abf.gov.au/entering-leaving-australia/files/ipc-sample-english.pdf": {
+   "mode": "link",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "ipcEn",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.abf.gov.au/entering-leaving-australia/files/ipc-sample-japanese.pdf": {
+   "mode": "link",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "ipcJa",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.abf.gov.au/entering-leaving-australia/files/ipc-sample-korean.pdf": {
+   "mode": "link",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "ipcKo",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.accc.gov.au/consumers/problem-with-a-product-or-service-you-bought/repair-replace-refund-cancel": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "商店對照"
+   ],
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.accesscanberra.act.gov.au": {
+   "mode": "link",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "交通法規"
+   ],
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.accesscanberra.act.gov.au/driving-transport-and-parking/registration/vehicle-registration-records": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "交通法規"
+   ],
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.ato.gov.au/": {
+   "mode": "link",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "平台首頁"
+   ],
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/registering-for-gst": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "gstReg",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/payg-withholding/payments-you-need-to-withhold-from/payments-under-a-voluntary-agreement": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "contractor",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/business-activity-statements-bas/how-to-lodge-your-bas": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "bas",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.ato.gov.au/businesses-and-organisations/starting-registering-or-closing-a-business/starting-your-own-business/registration-obligations-for-businesses/work-out-which-registrations-you-need/taxation-registrations/employer-registration-for-working-holiday-makers": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "whmEmp",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.ato.gov.au/businesses-and-organisations/super-for-employers/work-out-if-you-have-to-pay-super": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "sgElig",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.ato.gov.au/calculators-and-tools/income-tax-estimator": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "estimator",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.ato.gov.au/individuals-and-families/coming-to-australia-or-going-overseas/coming-to-australia/returning-to-your-home-country": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "home",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.ato.gov.au/individuals-and-families/coming-to-australia-or-going-overseas/coming-to-australia/taxation-of-australian-resident-whms-from-nda-countries": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "nda",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.ato.gov.au/individuals-and-families/coming-to-australia-or-going-overseas/coming-to-australia/working-holiday-makers": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "whm",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.ato.gov.au/individuals-and-families/coming-to-australia-or-going-overseas/your-tax-residency/foreign-and-temporary-residents": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "medicare",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/income-you-must-declare/your-income-if-you-are-under-18-years-old": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "minors",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.ato.gov.au/individuals-and-families/jobs-and-employment-types/working-as-an-employee/income-statements/access-your-income-statement": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "incStmt",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.ato.gov.au/individuals-and-families/jobs-and-employment-types/working-as-an-employee/income-statements/income-statement-not-tax-ready": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "notReady",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.ato.gov.au/individuals-and-families/jobs-and-employment-types/working-as-an-employee/receiving-cash-for-work-you-do": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "cashAto",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.ato.gov.au/individuals-and-families/paying-the-ato/interest-and-penalties/penalties/penalties-for-making-false-or-misleading-statements": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "penalty",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/temporary-residents-and-superannuation/departing-australia-superannuation-payment-dasp": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "dasp",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/temporary-residents-and-superannuation/departing-australia-superannuation-payment-dasp/help-with-the-dasp-online-application-system": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "daspHelp",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.ato.gov.au/individuals-and-families/tax-file-number/apply-for-a-tfn/foreign-passport-holders-permanent-migrants-and-temporary-visitors-tfn-application": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "tfn",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.ato.gov.au/individuals-and-families/your-tax-return/how-to-lodge-your-tax-return/lodge-your-tax-return-before-leaving-australia": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "early",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.ato.gov.au/individuals-and-families/your-tax-return/how-to-lodge-your-tax-return/lodge-your-tax-return-online-with-mytax": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "mytax",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.ato.gov.au/individuals-and-families/your-tax-return/how-to-lodge-your-tax-return/lodge-your-tax-return-with-a-registered-tax-agent": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "agent",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/payments-from-super": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "superRates",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "sg",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.ato.gov.au/tax-rates-and-codes/schedule-15-tax-table-for-working-holiday-makers": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "sch15",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-foreign-residents": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "foreignRates",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-working-holiday-makers": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "whmRates",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.boca.gov.tw/": {
+   "mode": "link",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "boca",
+   "missing": 0,
+   "http": 200,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "fail_days": 0,
+   "gone_days": 0,
+   "status": "ok",
+   "why": "",
+   "ok_at": "2026-12-16T13:29:19Z",
+   "moved_days": 0,
+   "told": []
+  },
+  "https://www.commerce.wa.gov.au/consumer-protection/rental-bonds": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": "www-commerce-wa-gov-au-consumer-protection-rental-bonds-0458ab.txt",
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "waBond",
+   "missing": 0,
+   "http": 200,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "title": "Rental bonds - Consumer Protection - LGIRS",
+   "fail_days": 0,
+   "gone_days": 0,
+   "status": "ok",
+   "why": "",
+   "ok_at": "2026-12-16T13:29:19Z",
+   "moved_days": 1,
+   "moved_to": "https://www.consumerprotection.wa.gov.au//rental-bonds",
+   "told": [],
+   "hash": "146e47291753a768"
+  },
+  "https://www.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/bond/lodging-the-bond-with-the-rtba": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": "www-consumer-vic-gov-au-housing-renting-rent-bond-bills-and-condition-reports-bo-902cc5.txt",
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "rtba",
+   "missing": 0,
+   "http": 200,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "title": "Lodging the bond with the RTBA - Consumer Affairs Victoria",
+   "fail_days": 0,
+   "gone_days": 0,
+   "status": "ok",
+   "why": "",
+   "ok_at": "2026-12-16T13:29:19Z",
+   "moved_days": 0,
+   "told": [],
+   "hash": "efb91f3f66c58edd"
+  },
+  "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/different-rental-agreements/subletting": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": "www-consumer-vic-gov-au-housing-renting-starting-and-changing-rental-agreements--edd370.txt",
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "vicSublet",
+   "missing": 0,
+   "http": 200,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "title": "Sub-letting - Consumer Affairs Victoria",
+   "fail_days": 0,
+   "gone_days": 0,
+   "status": "ok",
+   "why": "",
+   "ok_at": "2026-12-16T13:29:19Z",
+   "moved_days": 0,
+   "told": [],
+   "hash": "170e6c38e75c1615"
+  },
+  "https://www.eess.gov.au/rcm/regulatory-compliance-mark-rcm-general/": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": "www-eess-gov-au-rcm-regulatory-compliance-mark-rcm-general-b67586.txt",
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "rcm",
+   "missing": 0,
+   "http": 200,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "title": "The Regulatory Compliance Mark (RCM) (General) – EESS",
+   "fail_days": 0,
+   "gone_days": 0,
+   "status": "ok",
+   "why": "",
+   "ok_at": "2026-12-16T13:29:19Z",
+   "moved_days": 0,
+   "told": [],
+   "hash": "5a282fec37499131"
+  },
+  "https://www.ezairyu.mofa.go.jp/RRnet/index.html": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": "www-ezairyu-mofa-go-jp-rrnet-index-html-65b361.txt",
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "orr",
+   "missing": 0,
+   "http": 200,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "title": "トップページ｜在留届",
+   "fail_days": 0,
+   "gone_days": 0,
+   "status": "ok",
+   "why": "",
+   "ok_at": "2026-12-16T13:29:19Z",
+   "moved_days": 0,
+   "told": [],
+   "hash": "a46b39987d5ad497"
+  },
+  "https://www.fairwork.gov.au/": {
+   "mode": "link",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "平台首頁"
+   ],
+   "missing": 0,
+   "http": 0,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "ReadTimeout",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.fairwork.gov.au/pay-and-wages/minimum-wages": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "minWage",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.fairwork.gov.au/pay-and-wages/minimum-wages/junior-pay-rates": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "junior",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.fairwork.gov.au/pay-and-wages/pay-calculator": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "payTool",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.fairwork.gov.au/pay-and-wages/paying-wages/pay-slips": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "payslip",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.fairwork.gov.au/tools-and-resources/fact-sheets/rights-and-obligations/visa-holders-and-migrant-workers-workplace-rights-and-entitlements": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "fairwork",
+   "missing": 0,
+   "http": 0,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "ReadTimeout",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.mma.go.kr/contents.do?mc=usr0000186": {
+   "mode": "link",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "mma",
+   "missing": 0,
+   "http": 200,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "fail_days": 0,
+   "gone_days": 0,
+   "status": "ok",
+   "why": "",
+   "ok_at": "2026-12-16T13:29:19Z",
+   "moved_days": 0,
+   "told": []
+  },
+  "https://www.mvdis.gov.tw/": {
+   "mode": "link",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "mvdis",
+   "missing": 0,
+   "http": 0,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "這個網站今天沒有回應",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.nhi.gov.tw/ch/dl-80326-3e4b2b57624145da8397510cb55ad9c8-1.pdf": {
+   "mode": "link",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "nhiRefund",
+   "missing": 0,
+   "http": 200,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "fail_days": 0,
+   "gone_days": 0,
+   "status": "ok",
+   "why": "",
+   "ok_at": "2026-12-16T13:29:19Z",
+   "moved_days": 0,
+   "told": []
+  },
+  "https://www.nhi.gov.tw/ch/dl-80328-667f473e51e640d6a72866e8938d02d8-1.pdf": {
+   "mode": "link",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "nhi",
+   "missing": 0,
+   "http": 200,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "fail_days": 0,
+   "gone_days": 0,
+   "status": "ok",
+   "why": "",
+   "ok_at": "2026-12-16T13:29:19Z",
+   "moved_days": 0,
+   "told": []
+  },
+  "https://www.npa.go.jp/policies/application/license_renewal/japan.html": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": "www-npa-go-jp-policies-application-license-renewal-japan-html-9770a9.txt",
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "npaIdp",
+   "missing": 0,
+   "http": 200,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "title": "日本在住で日本の運転免許証をお持ちの方｜警察庁Webサイト",
+   "fail_days": 0,
+   "gone_days": 0,
+   "status": "ok",
+   "why": "",
+   "ok_at": "2026-12-16T13:29:19Z",
+   "moved_days": 0,
+   "told": [],
+   "hash": "4b4c609b7141e6ab"
+  },
+  "https://www.nsw.gov.au/driving-boating-and-transport": {
+   "mode": "link",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "交通法規"
+   ],
+   "missing": 0,
+   "http": 200,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "fail_days": 0,
+   "gone_days": 0,
+   "status": "ok",
+   "why": "",
+   "ok_at": "2026-12-16T13:29:19Z",
+   "moved_days": 0,
+   "told": []
+  },
+  "https://www.nsw.gov.au/driving-boating-and-transport/driver-and-rider-licences/visiting-moving-nsw/visiting-from-overseas-or-interstate": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "nswDrive",
+   "missing": 0,
+   "http": 200,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "title": "Driving with an overseas or interstate licence in NSW | NSW Government",
+   "status": "unreadable",
+   "why": "讀到的內容太少（可能要瀏覽器執行程式才看得到）",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.nsw.gov.au/housing-and-construction/renting-a-place-to-live/residential-rental-bonds/rental-bonds-online-for-tenants": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "nswBond",
+   "missing": 0,
+   "http": 200,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "title": "Rental Bonds Online for tenants | NSW Government",
+   "status": "unreadable",
+   "why": "讀到的內容太少（可能要瀏覽器執行程式才看得到）",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.nsw.gov.au/housing-and-construction/rules/residential-tenancy-agreements": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "nswAgree",
+   "missing": 0,
+   "http": 200,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "title": "Residential tenancy agreements | NSW Government",
+   "status": "unreadable",
+   "why": "讀到的內容太少（可能要瀏覽器執行程式才看得到）",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.nsw.gov.au/housing-and-construction/rules/sharing-a-residential-rental-property": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "nswShare",
+   "missing": 0,
+   "http": 200,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "title": "Sharing a residential rental property | NSW Government",
+   "status": "unreadable",
+   "why": "讀到的內容太少（可能要瀏覽器執行程式才看得到）",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.ntc.gov.au": {
+   "mode": "link",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "交通法規"
+   ],
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.odc.gov.au/travellers/travelling-or-australia-medicines-and-medical-devices": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "odc",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.ppsr.gov.au": {
+   "mode": "link",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "交通法規"
+   ],
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.qld.gov.au/transport/licensing/driver-licensing/overseas/driving": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": "www-qld-gov-au-transport-licensing-driver-licensing-overseas-driving-354f1c.txt",
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "qldDrive",
+   "missing": 0,
+   "http": 200,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "title": "Driving in Queensland on an interstate or overseas licence - qld.gov.au",
+   "fail_days": 0,
+   "gone_days": 0,
+   "status": "ok",
+   "why": "",
+   "ok_at": "2026-12-16T13:29:19Z",
+   "moved_days": 0,
+   "told": [],
+   "hash": "edf0e1a5fdd8c2c7"
+  },
+  "https://www.ris.gov.tw/app/portal/846": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "risOut",
+   "missing": 0,
+   "http": 200,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "title": "中華民國 內政部戶政司 全球資訊網 - 線上申辦出境遷出登記",
+   "status": "unreadable",
+   "why": "讀到的內容太少（可能要瀏覽器執行程式才看得到）",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.rta.qld.gov.au/before-renting/types-of-tenancy-agreements/boarderslodgers": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": "www-rta-qld-gov-au-before-renting-types-of-tenancy-agreements-boarderslodgers-433866.txt",
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "rtaBoarder",
+   "missing": 0,
+   "http": 200,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "title": "Boarders and lodgers | Residential Tenancies Authority",
+   "fail_days": 0,
+   "gone_days": 0,
+   "status": "ok",
+   "why": "",
+   "ok_at": "2026-12-16T13:29:19Z",
+   "moved_days": 0,
+   "told": [],
+   "hash": "b6d45b19c8283e70"
+  },
+  "https://www.rta.qld.gov.au/news/2025/03/03/owner-occupiers-renting-out-rooms": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": "www-rta-qld-gov-au-news-2025-03-03-owner-occupiers-renting-out-rooms-5430b8.txt",
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "rtaOwner",
+   "missing": 0,
+   "http": 200,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "title": "Owner-occupiers renting out rooms | Residential Tenancies Authority",
+   "fail_days": 0,
+   "gone_days": 0,
+   "status": "ok",
+   "why": "",
+   "ok_at": "2026-12-16T13:29:19Z",
+   "moved_days": 0,
+   "told": [],
+   "hash": "770f45a8b01dfc06"
+  },
+  "https://www.rta.qld.gov.au/starting-a-tenancy/rental-bond": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": "www-rta-qld-gov-au-starting-a-tenancy-rental-bond-059deb.txt",
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "rta",
+   "missing": 0,
+   "http": 200,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "title": "Rental bond | Residential Tenancies Authority",
+   "fail_days": 0,
+   "gone_days": 0,
+   "status": "ok",
+   "why": "",
+   "ok_at": "2026-12-16T13:29:19Z",
+   "moved_days": 0,
+   "told": [],
+   "hash": "6f16a1f0714db540"
+  },
+  "https://www.sa.gov.au/topics/driving-and-transport": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": "www-sa-gov-au-topics-driving-and-transport-0c356f.txt",
+   "sites": [
+    "交通法規"
+   ],
+   "missing": 0,
+   "http": 200,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "title": "SA.GOV.AU - Driving and transport",
+   "fail_days": 0,
+   "gone_days": 0,
+   "status": "ok",
+   "why": "",
+   "ok_at": "2026-12-16T13:29:19Z",
+   "moved_days": 0,
+   "told": [],
+   "hash": "1784139c433560f8"
+  },
+  "https://www.sa.gov.au/topics/driving-and-transport/registration/vehicle-registration/check-registration-expiry": {
+   "mode": "link",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "交通法規"
+   ],
+   "missing": 0,
+   "http": 200,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "fail_days": 0,
+   "gone_days": 0,
+   "status": "ok",
+   "why": "",
+   "ok_at": "2026-12-16T13:29:19Z",
+   "moved_days": 0,
+   "told": []
+  },
+  "https://www.sa.gov.au/topics/housing/renting-and-letting/renting-privately/start-of-tenancy/Rent-and-bond": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": "www-sa-gov-au-topics-housing-renting-and-letting-renting-privately-start-of-tena-926d57.txt",
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "saBond",
+   "missing": 0,
+   "http": 200,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "title": "SA.GOV.AU - Rent and bond payments",
+   "fail_days": 0,
+   "gone_days": 0,
+   "status": "ok",
+   "why": "",
+   "ok_at": "2026-12-16T13:29:19Z",
+   "moved_days": 0,
+   "told": [],
+   "hash": "b67869b448eeb136"
+  },
+  "https://www.scamwatch.gov.au/about-us/news-and-alerts/fake-rental-properties-and-shared-accommodation-listings": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "scam",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.service.nsw.gov.au/transaction/check-a-vehicle-registration": {
+   "mode": "link",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "交通法規"
+   ],
+   "missing": 0,
+   "http": 200,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "fail_days": 0,
+   "gone_days": 0,
+   "status": "ok",
+   "why": "",
+   "ok_at": "2026-12-16T13:29:19Z",
+   "moved_days": 0,
+   "told": []
+  },
+  "https://www.service.transport.qld.gov.au/checkrego/public/Welcome.xhtml": {
+   "mode": "link",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "交通法規"
+   ],
+   "missing": 0,
+   "http": 200,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "fail_days": 0,
+   "gone_days": 0,
+   "status": "ok",
+   "why": "",
+   "ok_at": "2026-12-16T13:29:19Z",
+   "moved_days": 0,
+   "told": []
+  },
+  "https://www.servicesaustralia.gov.au/when-reciprocal-health-care-agreements-apply-and-you-visit-australia": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "rhca",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.tga.gov.au/resources/consumer-information-and-resources/travelling-medicines-and-medical-devices/entering-australia": {
+   "mode": "watch",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "meds",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.thb.gov.tw/News_Download.aspx?n=561&sms=12823": {
+   "mode": "link",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "thbIdp",
+   "missing": 0,
+   "http": 200,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "fail_days": 0,
+   "gone_days": 0,
+   "status": "ok",
+   "why": "",
+   "ok_at": "2026-12-16T13:29:19Z",
+   "moved_days": 0,
+   "told": []
+  },
+  "https://www.tmr.qld.gov.au": {
+   "mode": "link",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "交通法規"
+   ],
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.tpb.gov.au/": {
+   "mode": "link",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "tpb",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.tpb.gov.au/public-register": {
+   "mode": "link",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "tpbReg",
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.transperth.wa.gov.au/Contactless-Payments": {
+   "mode": "link",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "打工度假指南"
+   ],
+   "key": "transperth",
+   "missing": 0,
+   "http": 200,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "fail_days": 0,
+   "gone_days": 0,
+   "status": "ok",
+   "why": "",
+   "ok_at": "2026-12-16T13:29:19Z",
+   "moved_days": 0,
+   "told": []
+  },
+  "https://www.transport.tas.gov.au": {
+   "mode": "link",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "交通法規"
+   ],
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.transport.tas.gov.au/rego-status/search": {
+   "mode": "link",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "交通法規"
+   ],
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  },
+  "https://www.transport.wa.gov.au": {
+   "mode": "link",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "交通法規"
+   ],
+   "missing": 0,
+   "http": 200,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "fail_days": 0,
+   "gone_days": 0,
+   "status": "ok",
+   "why": "",
+   "ok_at": "2026-12-16T13:29:19Z",
+   "moved_days": 0,
+   "told": []
+  },
+  "https://www.transport.wa.gov.au/vehicle-rego-check": {
+   "mode": "link",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "交通法規"
+   ],
+   "missing": 0,
+   "http": 200,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "fail_days": 0,
+   "gone_days": 0,
+   "status": "ok",
+   "why": "",
+   "ok_at": "2026-12-16T13:29:19Z",
+   "moved_days": 1,
+   "moved_to": "https://online.transport.wa.gov.au/webExternal/registration/?0",
+   "told": []
+  },
+  "https://www.vicroads.vic.gov.au": {
+   "mode": "link",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "交通法規"
+   ],
+   "missing": 0,
+   "http": 200,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "fail_days": 0,
+   "gone_days": 0,
+   "status": "ok",
+   "why": "",
+   "ok_at": "2026-12-16T13:29:19Z",
+   "moved_days": 0,
+   "told": []
+  },
+  "https://www.vicroads.vic.gov.au/registration/buy-sell-or-transfer-a-vehicle/check-vehicle-registration/vehicle-registration-enquiry": {
+   "mode": "link",
+   "first_seen": "2026-12-16T13:29:19Z",
+   "file": null,
+   "sites": [
+    "交通法規"
+   ],
+   "missing": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:29:19Z",
+   "status": "unreadable",
+   "why": "HTTP 403",
+   "fail_days": 1,
+   "gone_days": 0,
+   "told": []
+  }
+ }
+}
