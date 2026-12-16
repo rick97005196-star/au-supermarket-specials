@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>網站暫停服務公告 | 澳洲超市特價資訊</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<!-- 2026-12-16 超市網站暫停服務時的公告頁（開關在 /maintenance.json，見 functions/_middleware.js） -->
+<script>(function(){try{var q=new URLSearchParams(location.search),t=q.get('theme');if(/^(dark|light)$/.test(t||''))localStorage.setItem('ozwh-theme',t);var l=q.get('lang');if(/^(zh|en|ja|ko)$/.test(l||''))localStorage.setItem('lang',l);}catch(e){}
+var th;try{th=localStorage.getItem('ozwh-theme');}catch(e){}if(th!=='dark'&&th!=='light')th=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.classList.toggle('dark',th==='dark');})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&family=Noto+Serif+JP:wght@700&family=Noto+Serif+KR:wght@700&display=swap">
+<style>
+:root{--bg:#F3F3F1;--card:#FFFFFF;--line:#DEDDD8;--ink:#1b1b19;--ink2:#57564f;--ink3:#6b6962;--mark:#FFE36E;--btn:#1b1b19;--btnink:#FFFFFF}
+html.dark{--bg:#0E0F11;--card:#17181B;--line:#2C2E33;--ink:#f3f2ed;--ink2:#b5b3ab;--ink3:#a3a198;--mark:rgba(255,222,100,.5);--btn:#E6E1D8;--btnink:#0E0F11}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans TC","Hiragino Sans","Yu Gothic","Apple SD Gothic Neo","Malgun Gothic",Roboto,sans-serif;line-height:1.75;-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;padding:28px 20px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;color:var(--ink);word-break:keep-all}
+.brand img{width:32px;height:32px;border-radius:6px}
+.langs{display:flex;gap:6px;flex-wrap:wrap}
+.langs button{font:inherit;font-size:13px;padding:5px 11px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink2);cursor:pointer}
+.langs button[aria-pressed="true"]{border-color:var(--ink);color:var(--ink);font-weight:600}
+.label{font-size:13px;color:var(--ink3);letter-spacing:.04em;margin:0 0 8px}
+h1{font-family:"Noto Serif TC","Noto Serif JP","Noto Serif KR",serif;font-size:clamp(28px,6vw,40px);line-height:1.3;margin:0 0 20px;word-break:keep-all;overflow-wrap:anywhere}
+html[lang=ja] h1{font-family:"Noto Serif JP",serif}
+html[lang=ja] body{word-break:auto-phrase}
+html[lang=ko] body{word-break:keep-all;overflow-wrap:anywhere}
+.nb{white-space:nowrap}
+html[lang=ko] h1{font-family:"Noto Serif KR",serif}
+mark{background:linear-gradient(transparent 62%,var(--mark) 62%);color:inherit;padding:0 2px}
+html.dark mark{background:linear-gradient(transparent 88%,#E8B931 88%)}
+.lead{font-size:16px;color:var(--ink2);margin:0 0 28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px 22px 8px;margin-bottom:20px}
+.card h2{font-size:16px;margin:0 0 12px}
+.card ul{margin:0 0 14px;padding-left:1.2em;color:var(--ink2);font-size:15px}
+.card li{margin-bottom:8px}
+.card p{color:var(--ink2);font-size:15px;margin:0 0 14px}
+b{color:var(--ink)}
+.date{font-size:13px;color:var(--ink3);margin:0 0 24px}
+.btn{display:inline-block;padding:10px 18px;border-radius:6px;background:var(--btn);color:var(--btnink);text-decoration:none;font-size:15px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><img src="/logo-96.png?v=3" alt=""><span id="site">澳洲超市特價資訊</span></div>
+    <div class="langs" role="group" aria-label="Language">
+      <button data-l="zh">中文</button><button data-l="en">English</button><button data-l="ja">日本語</button><button data-l="ko">한국어</button>
+    </div>
+  </div>
+  <p class="label" id="label"></p>
+  <h1 id="title"></h1>
+  <p class="lead" id="lead"></p>
+  <div class="card"><h2 id="whyH"></h2><ul id="why"></ul></div>
+  <div class="card"><h2 id="nextH"></h2><p id="next"></p></div>
+  <p class="date" id="date"></p>
+  <a class="btn" id="hub" href="https://au-working-holiday.pages.dev/"></a>
+</div>
+<script>
+var T={
+zh:{site:"澳洲超市特價資訊",label:"網站公告",title:"本網站<mark>暫停服務</mark>",
+lead:"由於目前無法完整取得 Coles 與 Woolworths 的本週特價資料，為避免提供不完整的比價資訊，本網站自 2026 年 12 月 16 日起暫停服務。",
+whyH:"暫停原因",
+why:["<b>Coles</b>：Coles 官網自 2026 年 12 月 9 日起限制本站讀取特價資料，因此無法取得完整的 Coles 特價清單。",
+"<b>Woolworths</b>：Woolworths 官網自 2026 年 12 月 8 日起因資安事件暫停服務，目前已恢復，本週特價資料正陸續更新中。",
+"因此目前收集到的特價商品數量遠少於平常（平常每家超市約有 5,000 件以上）。若在此情況下繼續提供服務，比價結果可能遺漏許多實際有特價的商品。"],
+nextH:"何時恢復",
+next:"本站仍持續自動更新資料。當 Coles 與 Woolworths 的特價商品數量恢復至正常水準後，網站將自動重新開放。目前尚無確定的恢復日期，造成不便，敬請見諒。",
+date:"公告日期：2026 年 12 月 16 日",hub:"前往澳洲打工度假資訊平台"},
+en:{site:"Australia Supermarket Specials",label:"Notice",title:"Service <mark>temporarily suspended</mark>",
+lead:"As we are currently unable to obtain complete weekly specials data from Coles and Woolworths, this website has been temporarily suspended from 16 December 2026 to avoid presenting incomplete price comparisons.",
+whyH:"Reason for the suspension",
+why:["<b>Coles</b>: Since 9 December 2026, the Coles website has restricted this site from reading its specials, so the full Coles specials list cannot be obtained.",
+"<b>Woolworths</b>: The Woolworths website was taken offline from 8 December 2026 following a security incident. It is now available again, and this week's specials are being updated progressively.",
+"As a result, the number of specials collected is far below normal (usually more than 5,000 items per supermarket). Continuing the service under these conditions could leave many products that are actually on special out of the comparison."],
+nextH:"When the service will resume",
+next:"Data updates continue automatically. Once the number of Coles and Woolworths specials returns to normal levels, the website will reopen automatically. There is no confirmed date for this yet. We apologise for the inconvenience.",
+date:"Date of notice: 16 December 2026",hub:"Go to the Australia Working Holiday platform"},
+ja:{site:"オーストラリア スーパー特売情報",label:"お知らせ",title:"<span class=nb>サービス</span><span class=nb><mark>一時停止</mark>の</span><span class=nb>お知らせ</span>",
+lead:"現在、Coles および Woolworths の今週の特売情報を完全に取得できないため、不完全な価格比較をご提供することのないよう、2026年12月16日より本サイトのサービスを一時停止しております。",
+whyH:"停止の理由",
+why:["<b>Coles</b>：2026年12月9日以降、Coles 公式サイトが本サイトによる特売情報の読み取りを制限しているため、Coles の特売一覧を完全に取得できません。",
+"<b>Woolworths</b>：Woolworths 公式サイトはセキュリティインシデントにより2026年12月8日からサービスを停止していましたが、現在は再開しており、今週の特売情報を順次更新しております。",
+"そのため、現在取得できている特売商品の数は通常より大幅に少ない状況です（通常は各スーパーで5,000点以上）。このままサービスを続けると、実際には特売中の多くの商品が比較から漏れるおそれがあります。"],
+nextH:"再開の時期",
+next:"データの自動更新は継続しております。Coles と Woolworths の特売商品数が通常の水準に戻り次第、本サイトは自動的に再開いたします。現時点で再開日は未定です。ご不便をおかけし、誠に申し訳ございません。",
+date:"掲載日：2026年12月16日",hub:"オーストラリア ワーキングホリデー情報プラットフォームへ"},
+ko:{site:"호주 슈퍼마켓 특가 정보",label:"공지사항",title:"서비스 <mark>일시 중단</mark> 안내",
+lead:"현재 Coles와 Woolworths의 이번 주 특가 정보를 완전하게 수집할 수 없어, 불완전한 가격 비교를 제공하지 않도록 2026년 12월 16일부터 본 사이트의 서비스를 일시 중단합니다.",
+whyH:"중단 사유",
+why:["<b>Coles</b>: 2026년 12월 9일부터 Coles 공식 웹사이트가 본 사이트의 특가 정보 수집을 제한하고 있어, Coles 특가 목록 전체를 가져올 수 없습니다.",
+"<b>Woolworths</b>: Woolworths 공식 웹사이트는 보안 사고로 2026년 12월 8일부터 서비스가 중단되었다가 현재 재개되었으며, 이번 주 특가 정보를 순차적으로 업데이트하고 있습니다.",
+"이로 인해 현재 수집된 특가 상품 수가 평소보다 크게 적습니다(평소 슈퍼마켓별 5,000개 이상). 이 상태로 서비스를 계속하면 실제로 특가 중인 많은 상품이 비교에서 누락될 수 있습니다."],
+nextH:"재개 시기",
+next:"데이터 자동 업데이트는 계속 진행 중입니다. Coles와 Woolworths의 특가 상품 수가 정상 수준으로 회복되면 사이트가 자동으로 다시 열립니다. 현재 확정된 재개 일정은 없습니다. 불편을 드려 죄송합니다.",
+date:"공지일: 2026년 12월 16일",hub:"호주 워킹홀리데이 정보 플랫폼으로 이동"}};
+var HTML={zh:"zh-TW",en:"en",ja:"ja",ko:"ko"};
+function show(l){var t=T[l]||T.zh;document.documentElement.lang=HTML[l]||"zh-TW";
+["site","label","lead","whyH","nextH","next","date","hub"].forEach(function(k){document.getElementById(k).textContent=t[k];});
+document.getElementById("title").innerHTML=t.title;
+document.getElementById("why").innerHTML=t.why.map(function(s){return"<li>"+s+"</li>";}).join("");
+document.title=t.label+" | "+t.site;
+document.getElementById("hub").href="https://au-working-holiday.pages.dev/?lang="+l+"&theme="+(document.documentElement.classList.contains("dark")?"dark":"light");
+[].forEach.call(document.querySelectorAll(".langs button"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-l")===l?"true":"false");});}
+var cur;try{cur=localStorage.getItem("lang");}catch(e){}
+if(!T[cur]){var n=(navigator.language||"").toLowerCase();cur=n.indexOf("ja")===0?"ja":n.indexOf("ko")===0?"ko":n.indexOf("zh")===0?"zh":n?"en":"zh";}
+show(cur);
+[].forEach.call(document.querySelectorAll(".langs button"),function(b){b.onclick=function(){var l=b.getAttribute("data-l");try{localStorage.setItem("lang",l);}catch(e){}show(l);};});
+</script>
+</body>
+</html>

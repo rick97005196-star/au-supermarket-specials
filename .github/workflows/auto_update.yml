@@ -42,6 +42,7 @@ concurrency:
 permissions:
   contents: write
   actions: read      # only to check that the Cloudflare timer is still starting updates
+  issues: write      # only to tell the owner the supermarket site reopened (scripts/maintenance_check.py)
 
 jobs:
   # ---- GitHub's backup schedule: did the Cloudflare timer already start this update? (then there
@@ -139,6 +140,13 @@ jobs:
         id: check
         run: python scripts/check_data.py pre
 
+      # 2026-12-16 超市網站暫停開關：商品數量恢復正常（static/maintenance.json 的 reopen_when）就重新開放
+      - name: Reopen the site when product numbers are back to normal (維護開關)
+        if: steps.check.outputs.changed == 'true' && steps.check.outputs.block != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/maintenance_check.py || true
+
       # ---- Layer 5: only save when the specials really changed (keeps the repo small) ----
       - name: Commit and Push Updated Data
         if: steps.check.outputs.changed == 'true' && steps.check.outputs.block != 'true'
@@ -147,7 +155,7 @@ jobs:
           git config --local user.name "GitHub Action Bot"
           # 小黃屋: keep a copy of the catalogue on now, shown (marked "ended") until the next one is out
           python scripts/build_chemist.py --save-last || echo "::warning::小黃屋 last catalogue not saved this time"
-          for f in data/chemist_last.json data/specials.db data/catalogues.json data/coles_web.json data/woolies_web.json data/site_status.json data/catch_up.json data/catalogue_items.json.gz data/ai_categories.json data/interest.json data/buzz.json data/taste.json data/price_history.json static/data/specials.json static/data/specials-next.json static/data/stats.json static/data/translations.json data/coles_was_prices.json static/data/regular-coles-recent.json; do [ ! -f "$f" ] || git add "$f"; done
+          for f in data/chemist_last.json data/specials.db data/catalogues.json data/coles_web.json data/woolies_web.json data/site_status.json data/catch_up.json data/catalogue_items.json.gz data/ai_categories.json data/interest.json data/buzz.json data/taste.json data/price_history.json static/data/specials.json static/data/specials-next.json static/data/stats.json static/data/translations.json data/coles_was_prices.json static/data/regular-coles-recent.json static/maintenance.json; do [ ! -f "$f" ] || git add "$f"; done
           git diff --staged --quiet && exit 0
           git commit -m "Auto-update weekly specials & translations [skip ci]"
           for i in 1 2 3; do

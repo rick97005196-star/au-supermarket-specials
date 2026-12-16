@@ -3,6 +3,13 @@
 網址：https://au-supermarket-specials.pages.dev ｜ GitHub：au-supermarket-specials
 （本機「252 超市」資料夾是刻意保留的舊版，最新版以 GitHub 為準）
 
+## 2026-12-16 網站暫停服務（商品數量恢復正常後自動重新開放）
+| 改了什麼 | 為什麼 | 版本 |
+|---|---|---|
+| 首頁改顯示「網站暫停服務」公告頁（static/maintenance.html，中英日韓、石墨中性、深淺色）：說明原因（Coles 官網 12/9 起限制讀取、Woolworths 官網 12/8 資安事件停擺後恢復中、件數遠少於平常）與何時恢復 | 使用者要先關閉網站，並放公告跟大家說原因；12/16 新檔期本週特價只有 Coles 225、Woolworths 171 件（平常各 5,000 件以上），比價會漏掉很多商品 | — |
+| 開關在 static/maintenance.json（closed）；functions/_middleware.js 只擋首頁（回 503、不快取），站長後台 admin.html、/api、/data 照常；站長網址加 ?preview=1 可看原本網站 | 站長後台與雲端資料收集要照常運作 | — |
+| 每次雲端更新跑 scripts/maintenance_check.py：本週特價（QLD）Coles ≥ 4,500 且 Woolworths ≥ 5,000 件就自動改成開放、跟著更新上線，並開一則 GitHub Issue（GitHub 會寄信）通知站長；只會自動開、不會自動關（每週三換檔期件數本來就會暫時變少） | 使用者：「已經正常可以查詢到正常商品數量的時候再幫我開啟」；門檻取 11/22–12/7 正常時期（Coles 約 5,100–5,900、Woolworths 約 6,500–7,800）再留一點空間 | — |
+
 ## 2026-12-14 換網站時深淺色、語言保持一致
 | 改了什麼 | 為什麼 | 版本 |
 |---|---|---|

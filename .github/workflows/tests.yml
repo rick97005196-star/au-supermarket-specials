@@ -28,6 +28,8 @@ on:
       - 'scrapers/site_status.py'
       - 'scrapers/coles_web.py'
       - 'scripts/catch_up.py'
+      - 'scripts/maintenance_check.py'
+      - 'static/maintenance.json'
       - 'scrapers/woolies_regular.py'
       - 'scrapers/coles_regular.py'
       - 'scrapers/coles_recent.py'
@@ -50,6 +52,8 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: '22'
+      - name: 超市網站暫停開關（維護公告頁）test
+        run: python tests/test_maintenance.py
       - name: Category regression test
         run: python tests/test_categories.py
       - name: Timer alarm test
