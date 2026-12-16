@@ -39,6 +39,24 @@ check(m and (m.group(1), m.group(2)) == ('2', '20.00'), 'multi-buy: "2 for $20.0
 check(_WAS_TAG.search(_woolies_tag_text({'CentreTag': None, 'HeaderTag': None})) is None, 'no tag: nothing is read')
 check(_MULTI_TAG.search(_woolies_tag_text(lower)) is None, 'a "was" price is not a multi-buy')
 
+# --- the Woolworths website closed (Dec 2026): a notice web page comes back where data should be ---
+from scrapers.woolies_scraper import closed_page  # noqa: E402
+
+
+class _Resp:
+    def __init__(self, code, ctype, text):
+        self.status_code, self.headers, self.text = code, {'content-type': ctype}, text
+
+
+notice = _Resp(200, 'text/html; charset=utf-8',
+               '<!DOCTYPE html><html><head><title>Woolworths - The fresh food people</title></head>'
+               '<body><h1>Woolworths stores are open and trading for Christmas</h1></body></html>')
+check(closed_page(notice), 'a notice web page answered instead of data = website closed')
+check(not closed_page(_Resp(200, 'application/json; charset=utf-8', '{"Bundles": []}')), 'real data is not a closed page')
+check(not closed_page(_Resp(403, 'text/html', '<html>Access denied</html>')), 'a 403 refusal is handled as a refusal, not as closed')
+check(not closed_page(None), 'no answer is not a closed page')
+check(closed_page(_Resp(200, '', '  <html><body>closed</body></html>')), 'a web page without a content type is still a web page')
+
 # --- department specials lists: only plain price cuts are taken (real answers from 21 Nov 2026) ---
 from scrapers.woolies_scraper import _cut_offer, WOOLIES_GROUPS  # noqa: E402
 check(_cut_offer(1.75, 2.55, 'Save $0.80') == (2.55, 'Save $0.80'), 'a price cut: Save $0.80')

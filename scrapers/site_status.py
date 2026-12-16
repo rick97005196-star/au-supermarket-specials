@@ -9,6 +9,7 @@ Woolworths specials instead of ~7,000 and visitors could not tell why. Now:
     (export_static_data.py -> stats.json "notices"), and the owner gets one alert (check_data.py);
   * the first normal answer clears it again.
 A 403 / bot check is NOT an outage (the site works, it only refused us): no public notice for that.
+A "website closed" notice page answered where data should be (Woolworths from ~15 Dec 2026) IS an outage.
 """
 import datetime
 import json
@@ -42,8 +43,30 @@ def load(path=None):
         return {}
 
 
-def record(site, ok, reason='', now=None, path=None):
-    """ok=True: the website answered normally this update. ok=False: it was unavailable (reason)."""
+# Outages whose real start is known from the news, used when our own record lost it.
+# Woolworths shut its whole website on 8 Dec 2026 (cyber incident, ABC News 8 Dec 2026). From about
+# 15 Dec it answered every address with a "200 OK" notice page, which the reader then mistook for a
+# working website (that reset our record). Woolworths said on 16 Dec 2026 that online services return
+# only in 2027. The hint is used only for that kind of answer and only until it expires.
+KNOWN_OUTAGES = {
+    'woolworths': {'since': '2026-12-08T07:39:00Z', 'until': '2027-03-01T00:00:00Z', 'when': 'closed'},
+}
+
+
+def known_start(site, blocked_reason, now=None):
+    """The known real start of this outage (ISO, UTC), or None."""
+    k = KNOWN_OUTAGES.get(site)
+    if not k or k['when'] not in (blocked_reason or ''):
+        return None
+    until = _parse(k['until'])
+    if until and (now or _now()) >= until:
+        return None
+    return k['since']
+
+
+def record(site, ok, reason='', now=None, path=None, since=None):
+    """ok=True: the website answered normally this update. ok=False: it was unavailable (reason).
+    since: the real start of this outage when it is known (see KNOWN_OUTAGES); else the first failure."""
     now = now or _now()
     path = path or PATH          # read at call time: tests point PATH at a scratch file
     data = load(path)
@@ -52,8 +75,11 @@ def record(site, ok, reason='', now=None, path=None):
         s = {'ok': True, 'checked': _iso(now)}
     else:
         still = not s.get('ok', True) and s.get('down_since')       # the same outage goes on
+        start = s['down_since'] if still else _iso(now)
+        if since and _parse(since) and _parse(since) < (_parse(start) or now):
+            start = since
         s = {'ok': False, 'checked': _iso(now), 'reason': reason,
-             'down_since': s['down_since'] if still else _iso(now),
+             'down_since': start,
              'alerted': bool(still and s.get('alerted'))}          # check_data.py emails once per outage
     data[site] = s
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -76,7 +102,7 @@ def outage(site, now=None, path=None, data=None):
 def reason_of(blocked_reason):
     """polite.py's block reason -> 'unavailable' (outage) or 'refused' (the site works but refused us)."""
     r = blocked_reason or ''
-    return 'unavailable' if ('503' in r or '502' in r or '504' in r or 'unreachable' in r) else 'refused'
+    return 'unavailable' if ('503' in r or '502' in r or '504' in r or 'unreachable' in r or 'closed' in r) else 'refused'
 
 
 def failing_since(site, hours, now=None, path=None, data=None):
