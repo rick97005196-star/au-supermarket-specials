@@ -58,6 +58,30 @@
         .tab .dot { display: inline-block; min-width: 18px; padding: 0 5px; margin-left: 4px; border-radius: 6px; background: var(--sale); color: #fff; font-size: 11px; line-height: 18px; }
         /* three tabs on a 320px phone: shrink a little so the unread badge stays on the same line */
         @media (max-width: 360px) { .tab { font-size: 13px; } .tab .dot { margin-left: 2px; padding: 0 4px; min-width: 16px; } }
+        /* four tabs: on phones the words alone and a little smaller, so none is cut off (two rows below 340px) */
+        @media (max-width: 520px) { .tabs { gap: 4px; } .tab { padding: 0 2px; font-size: 13px; } .tab .ti { display: none; } }
+        @media (max-width: 360px) { .tab { font-size: 12.5px; } }
+        @media (max-width: 340px) { .tabs { flex-wrap: wrap; } .tab { flex: 1 1 calc(50% - 2px); } }
+        #healthErr:empty { display: none; }
+        /* ---- data health (2026-12-16): result of scripts/site_health.py, read from the public repo ---- */
+        .hstate { margin-bottom: 12px; }
+        .hstate .big { margin: 0; font-size: 17px; font-weight: 800; }
+        .hstate.ok .big { color: var(--accent); }
+        .hstate.bad { border-color: var(--warn); background: var(--warn-soft); }
+        .hstate.bad .big { color: var(--warn); }
+        .hstate p { margin: 6px 0 0; font-size: 13px; line-height: 1.7; color: var(--ink-2); }
+        .hstate ul, .hinfo ul { margin: 8px 0 0; padding-left: 20px; font-size: 13px; line-height: 1.75; color: var(--ink-2); }
+        .hinfo { margin-bottom: 12px; }
+        .hinfo h3 { margin: 0; font-size: 14px; }
+        .hinfo h3 small { font-weight: 500; color: var(--ink-3); }
+        .hrow { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 12px; align-items: baseline; padding: 11px 16px; border-top: 1px solid var(--line); }
+        .hrow b { font-weight: 650; }
+        .hrow small { grid-column: 2; font-size: 12.5px; line-height: 1.6; color: var(--ink-3); }
+        .hs { grid-row: 1 / 3; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+        .hs.ok { color: var(--accent); }
+        .hs.bad { color: var(--warn); }
+        .hlinks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .hlinks a.btn { display: inline-flex; align-items: center; text-decoration: none; }
         #sitesErr:empty { display: none; }
         /* ---- visitor statistics ---- */
         .viz { --bar: #1baf7a; --bar-hover: #14915f; }
@@ -192,7 +216,7 @@
     <!-- login -->
     <div id="loginView" class="login card">
         <h1>站長<mark class="hl">後台</mark></h1>
-        <p class="sub">瀏覽統計與意見箱，只有站長能看。請輸入後台密碼。</p>
+        <p class="sub">瀏覽統計、意見箱與全站資料健康，只有站長能看。請輸入後台密碼。</p>
         <form onsubmit="event.preventDefault(); login();">
             <input id="pw" type="password" autocomplete="current-password" placeholder="後台密碼" required>
             <p id="loginErr" class="err"></p>
@@ -213,9 +237,10 @@
             </div>
         </div>
         <div class="tabs" role="tablist">
-            <button class="tab on" data-tab="visits" onclick="showTab('visits')">📈 瀏覽統計</button>
-            <button class="tab" data-tab="fb" onclick="showTab('fb')">💬 意見箱<span id="tabUnread" class="dot hidden"></span></button>
-            <button class="tab" data-tab="sites" onclick="showTab('sites')">🌐 所有網站</button>
+            <button class="tab on" data-tab="visits" onclick="showTab('visits')"><span class="ti" aria-hidden="true">📈 </span>瀏覽統計</button>
+            <button class="tab" data-tab="fb" onclick="showTab('fb')"><span class="ti" aria-hidden="true">💬 </span>意見箱<span id="tabUnread" class="dot hidden"></span></button>
+            <button class="tab" data-tab="sites" onclick="showTab('sites')"><span class="ti" aria-hidden="true">🌐 </span>所有網站</button>
+            <button class="tab" data-tab="health" onclick="showTab('health')"><span class="ti" aria-hidden="true">🩺 </span>資料健康<span id="tabHealth" class="dot hidden"></span></button>
         </div>
 
         <section id="visitsView" class="viz">
@@ -322,6 +347,31 @@
                 </details>
             </div>
         </section>
+
+        <section id="healthView" class="hidden">
+            <div class="shead">
+                <p class="eyebrow">資料健康</p>
+                <h2>全站資料<mark class="hl">健康檢查</mark></h2>
+                <p class="sub" id="hMeta"></p>
+            </div>
+            <p id="healthErr" class="err"></p>
+            <div id="hBody" class="hidden">
+                <div class="card hstate" id="hState"></div>
+                <div class="card hinfo hidden" id="hInfoCard">
+                    <h3>知道就好 <small>網站上已有說明，不用處理</small></h3>
+                    <ul id="hInfo"></ul>
+                </div>
+                <div class="card tcard">
+                    <div class="tcard-head"><h3>各網站</h3><span>這次檢查看到的數字</span></div>
+                    <div id="hSites"></div>
+                </div>
+                <p class="note">每 3 小時（布里斯本 01:27、04:27…22:27）自動檢查一次：各網站資料多久沒更新、件數有沒有突然變少、預付卡各家多久沒核對、各網站首頁打不打得開。<b>同一個問題連續兩次檢查都看到</b>，才會開一則 GitHub 警報並寄信給你；問題消失會自動關閉。結果沒有變化時每天存一次，所以上面的數字可能是幾小時前的。</p>
+                <div class="hlinks">
+                    <a class="btn small" id="hIssues" target="_blank" rel="noopener">警報紀錄</a>
+                    <a class="btn small" id="hRuns" target="_blank" rel="noopener">每次檢查的紀錄</a>
+                </div>
+            </div>
+        </section>
     </div>
 </div>
 
@@ -419,6 +469,7 @@
         document.getElementById('visitsView').classList.toggle('hidden', t !== 'visits');
         document.getElementById('fbView').classList.toggle('hidden', t !== 'fb');
         document.getElementById('sitesView').classList.toggle('hidden', t !== 'sites');
+        document.getElementById('healthView').classList.toggle('hidden', t !== 'health');
         if (t === 'sites' && !sitesLoaded) loadSites();
         try { localStorage.setItem('admin_tab', t); } catch (e) {}
     }
@@ -686,10 +737,66 @@
             try { tab = localStorage.getItem('admin_tab') || 'visits'; } catch (e) {}
             sitesLoaded = false;      // 重新整理 also refreshes the all-sites numbers
             showTab(tab);
+            loadHealth();             // small public file; read on every login so the tab can show a problem count
         }
         return ok;
     };
     if (key) load();
+
+    // ---------------- data health (2026-12-16) ----------------
+    // scripts/site_health.py saves data/health.json in this public repo when the result changes (and once a day).
+    const HREPO = 'https://github.com/rick97005196-star/au-supermarket-specials';
+    const HEALTH_URL = 'https://raw.githubusercontent.com/rick97005196-star/au-supermarket-specials/main/data/health.json';
+    const HEALTH_STALE_HOURS = 28;        // saved at least once a day + one 3-hour check of slack
+    const bneTime = (iso) => new Date(iso).toLocaleString('zh-TW', { timeZone: 'Australia/Brisbane', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+    const agoText = (h) => h < 1 ? `${Math.max(1, Math.round(h * 60))} 分鐘前` : h < 48 ? `${Math.round(h)} 小時前` : `${Math.round(h / 24)} 天前`;
+    document.getElementById('hIssues').href = HREPO + '/issues?q=' + encodeURIComponent('is:issue in:title 全站資料健康警報');
+    document.getElementById('hRuns').href = HREPO + '/actions/workflows/site_health.yml';
+    async function loadHealth() {
+        const err = document.getElementById('healthErr');
+        err.textContent = '';
+        try {
+            const res = await fetch(HEALTH_URL, { cache: 'no-cache' });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            renderHealth(await res.json(), Date.now());
+        } catch (e) {
+            document.getElementById('hBody').classList.add('hidden');
+            err.innerHTML = `讀不到健康檢查結果（GitHub 連不上，${esc(e.message)}）。可以直接看 <a href="${HREPO}/actions/workflows/site_health.yml" target="_blank" rel="noopener">每次檢查的紀錄</a>。`;
+        }
+    }
+    function renderHealth(d, now) {
+        const problems = d.problems || [], info = d.info || [], sites = d.sites || [], pending = d.pending || [];
+        const savedMs = Date.parse(d.saved_at || '');
+        const ageH = isNaN(savedMs) ? Infinity : (now - savedMs) / 36e5;
+        const stale = ageH > HEALTH_STALE_HOURS;
+        const fresh = Math.max(0, pending.length - problems.length);     // seen once; told only if the next check sees it too
+        const dot = document.getElementById('tabHealth');
+        const count = problems.length + (stale ? 1 : 0);
+        dot.textContent = count; dot.classList.toggle('hidden', !count);
+        document.getElementById('hMeta').textContent = isNaN(savedMs) ? '' : `結果時間：${bneTime(d.saved_at)}（布里斯本，${agoText(ageH)}）`;
+        const box = document.getElementById('hState');
+        let html = '';
+        if (stale) {
+            html += `<p class="big">健康檢查可能停了</p><p>結果已經 ${isNaN(savedMs) ? '很久' : agoText(ageH).replace('前', '')}沒有更新（正常最多約一天），請看「每次檢查的紀錄」有沒有在跑。下面是最後一次的結果。</p>`;
+        }
+        if (problems.length) {
+            html += `<p class="big">需要處理：${problems.length} 個問題</p><ul>${problems.map(t => `<li>${esc(t)}</li>`).join('')}</ul><p>GitHub 警報已寄信通知你；問題消失後會自動關閉。</p>`;
+        } else if (!stale) {
+            html += `<p class="big">目前沒有需要處理的問題</p>` + (fresh ? `<p>另有 ${fresh} 個狀況剛出現，下次檢查（3 小時內）還在才會通知你，可先看下面各網站的說明。</p>` : '');
+        }
+        box.innerHTML = html;
+        box.className = 'card hstate ' + (problems.length || stale ? 'bad' : 'ok');
+        document.getElementById('hInfo').innerHTML = info.map(t => `<li>${esc(t)}</li>`).join('');
+        document.getElementById('hInfoCard').classList.toggle('hidden', !info.length);
+        // the page checks say only 正常: one row for all of them; a page that does not open keeps its own row
+        const pagesOk = sites.filter(s => s.ok && s.detail === '正常');
+        const rows = sites.filter(s => !pagesOk.includes(s));
+        if (pagesOk.length) rows.push({ name: '網站首頁', ok: true, detail: `${pagesOk.length} 個都打得開：${pagesOk.map(s => s.name).join('、')}` });
+        document.getElementById('hSites').innerHTML = rows.map(s => `<div class="hrow">
+            <span class="hs ${s.ok ? 'ok' : 'bad'}">${s.ok ? '✓ 正常' : '⚠ 有問題'}</span>
+            <b>${esc(s.name)}</b><small>${esc(s.detail)}</small></div>`).join('');
+        document.getElementById('hBody').classList.remove('hidden');
+    }
 
     // 2026-12-14 站長模式（自己的瀏覽不計入流量）：連結依序經過各網站設定 ozwh-owner（做法在主網站 platform.js）
     (function ownerMode() {

@@ -80,6 +80,11 @@ def parse_time(s):
         return None
 
 
+def ago(hours):
+    """'不到 1 小時前' rather than '0 小時前'."""
+    return '不到 1 小時前' if hours < 1 else f'{hours:.0f} 小時前'
+
+
 def hours_old(s, now):
     t = parse_time(s)
     return None if t is None else (now - t).total_seconds() / 3600
@@ -139,8 +144,8 @@ def check_super(stats, flag, run_hours, now):
         info.append(f"超市網站暫停服務中（{flag.get('since') or '?'} 起；件數恢復正常會自動重新開放）")
     age = hours_old((stats or {}).get('data_updated_at'), now)
     detail = (f"ALDI {aldi:,}、Coles {int(by.get('Coles') or 0):,}、Woolworths {int(by.get('Woolworths') or 0):,} 件"
-              + (f'；資料 {age:.0f} 小時前有變動' if age is not None else '')
-              + (f'；上次更新 {run_hours:.0f} 小時前跑完' if run_hours is not None else ''))
+              + (f'；資料變動：{ago(age)}' if age is not None else '')
+              + (f'；自動更新跑完：{ago(run_hours)}' if run_hours is not None else ''))
     return probs, info, detail
 
 
@@ -360,7 +365,7 @@ def issue_text(conf, infos, now):
     if infos:
         lines += ['', '**知道就好（網站上已有說明，不用處理）**'] + [f'- {t}' for t in infos]
     lines += ['', '這則是自動檢查開的（scripts/site_health.py，每 3 小時一次；同一個問題連續兩次檢查都看到才通知）。'
-              '全部恢復後會自動關閉。' + (f'[這次檢查的紀錄]({run})' if run else ''),
+              '需要處理的問題都沒有了就會自動關閉。' + (f'[這次檢查的紀錄]({run})' if run else ''),
               f"<!-- health-keys: {','.join(sorted(k for k, _ in conf))} -->"]
     return '\n'.join(lines)
 

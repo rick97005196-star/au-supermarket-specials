@@ -37,6 +37,8 @@ class Times(unittest.TestCase):
         self.assertEqual(sh.parse_range('Wed 30 December 2026 - Tue 5 January 2027'),
                          (dt.date(2026, 12, 30), dt.date(2027, 1, 5)))
         self.assertEqual(sh.parse_range(''), (None, None))
+        self.assertEqual(sh.ago(0.3), '不到 1 小時前')      # never '0 小時前'
+        self.assertEqual(sh.ago(13.6), '14 小時前')
 
 
 class Supermarket(unittest.TestCase):
