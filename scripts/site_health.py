@@ -254,7 +254,10 @@ def check_official(state, now):
         probs.append(('official:stale', f'官方頁面監看已經 {age:.0f} 小時沒有跑（正常每天一次）' if age is not None
                       else '官方頁面監看：讀不到上次檢查的時間'))
     detail = (f"官方網址 {s.get('pages', 0)} 個（比對內容 {s.get('watch', 0)}、只看連結 {s.get('link', 0)}）；"
-              f"讀不到 {s.get('unreadable', 0)}、不見了 {s.get('gone', 0)}")
+              f"讀不到 {s.get('unreadable', 0)}")
+    if s.get('refused'):
+        detail += f"（其中 {s['refused']} 個是網站不讓自動程式讀，照規矩不繞過）"
+    detail += f"、不見了 {s.get('gone', 0)}"
     if s.get('last_change'):
         detail += f"；最近一次內容有變 {str(s['last_change'])[:10]}"
     return probs, [], detail

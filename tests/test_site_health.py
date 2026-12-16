@@ -131,6 +131,9 @@ class OtherSites(unittest.TestCase):
         self.assertEqual(keys(sh.check_official(None, NOW)), ['official:none'])
         r = sh.check_official(dict(ok, summary=dict(ok['summary'], last_change='2026-12-16T20:17:00Z')), NOW)
         self.assertIn('最近一次內容有變 2026-12-16', r[2])
+        r = sh.check_official(dict(ok, summary=dict(ok['summary'], unreadable=85, refused=75)), NOW)
+        self.assertIn('讀不到 85（其中 75 個是網站不讓自動程式讀，照規矩不繞過）、不見了 0', r[2])
+        self.assertEqual(keys(r), [])                     # blocked sites are known, not a problem to fix
 
 
 OFFICIAL_OK = lambda path: {'checked_at': '2026-12-16T20:17:00Z', 'summary': {'pages': 119, 'watch': 83, 'link': 36, 'unreadable': 2, 'gone': 0}}   # noqa: E731

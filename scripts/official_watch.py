@@ -276,7 +276,7 @@ def look(web, url, mode):
     """Open one official page. Returns dict(kind, http, final, title, text, why)."""
     ok = web.allowed(url)
     if ok is False:
-        return {'kind': 'unreadable', 'http': 0, 'final': url, 'why': 'robots.txt 不允許自動程式讀這頁'}
+        return {'kind': 'unreadable', 'http': 0, 'final': url, 'why': 'robots.txt 不允許自動程式讀這頁', 'refused': True}
     if ok is None:
         return {'kind': 'unreadable', 'http': 0, 'final': url, 'why': '這個網站今天沒有回應'}
     r = web.get(url, body=(mode == 'watch'))
@@ -284,7 +284,8 @@ def look(web, url, mode):
     if r.status in (404, 410):
         return {**res, 'kind': 'gone', 'why': f'HTTP {r.status}'}
     if r.status != 200:
-        return {**res, 'kind': 'unreadable', 'why': f'HTTP {r.status}' if r.status else (r.error or '沒有回應')}
+        return {**res, 'kind': 'unreadable', 'why': f'HTTP {r.status}' if r.status else (r.error or '沒有回應'),
+                'refused': r.status in (401, 403)}
     if mode == 'link':
         return {**res, 'kind': 'ok'}
     if 'html' not in r.ctype.lower() and r.ctype:
@@ -294,8 +295,11 @@ def look(web, url, mode):
     if NOT_FOUND.search(title) and len(text) < 3000:
         return {**res, 'kind': 'gone', 'title': title, 'why': '網站顯示「找不到這頁」'}
     if len(text) < THIN_TEXT:
-        why = '網站顯示驗證頁或拒絕頁' if BLOCKED.search(r.text[:20000]) else '讀到的內容太少（可能要瀏覽器執行程式才看得到）'
-        return {**res, 'kind': 'unreadable', 'title': title, 'why': why}
+        if BLOCKED.search(r.text[:20000]):
+            return {**res, 'kind': 'unreadable', 'title': title, 'why': '網站顯示驗證頁或拒絕頁', 'refused': True}
+        # the address answers, but the words only appear after the browser runs the page's programs:
+        # we can still tell the page is there (like a link), just not compare its words
+        return {**res, 'kind': 'ok', 'title': title, 'text': '', 'thin': True}
     return {**res, 'kind': 'ok', 'title': title, 'text': text}
 
 
@@ -397,9 +401,16 @@ def check_pages(web, state_pages, now_s, deadline, text_dir=TEXT_DIR, clock=time
             if res.get('net'):
                 host_fail[host] = host_fail.get(host, 0) + 1
             p['status'], p['why'] = 'unreadable', res['why']
+            if res.get('refused'):
+                p['refused'] = True
+            else:
+                p.pop('refused', None)
             p['fail_days'] = p.get('fail_days', 0) + 1
             p['gone_days'] = 0
-            if p['fail_days'] >= UNREADABLE_DAYS and 'unreadable' not in told:
+            # Tell only about pages that could be read before. A site that never let the robot in (ATO, Home Affairs,
+            # ABF … answer 403 to GitHub's computers) is counted in the summary instead: it cannot be fixed here
+            # (no getting around a site's block), so an email about it would only be noise.
+            if p.get('ok_at') and p['fail_days'] >= UNREADABLE_DAYS and 'unreadable' not in told:
                 ev['unreadable'].append(url)
                 told.add('unreadable')
             p['told'] = sorted(told)
@@ -420,6 +431,11 @@ def check_pages(web, state_pages, now_s, deadline, text_dir=TEXT_DIR, clock=time
         told.discard('gone')
         p['status'], p['why'] = 'ok', ''
         p['ok_at'] = now_s
+        p.pop('refused', None)
+        if res.get('thin'):
+            p['thin'] = True
+        else:
+            p.pop('thin', None)
         final = res.get('final') or url
         if not same_place(url, final):
             p['moved_days'] = p.get('moved_days', 0) + 1 if p.get('moved_to') == final else 1
@@ -604,6 +620,8 @@ def run(now=None, web=None, api=gh, state_path=STATE, dates_path=DATES, text_dir
         'pages': len(pages), 'watch': len(watch), 'link': len(pages) - len(watch),
         'ok': sum(1 for p in pages.values() if p.get('status') == 'ok'),
         'unreadable': sum(1 for p in pages.values() if p.get('status') == 'unreadable'),
+        'refused': sum(1 for p in pages.values() if p.get('status') == 'unreadable' and p.get('refused')),
+        'thin': sum(1 for p in pages.values() if p.get('status') == 'ok' and p.get('thin')),
         'gone': sum(1 for p in pages.values() if p.get('status') == 'gone'),
         'changed_today': len(ev['changed']), 'skipped': ev['skipped'],
         'last_change': max((p.get('changed_at') or '' for p in pages.values()), default='') or None,
@@ -611,7 +629,9 @@ def run(now=None, web=None, api=gh, state_path=STATE, dates_path=DATES, text_dir
     }
     new_state = {
         '_說明': '官方頁面變動監看（scripts/official_watch.py，每天一次）。pages＝指南、交通法規、商店對照引用的官方網址；'
-                 'mode watch＝比對內容（正文存在 data/official/），link＝只看連結還在不在。status：ok／unreadable（讀不到）／gone（不見了）。',
+                 'mode watch＝比對內容（正文存在 data/official/），link＝只看連結還在不在。status：ok／unreadable（讀不到）／gone（不見了）。'
+                 'refused＝網站不讓自動程式讀（HTTP 403、robots.txt 或驗證頁；照規矩不繞過，只計數不寄信，'
+                 '以前讀得到、後來連續 3 天讀不到才通知）；thin＝網址還在但內容要瀏覽器執行程式才看得到，無法比對。',
         'checked_at': now_s,
         'summary': summary,
         'reminded': reminded[-40:],
@@ -630,7 +650,8 @@ def main():
     s = state['summary']
     out = [f"## 官方頁面變動監看 {parse_time(state['checked_at']).astimezone(BNE):%Y-%m-%d %H:%M}（布里斯本）", '',
            f"監看 {s['pages']} 個官方網址（比對內容 {s['watch']}、只看連結 {s['link']}）：正常 {s['ok']}、"
-           f"讀不到 {s['unreadable']}、不見了 {s['gone']}；今天內容有變 {s['changed_today']} 頁；這次沒輪到 {s['skipped']}。",
+           f"讀不到 {s['unreadable']}（其中網站不讓自動程式讀 {s['refused']}）、不見了 {s['gone']}；"
+           f"只確認網址還在（內容無法比對）{s['thin']}；今天內容有變 {s['changed_today']} 頁；這次沒輪到 {s['skipped']}。",
            f"新加入監看 {len(added)}、不再引用 {len(removed)}；通知：{done}", '']
     bad = [(u, p) for u, p in state['pages'].items() if p.get('status') in ('unreadable', 'gone')]
     if bad:
