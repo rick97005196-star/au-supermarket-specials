@@ -11,6 +11,7 @@ on:
       - 'static/*.xml'
       - 'static/*.png'
       - 'static/_redirects'
+      - 'static/maintenance.json'
       - 'functions/**'
       - 'tailwind.config.js'
       # the Coles regular-price list Rick's computer puts on GitHub (tools/coles_local.py)

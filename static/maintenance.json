@@ -1,0 +1,14 @@
+{
+  "_說明": "超市網站暫停開關（2026-12-16 使用者要求）。closed=true 時首頁顯示 /maintenance 維護公告頁，站長後台 admin.html、/api、/data 照常。每次雲端更新由 scripts/maintenance_check.py 檢查本週特價件數（QLD），Coles 與 Woolworths 都達到 reopen_when 時自動改成 false、重新開放並開一則 GitHub Issue 通知站長。要手動開放就把 closed 改成 false。",
+  "closed": true,
+  "since": "2026-12-16",
+  "reopen_when": {
+    "Coles": 4500,
+    "Woolworths": 5000
+  },
+  "last_counts": {
+    "Coles": 225,
+    "Woolworths": 171
+  },
+  "reopened_at": null
+}
