@@ -111,6 +111,7 @@ class Reading(unittest.TestCase):
             (resp(403, u, 'Access Denied'), 'unreadable'),
             (resp(0, u, error='ConnectTimeout'), 'unreadable'),
             (resp(200, u, '<html><title>Just a moment...</title><body>Just a moment... enable JavaScript and cookies</body></html>'), 'unreadable'),
+            (resp(200, u, '<html><title>Tax rates</title><body><div id="root"></div></body></html>'), 'ok'),   # script-only page
         ]
         for r, kind in cases:
             got = ow.look(FakeWeb({u: r}), u, 'watch')
@@ -121,6 +122,11 @@ class Reading(unittest.TestCase):
         self.assertIn('15% tax', ok['text'])
         blocked = ow.look(FakeWeb({}, robots={u: False}), u, 'watch')
         self.assertEqual((blocked['kind'], blocked['why']), ('unreadable', 'robots.txt 不允許自動程式讀這頁'))
+        self.assertTrue(blocked['refused'])
+        self.assertTrue(ow.look(FakeWeb({u: resp(403, u, 'Access Denied')}), u, 'watch')['refused'])
+        self.assertFalse(ow.look(FakeWeb({u: resp(0, u, error='ConnectTimeout')}), u, 'watch')['refused'])
+        thin = ow.look(FakeWeb({u: resp(200, u, '<html><title>Tax rates</title><body><div id="root"></div></body></html>')}), u, 'watch')
+        self.assertEqual((thin['kind'], thin['text'], thin['thin']), ('ok', '', True))
         self.assertEqual(ow.look(FakeWeb({u: resp(200, u, '')}), u, 'link')['kind'], 'ok')
 
     def test_robots_txt_is_respected(self):
@@ -226,6 +232,8 @@ class Flow(unittest.TestCase):
         self.assertEqual(state['pages'][self.A]['title'], 'Tax rates – working holiday makers')
         self.assertTrue(os.path.exists(os.path.join(self.text, state['pages'][self.A]['file'])))
         self.assertEqual(state['summary']['unreadable'], 1)
+        self.assertEqual(state['summary']['refused'], 1)
+        self.assertTrue(state['pages'][self.D]['refused'])
 
         # day 2: tax page changed; minimum wage page 404 (once is not enough); D still refused (2 days)
         changed = page('Tax rates – working holiday makers', LONG.replace('$45,000', '$46,000'))
@@ -240,13 +248,16 @@ class Flow(unittest.TestCase):
         self.assertIn('新增 1 行、刪除 1 行', body)
         self.assertIn('怎麼處理', body)                     # the first comment opens the issue with how to act on it
 
-        # day 3: 404 again = gone; D refused 3 days = tell once; tax page as yesterday = nothing new
+        # day 3: 404 again = gone; tax page as yesterday = nothing new; D has refused the robot from the very first day:
+        # counted in the summary, never emailed (nothing can be done about it here)
         state, ev, *_, done = self.day(2, self.web(**{self.A: resp(200, self.A, changed), self.B: resp(404, self.B)}))
         self.assertEqual(done, 'commented')
         body = self.comments[-1][1]['body']
         self.assertIn('頁面不見了', body)
-        self.assertIn('連續 3 天讀不到', body)
+        self.assertNotIn('連續 3 天讀不到', body)
         self.assertNotIn('內容有變', body)
+        self.assertEqual(ev['unreadable'], [])
+        self.assertEqual(state['pages'][self.D]['fail_days'], 3)
 
         # day 4: the same again = nothing new to tell (no repeated emails)
         n = len(self.comments)
@@ -258,7 +269,8 @@ class Flow(unittest.TestCase):
                  self.C: resp(200, self.C, '', final='https://my.gov.au/en/home'),
                  self.D: resp(200, self.D, page('Work and Holiday visa (subclass 462)', LONG))}
         state, ev, *_ = self.day(4, self.web(**moved))
-        self.assertEqual(ev['recovered'], [self.D])
+        self.assertEqual(ev['recovered'], [])          # never told, so nothing to take back
+        self.assertNotIn('refused', state['pages'][self.D])
         self.assertEqual(ev['moved'], [])
         state, ev, *_, done = self.day(5, self.web(**moved))
         self.assertEqual(ev['moved'], [self.C])
@@ -275,6 +287,24 @@ class Flow(unittest.TestCase):
         self.assertNotIn(self.B, state['pages'])
         self.assertFalse(os.path.exists(b_file))
 
+
+    def test_blocked_after_readable_is_told_once(self):
+        ok = {self.D: resp(200, self.D, page('Work and Holiday visa (subclass 462)', LONG))}
+        refused = {self.D: resp(403, self.D, 'Access Denied')}
+        state, ev, *_ = self.day(0, self.web(**ok))
+        self.assertEqual(state['pages'][self.D]['status'], 'ok')
+        for n in (1, 2):                                   # two days refused: not yet
+            state, ev, *_ = self.day(n, self.web(**refused))
+            self.assertEqual(ev['unreadable'], [])
+        state, ev, *_, done = self.day(3, self.web(**refused))   # third day in a row: tell once
+        self.assertEqual(ev['unreadable'], [self.D])
+        self.assertIn('連續 3 天讀不到', self.comments[-1][1]['body'])
+        n = len(self.comments)
+        state, ev, *_, done = self.day(4, self.web(**refused))   # no repeats
+        self.assertEqual((ev['unreadable'], len(self.comments)), ([], n))
+        state, ev, *_ = self.day(5, self.web(**ok))              # readable again
+        self.assertEqual(ev['recovered'], [self.D])
+        self.assertNotIn('unreadable', state['pages'][self.D]['told'])
     def test_guide_not_readable_keeps_the_list(self):
         self.day(0, self.web())
         broken = self.web(**{'https://hub.test/policy/': resp(503, 'https://hub.test/policy/')})
