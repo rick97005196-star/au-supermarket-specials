@@ -20,13 +20,12 @@ const SITES = [
     { code: 'postcode', name: '指定工作郵遞區號查詢', host: 'workingholiday-qld.pages.dev', path: '/postcode', since: '2026-11-29' },
     { code: 'deals', name: '澳洲活動與優惠地圖', host: 'au-deals-map.pages.dev' },
     { code: 'road', name: '澳洲道路交通規則指南', host: 'au-road-guide.pages.dev' },
-    { code: 'birthday', name: '澳洲生日優惠指南', host: 'au-birthday-deals.pages.dev' },
-    // 商店對照 2026-12-13 搬進主網站 /stores/（舊網址 au-store-guide 自動轉過去）；之前的數字留在 Cloudflare 舊網站
-    { code: 'stores', name: '澳洲商店對照指南', host: 'au-working-holiday.pages.dev', path: '/stores', since: '2026-12-13' }
+    { code: 'birthday', name: '澳洲生日優惠指南', host: 'au-birthday-deals.pages.dev' }
+    // 商店對照指南 2026-12-17 收掉（/stores/ 轉平台首頁），這一列拿掉
 ];
 // since: the day its statistics began (a new page, or Web Analytics switched on later; Brisbane date). The owner page
 // marks the row and does not compare weeks before it. A new site or page added here should get one too.
-// A site with a path lives inside another site's address (主網站 /sim/, /policy/ and /stores/, 集簽 /postcode/).
+// A site with a path lives inside another site's address (主網站 /sim/ and /policy/, 集簽 /postcode/).
 // It gets its own row; its visits are left out of the parent site's row so nothing is counted twice.
 const MAIN = SITES.filter(s => !s.path);
 const SUB = SITES.filter(s => s.path);

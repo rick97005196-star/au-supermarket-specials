@@ -2,7 +2,7 @@
 官方頁面變動監看（2026-12-16，全站資料蒐集升級計畫第 8 項）。
 
 每天一次（Cloudflare 定時器準時啟動 .github/workflows/official_watch.yml）：
-  1. 打開平台上引用官方資料的頁面（打工度假指南各頁、商店對照、免責聲明、平台首頁、交通法規），
+  1. 打開平台上引用官方資料的頁面（打工度假指南各頁、免責聲明、平台首頁、交通法規），
      連同它們載入的程式檔，找出裡面所有官方網址（.gov.au、.gov.tw、.go.jp、.go.kr）。
      指南以後新增或拿掉的連結會自動跟著更新，不用另外維護清單。
   2. 逐一打開這些官方頁面：
@@ -54,7 +54,6 @@ SOURCES = [
     ('打工度假指南', f'{HUB}/policy/leaving.html'),
     ('打工度假指南', f'{HUB}/policy/packing.html'),
     ('打工度假指南', f'{HUB}/policy/faq.html'),
-    ('商店對照', f'{HUB}/stores/'),
     ('免責聲明', f'{HUB}/disclaimer/'),
     ('平台首頁', f'{HUB}/'),
     ('交通法規', f'{ROAD}/'),
@@ -550,7 +549,7 @@ def has_news(ev, reminders):
     return bool(reminders or ev['changed'] or ev['gone'] or ev['moved'] or ev['unreadable'])
 
 
-ISSUE_INTRO = ('這則是自動監看開的（scripts/official_watch.py，每天一次）：平台指南、交通法規、商店對照引用的官方頁面'
+ISSUE_INTRO = ('這則是自動監看開的（scripts/official_watch.py，每天一次）：平台指南、交通法規、免責聲明引用的官方頁面'
                '有變動、不見了、換網址、一直讀不到，或到了固定的核對日期，都會在這裡留言。\n\n'
                '**怎麼處理**：在 Claude 專案裡說「核對官方頁面變動」，Claude 會逐條對照指南；核對完把這則關掉即可，'
                '之後有新的變動會再開一則。\n\n')
@@ -628,7 +627,7 @@ def run(now=None, web=None, api=gh, state_path=STATE, dates_path=DATES, text_dir
         'sources_ok': all(read_ok.values()) if read_ok else False,
     }
     new_state = {
-        '_說明': '官方頁面變動監看（scripts/official_watch.py，每天一次）。pages＝指南、交通法規、商店對照引用的官方網址；'
+        '_說明': '官方頁面變動監看（scripts/official_watch.py，每天一次）。pages＝指南、交通法規、免責聲明引用的官方網址；'
                  'mode watch＝比對內容（正文存在 data/official/），link＝只看連結還在不在。status：ok／unreadable（讀不到）／gone（不見了）。'
                  'refused＝網站不讓自動程式讀（HTTP 403、robots.txt 或驗證頁；照規矩不繞過，只計數不寄信，'
                  '以前讀得到、後來連續 3 天讀不到才通知）；thin＝網址還在但內容要瀏覽器執行程式才看得到，無法比對。',
