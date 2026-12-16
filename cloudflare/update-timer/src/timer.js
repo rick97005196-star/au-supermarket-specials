@@ -155,6 +155,7 @@ export async function tick(ms, env, fetchImpl = fetch, retryWaitMs = 5000) {
 //   * the daily data check (spot_check.yml), set for 09:43 Brisbane, ran between 20:00 and 03:00;
 //   * the Chemist Warehouse new-catalogue watch (chemist_watch.yml), set for every 2 hours, ran 10 times
 //     in 7 days instead of 84, so a new catalogue could wait half a day before it was read.
+// The all-sites data health check (site_health.yml, every 3 hours) was added the same day.
 // This timer now starts them on time too. Their GitHub schedule stays as a backup: each of these
 // workflows skips a scheduled run when this timer already started one recently (the "gate" job).
 // Times are Brisbane time and must be minutes the timer fires (1, 7, 17, 27, 37, 47, 57).
@@ -168,6 +169,8 @@ export const EXTRA = [
   { workflow: 'regular_prices.yml', why: 'weekly regular prices (Thu-Fri 13:37 and 19:37, Sat-Sun 13:37)',
     at: (b) => b.minute === 37 && (((b.day === 4 || b.day === 5) && (b.hour === 13 || b.hour === 19))
       || ((b.day === 6 || b.day === 0) && b.hour === 13)) },
+  { workflow: 'site_health.yml', why: 'all-sites data health check (every 3 hours: 01:27, 04:27 ... 22:27)',
+    at: (b) => b.hour % 3 === 1 && b.minute === 27 },
 ];
 
 /** The EXTRA jobs due at this moment. */
