@@ -28,6 +28,7 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'data', 'health.json')
+OFFICIAL = os.path.join(ROOT, 'data', 'official_watch.json')   # scripts/official_watch.py, this repository
 UA = 'Mozilla/5.0 (compatible; au-sites-health-check)'
 ISSUE_TITLE = '全站資料健康警報'
 BNE = dt.timezone(dt.timedelta(hours=10))          # Queensland: UTC+10 all year, no daylight saving
@@ -56,6 +57,7 @@ THREADS_HOURS = 30        # Threads posts: GitHub's schedule, measured gaps up t
 SIM_WARN_DAYS = 3         # the SIM page hides a carrier after 4 days without a successful check
 SIM_HIDE_DAYS = 4
 HEARTBEAT_HOURS = 24      # data/health.json is saved when something changes, else once a day
+OFFICIAL_HOURS = 30       # the official-page watch runs once a day (06:17)
 
 
 # ---------- time helpers ----------
@@ -240,6 +242,24 @@ PAGES = (('平台首頁', f'{HUB}/'), ('打工度假指南', f'{HUB}/policy/'), 
 # (the supermarket home page is left out: it may be closed on purpose, static/maintenance.json)
 
 
+def check_official(state, now):
+    """官方頁面變動監看 (scripts/official_watch.py): it ran in the last 30 hours. Its own news (a page changed,
+    a page gone ...) is told in its own issue「官方頁面變動提醒」, not here."""
+    if not state:
+        return [('official:none', '官方頁面監看：還沒有結果（scripts/official_watch.py 沒有跑過）')], [], '還沒有結果'
+    age = hours_old(state.get('checked_at'), now)
+    s = state.get('summary') or {}
+    probs = []
+    if age is None or age > OFFICIAL_HOURS:
+        probs.append(('official:stale', f'官方頁面監看已經 {age:.0f} 小時沒有跑（正常每天一次）' if age is not None
+                      else '官方頁面監看：讀不到上次檢查的時間'))
+    detail = (f"官方網址 {s.get('pages', 0)} 個（比對內容 {s.get('watch', 0)}、只看連結 {s.get('link', 0)}）；"
+              f"讀不到 {s.get('unreadable', 0)}、不見了 {s.get('gone', 0)}")
+    if s.get('last_change'):
+        detail += f"；最近一次內容有變 {str(s['last_change'])[:10]}"
+    return probs, [], detail
+
+
 # ---------- fetching ----------
 
 def fetch(url, want_json=True, tries=2):
@@ -278,6 +298,15 @@ def gh(method, path, body=None):
         return json.loads(r.read() or b'null')
 
 
+def read_local(path):
+    """A JSON file of this repository, None when missing or broken."""
+    try:
+        with open(path, encoding='utf-8') as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
+
+
 def last_run_hours(workflow, now):
     """Hours since the last finished run of a workflow in this repository, None if unknown. Never raises."""
     try:
@@ -288,7 +317,7 @@ def last_run_hours(workflow, now):
         return None
 
 
-def run_checks(now, fetcher=fetch, runs=last_run_hours):
+def run_checks(now, fetcher=fetch, runs=last_run_hours, local=read_local):
     """All checks. Returns (problems [(key, text)], infos [text], sites [{name, ok, detail}])."""
     problems, infos, sites = [], [], []
 
@@ -317,6 +346,13 @@ def run_checks(now, fetcher=fetch, runs=last_run_hours):
     site('找優惠地圖', [f'{DEALS}/items.json'], check_deals)
     site('全澳打工職缺', [f'{JOBS}/api/jobs', f'{JOBS}/threads.json'], check_jobs)
     site('預付卡比較', [f'{HUB}/sim/data.json'], check_sim)
+    try:
+        p, i, detail = check_official(local(OFFICIAL), now)
+    except Exception as e:
+        p, i, detail = [('check:官方頁面監看', f'官方頁面監看：結果檔看不懂（{type(e).__name__}）')], [], '結果檔看不懂'
+    problems.extend(p)
+    infos.extend(i)
+    sites.append({'name': '官方頁面監看', 'ok': not p, 'detail': detail})
 
     for name, url in PAGES:
         st, text, err = fetcher(url, want_json=False)

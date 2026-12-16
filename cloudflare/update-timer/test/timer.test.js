@@ -237,6 +237,8 @@ test('the other jobs over a whole week: right times, all on minutes the timer fi
   assert.equal(runs['site_health.yml'].length, 7 * 8);
   assert.deepEqual(runs['site_health.yml'].slice(0, 8).map((x) => x.slice(11)),
     ['01:27', '04:27', '07:27', '10:27', '13:27', '16:27', '19:27', '22:27']);
+  assert.equal(runs['official_watch.yml'].length, 7);
+  assert.ok(runs['official_watch.yml'].every((x) => x.endsWith('T06:17')));
   for (const x of EXTRA) assert.notEqual(x.workflow, WORKFLOW, 'the specials update keeps its own plan');
 });
 

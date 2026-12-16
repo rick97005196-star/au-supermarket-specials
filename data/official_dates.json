@@ -1,0 +1,20 @@
+{
+ "_說明": "官方頁面變動監看（scripts/official_watch.py）的固定日期提醒：到了那天（布里斯本時間，之後 7 天內）在 GitHub Issue「官方頁面變動提醒」留言一次。date＝只提醒一次；every＝每年同一天（MM-DD）。keys＝指南 policy/content/data.js 裡對應的官方網址名稱，留言會附上連結。",
+ "reminders": [
+  {
+   "date": "2027-03-01",
+   "text": "打工度假簽證的新規定今天生效：指南裡關於過渡期（2027-02-28 以前）的寫法要改成現況，並重新核對內政部頁面",
+   "keys": ["whmChanges", "whmFaq", "sw417", "v417", "v462"]
+  },
+  {
+   "every": "06-05",
+   "text": "Fair Work 年度最低工資審查結果通常在 6 月初公布、7/1 生效：留意公告，7/1 起核對指南的最低工資與相關說明",
+   "keys": ["minWage", "junior"]
+  },
+  {
+   "every": "07-02",
+   "text": "新的財政年度（7/1）已開始：核對打工度假稅率、Schedule 15 預扣表、Super 比例、簽證申請費、最低工資是否已換成新年度",
+   "keys": ["whmRates", "sch15", "sg", "minWage", "v417", "v462"]
+  }
+ ]
+}
