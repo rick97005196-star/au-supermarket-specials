@@ -56,6 +56,34 @@ class SiteStatus(unittest.TestCase):
         site_status.record('coles', True, now=self.t0 + dt.timedelta(hours=8), path=self.path)
         self.assertEqual(site_status.failing_since('coles', 6, now=self.t0 + dt.timedelta(hours=9), path=self.path), '')
 
+    def test_closed_notice_page_is_an_outage_with_its_known_start(self):
+        # Woolworths from ~15 Dec 2026: "200 OK" notice page instead of data (shut since 8 Dec 2026)
+        reason = 'website closed (HTTP 200 notice page instead of data)'
+        self.assertEqual(site_status.reason_of(reason), 'unavailable')
+        now = dt.datetime(2026, 12, 16, 12, 0, tzinfo=UTC)
+        since = site_status.known_start('woolworths', reason, now=now)
+        self.assertEqual(since, '2026-12-08T07:39:00Z')
+        site_status.record('woolworths', False, f'unavailable ({reason})', now=now, path=self.path, since=since)
+        # shown at once (the outage started a week ago), with the real start date
+        self.assertEqual(site_status.outage('woolworths', now=now, path=self.path), '2026-12-08T07:39:00Z')
+        # later updates keep the same start
+        site_status.record('woolworths', False, f'unavailable ({reason})', now=now + dt.timedelta(hours=1),
+                           path=self.path, since=since)
+        self.assertEqual(site_status.load(self.path)['woolworths']['down_since'], '2026-12-08T07:39:00Z')
+
+    def test_known_start_only_for_that_kind_of_answer_and_until_it_expires(self):
+        now = dt.datetime(2026, 12, 16, tzinfo=UTC)
+        self.assertIsNone(site_status.known_start('woolworths', 'HTTP 403', now=now))
+        self.assertIsNone(site_status.known_start('coles', 'website closed (x)', now=now))
+        self.assertIsNone(site_status.known_start('woolworths', 'website closed (x)',
+                                                  now=dt.datetime(2027, 3, 2, tzinfo=UTC)))
+
+    def test_known_start_never_moves_a_start_later(self):
+        site_status.record('woolworths', False, 'unavailable (HTTP 503)', now=self.t0, path=self.path)
+        site_status.record('woolworths', False, 'unavailable (x)', now=self.t0 + dt.timedelta(hours=2),
+                           path=self.path, since='2026-12-09T00:00:00Z')
+        self.assertEqual(site_status.load(self.path)['woolworths']['down_since'], '2026-12-08T22:27:00Z')
+
     def test_reason_of(self):
         self.assertEqual(site_status.reason_of('HTTP 503'), 'unavailable')
         self.assertEqual(site_status.reason_of('unreachable'), 'unavailable')

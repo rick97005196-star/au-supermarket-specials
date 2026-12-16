@@ -296,6 +296,35 @@ def scrape_woolies_catalogue_items(base_list_url: str, initial_soup: BeautifulSo
 
     return products
 
+# The Woolworths website closed after its December 2026 cyber incident: since about 15 Dec 2026 every
+# address (the data API too) answers "200 OK" with one HTML page ("Woolworths stores are open and trading
+# for Christmas ... online services are temporarily shut down"), and Woolworths said on 16 Dec 2026 that
+# online services return only in 2027. The old reader took that for a normal answer: the website was
+# recorded as working, no notice was shown, and every update still sent ~38 requests to it.
+# Now an HTML page where data (JSON) should be = the website is closed: we stop asking it for the rest
+# of this update (like a 503), and site_status records an outage, so the site shows its notice.
+CLOSED_REASON = 'website closed (HTTP 200 notice page instead of data)'
+
+
+def closed_page(r):
+    """True when Woolworths answered a data request with an ordinary web page instead of data."""
+    if r is None or getattr(r, 'status_code', 0) != 200:
+        return False
+    ctype = str((getattr(r, 'headers', None) or {}).get('content-type', '') or '').lower()
+    if 'json' in ctype:
+        return False
+    try:
+        head = (r.text or '')[:2000].lstrip().lower()
+    except Exception:
+        return False
+    return head.startswith('<!doctype html') or head.startswith('<html') or 'text/html' in ctype
+
+
+def _mark_closed():
+    from scrapers import polite
+    polite.mark_blocked('woolworths', CLOSED_REASON)
+
+
 def scrape_woolies_online_half_price(max_pages: int = 100) -> List[Dict[str, Any]]:
     """Fetches ALL real in-store Half Price specials from Woolworths official API, strictly excluding online-only/marketplace."""
     import time
@@ -342,6 +371,10 @@ def scrape_woolies_online_half_price(max_pages: int = 100) -> List[Dict[str, Any
                 if r is None:
                     print('Woolies half-price list: website refused us - stopping (saved list is used)')
                     break
+                if closed_page(r):
+                    _mark_closed()
+                    print('Woolies half-price list: the website shows a "closed" notice page instead of data - stopping (saved list is used)')
+                    break
                 if r.status_code != 200 or not (r.json().get('Bundles') if r.status_code == 200 else None):
                     if page == 1:
                         print(f"Woolies half-price page unavailable (status {r.status_code}), using search instead")
@@ -359,6 +392,10 @@ def scrape_woolies_online_half_price(max_pages: int = 100) -> List[Dict[str, Any
                     break
             if r.status_code != 200:
                 print(f"Woolies API status {r.status_code} at page {page}, stopping.")
+                break
+            if closed_page(r):
+                _mark_closed()
+                print('Woolies search: the website shows a "closed" notice page instead of data - stopping (saved list is used)')
                 break
             data = r.json()
             bundles = (data.get('Bundles') if use_category else data.get('Products')) or []
@@ -635,6 +672,10 @@ def scrape_woolies_specials_group(slug, group_id, name, kind, max_pages=150):
         if r is None or r.status_code != 200:
             print(f"Woolies {name}: stopped at page {page} ({'refused' if r is None else r.status_code}) - saved list is used")
             break
+        if closed_page(r):
+            _mark_closed()
+            print(f"Woolies {name}: the website shows a 'closed' notice page instead of data - stopping (saved list is used)")
+            break
         try:
             data = r.json()
         except Exception:
@@ -817,7 +858,8 @@ def scrape_woolies_all_weeks(max_pages: int = 50) -> Dict[str, Dict[str, Any]]:
         asked, blocked = polite.summary()
         if 'woolworths' in blocked:
             kind = site_status.reason_of(blocked['woolworths'])
-            site_status.record('woolworths', False, f"{kind} ({blocked['woolworths']})")
+            site_status.record('woolworths', False, f"{kind} ({blocked['woolworths']})",
+                               since=site_status.known_start('woolworths', blocked['woolworths']))
         elif asked.get('woolworths'):
             site_status.record('woolworths', True)
     except Exception as e:
