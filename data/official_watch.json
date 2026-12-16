@@ -1,16 +1,18 @@
 {
- "_說明": "官方頁面變動監看（scripts/official_watch.py，每天一次）。pages＝指南、交通法規、商店對照引用的官方網址；mode watch＝比對內容（正文存在 data/official/），link＝只看連結還在不在。status：ok／unreadable（讀不到）／gone（不見了）。",
- "checked_at": "2026-12-16T13:29:19Z",
+ "_說明": "官方頁面變動監看（scripts/official_watch.py，每天一次）。pages＝指南、交通法規、商店對照引用的官方網址；mode watch＝比對內容（正文存在 data/official/），link＝只看連結還在不在。status：ok／unreadable（讀不到）／gone（不見了）。refused＝網站不讓自動程式讀（HTTP 403、robots.txt 或驗證頁；照規矩不繞過，只計數不寄信，以前讀得到、後來連續 3 天讀不到才通知）；thin＝網址還在但內容要瀏覽器執行程式才看得到，無法比對。",
+ "checked_at": "2026-12-16T13:54:02Z",
  "summary": {
   "pages": 113,
   "watch": 77,
   "link": 36,
-  "ok": 28,
-  "unreadable": 85,
+  "ok": 31,
+  "unreadable": 82,
+  "refused": 75,
+  "thin": 5,
   "gone": 0,
-  "changed_today": 0,
+  "changed_today": 1,
   "skipped": 0,
-  "last_change": null,
+  "last_change": "2026-12-16T13:54:02Z",
   "sources_ok": true
  },
  "reminded": [],
@@ -26,12 +28,12 @@
    "key": "abn",
    "missing": 0,
    "http": 200,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "fail_days": 0,
    "gone_days": 0,
    "status": "ok",
    "why": "",
-   "ok_at": "2026-12-16T13:29:19Z",
+   "ok_at": "2026-12-16T13:54:02Z",
    "moved_days": 0,
    "told": []
   },
@@ -45,12 +47,13 @@
    "key": "daspApp",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://immi.homeaffairs.gov.au/change-in-situation/passport-details": {
    "mode": "watch",
@@ -62,12 +65,13 @@
    "key": "passportChange",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://immi.homeaffairs.gov.au/help-support/meeting-our-requirements/health/adequate-health-insurance": {
    "mode": "watch",
@@ -79,12 +83,13 @@
    "key": "insurance",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://immi.homeaffairs.gov.au/help-support/meeting-our-requirements/health/arrange-your-health-examinations": {
    "mode": "watch",
@@ -96,12 +101,13 @@
    "key": "healthArrange",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://immi.homeaffairs.gov.au/help-support/meeting-our-requirements/health/what-health-examinations-you-need": {
    "mode": "watch",
@@ -113,12 +119,13 @@
    "key": "healthWhat",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://immi.homeaffairs.gov.au/help-support/who-can-help-with-your-application": {
    "mode": "watch",
@@ -130,12 +137,13 @@
    "key": "helpVisa",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://immi.homeaffairs.gov.au/visas/already-have-a-visa/check-visa-details-and-conditions/check-conditions-online": {
    "mode": "watch",
@@ -147,12 +155,13 @@
    "key": "vevo",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://immi.homeaffairs.gov.au/visas/cancelling-a-visa": {
    "mode": "watch",
@@ -164,12 +173,13 @@
    "key": "visaCancel",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/changes-to-whm-visa-application-rules-subclasses-417-462": {
    "mode": "watch",
@@ -181,12 +191,13 @@
    "key": "whmChanges",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/changes-to-whm-visa-application-rules-subclasses-417-462/faqs-applicants": {
    "mode": "watch",
@@ -198,12 +209,13 @@
    "key": "whmFaq",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-417/6-month-work-limitation": {
    "mode": "watch",
@@ -215,12 +227,13 @@
    "key": "sixMonth",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-417/first-working-holiday-417": {
    "mode": "watch",
@@ -232,12 +245,13 @@
    "key": "v417",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-417/specified-work": {
    "mode": "watch",
@@ -250,12 +264,13 @@
    "key": "sw417",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-462": {
    "mode": "watch",
@@ -267,12 +282,13 @@
    "key": "v462",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://minister.infrastructure.gov.au/c-king/media-release/digital-australia-travel-declaration-arrives-western-sydney-international-airport": {
    "mode": "link",
@@ -283,11 +299,11 @@
    ],
    "key": "atd",
    "missing": 0,
-   "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "http": 0,
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
-   "why": "HTTP 403",
-   "fail_days": 1,
+   "why": "這個網站今天沒有回應",
+   "fail_days": 2,
    "gone_days": 0,
    "told": []
   },
@@ -301,12 +317,12 @@
    "key": "mygov",
    "missing": 0,
    "http": 200,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "fail_days": 0,
    "gone_days": 0,
    "status": "ok",
    "why": "",
-   "ok_at": "2026-12-16T13:29:19Z",
+   "ok_at": "2026-12-16T13:54:02Z",
    "moved_days": 0,
    "told": []
   },
@@ -319,12 +335,13 @@
    ],
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://nt.gov.au/driving/rego/existing-nt-registration/rego-check": {
    "mode": "link",
@@ -335,12 +352,13 @@
    ],
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://online.immi.gov.au/lusc/login": {
    "mode": "link",
@@ -352,12 +370,13 @@
    "key": "immi",
    "missing": 0,
    "http": 0,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "robots.txt 不允許自動程式讀這頁",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://service.dca.moi.gov.tw/departure/": {
    "mode": "link",
@@ -369,10 +388,10 @@
    "key": "dca",
    "missing": 0,
    "http": 0,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "這個網站今天沒有回應",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
    "told": []
   },
@@ -385,17 +404,18 @@
    ],
    "key": "ptv",
    "missing": 0,
-   "http": 200,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "http": 403,
+   "checked_at": "2026-12-16T13:54:02Z",
    "title": "Tap and go with the flow - Transport Victoria",
-   "fail_days": 0,
+   "fail_days": 1,
    "gone_days": 0,
-   "status": "ok",
-   "why": "",
+   "status": "unreadable",
+   "why": "HTTP 403",
    "ok_at": "2026-12-16T13:29:19Z",
    "moved_days": 0,
    "told": [],
-   "hash": "938189000ed3ae30"
+   "hash": "938189000ed3ae30",
+   "refused": true
   },
   "https://www.abf.gov.au/entering-and-leaving-australia/can-you-bring-it-in/categories/food": {
    "mode": "watch",
@@ -407,12 +427,13 @@
    "key": "food",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.abf.gov.au/entering-and-leaving-australia/can-you-bring-it-in/categories/medicines-and-substances": {
    "mode": "watch",
@@ -424,12 +445,13 @@
    "key": "medsAbf",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.abf.gov.au/entering-and-leaving-australia/can-you-bring-it-in/declare-it": {
    "mode": "watch",
@@ -441,12 +463,13 @@
    "key": "declare",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.abf.gov.au/entering-and-leaving-australia/can-you-bring-it-in/list-of-items": {
    "mode": "watch",
@@ -458,12 +481,13 @@
    "key": "cash",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.abf.gov.au/entering-and-leaving-australia/crossing-the-border/at-the-border/incoming-passenger-card-(ipc)": {
    "mode": "watch",
@@ -475,12 +499,13 @@
    "key": "ipc",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.abf.gov.au/entering-and-leaving-australia/tourist-refund-scheme": {
    "mode": "watch",
@@ -492,12 +517,13 @@
    "key": "trs",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.abf.gov.au/entering-and-leaving-australia/tourist-refund-scheme/making-the-claim": {
    "mode": "watch",
@@ -509,12 +535,13 @@
    "key": "trsClaim",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.abf.gov.au/entering-and-leaving-australia/tourist-refund-scheme/use-our-trs-apps": {
    "mode": "watch",
@@ -526,12 +553,13 @@
    "key": "trsApp",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.abf.gov.au/entering-leaving-australia/files/ipc-sample-chinese-traditional.pdf": {
    "mode": "link",
@@ -543,12 +571,13 @@
    "key": "ipcZh",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.abf.gov.au/entering-leaving-australia/files/ipc-sample-english.pdf": {
    "mode": "link",
@@ -560,12 +589,13 @@
    "key": "ipcEn",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.abf.gov.au/entering-leaving-australia/files/ipc-sample-japanese.pdf": {
    "mode": "link",
@@ -577,12 +607,13 @@
    "key": "ipcJa",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.abf.gov.au/entering-leaving-australia/files/ipc-sample-korean.pdf": {
    "mode": "link",
@@ -594,12 +625,13 @@
    "key": "ipcKo",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.accc.gov.au/consumers/problem-with-a-product-or-service-you-bought/repair-replace-refund-cancel": {
    "mode": "watch",
@@ -610,12 +642,13 @@
    ],
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.accesscanberra.act.gov.au": {
    "mode": "link",
@@ -626,12 +659,13 @@
    ],
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.accesscanberra.act.gov.au/driving-transport-and-parking/registration/vehicle-registration-records": {
    "mode": "watch",
@@ -642,12 +676,13 @@
    ],
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.ato.gov.au/": {
    "mode": "link",
@@ -658,12 +693,13 @@
    ],
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/registering-for-gst": {
    "mode": "watch",
@@ -675,12 +711,13 @@
    "key": "gstReg",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/payg-withholding/payments-you-need-to-withhold-from/payments-under-a-voluntary-agreement": {
    "mode": "watch",
@@ -692,12 +729,13 @@
    "key": "contractor",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/business-activity-statements-bas/how-to-lodge-your-bas": {
    "mode": "watch",
@@ -709,12 +747,13 @@
    "key": "bas",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.ato.gov.au/businesses-and-organisations/starting-registering-or-closing-a-business/starting-your-own-business/registration-obligations-for-businesses/work-out-which-registrations-you-need/taxation-registrations/employer-registration-for-working-holiday-makers": {
    "mode": "watch",
@@ -726,12 +765,13 @@
    "key": "whmEmp",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.ato.gov.au/businesses-and-organisations/super-for-employers/work-out-if-you-have-to-pay-super": {
    "mode": "watch",
@@ -743,12 +783,13 @@
    "key": "sgElig",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.ato.gov.au/calculators-and-tools/income-tax-estimator": {
    "mode": "watch",
@@ -760,12 +801,13 @@
    "key": "estimator",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.ato.gov.au/individuals-and-families/coming-to-australia-or-going-overseas/coming-to-australia/returning-to-your-home-country": {
    "mode": "watch",
@@ -777,12 +819,13 @@
    "key": "home",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.ato.gov.au/individuals-and-families/coming-to-australia-or-going-overseas/coming-to-australia/taxation-of-australian-resident-whms-from-nda-countries": {
    "mode": "watch",
@@ -794,12 +837,13 @@
    "key": "nda",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.ato.gov.au/individuals-and-families/coming-to-australia-or-going-overseas/coming-to-australia/working-holiday-makers": {
    "mode": "watch",
@@ -811,12 +855,13 @@
    "key": "whm",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.ato.gov.au/individuals-and-families/coming-to-australia-or-going-overseas/your-tax-residency/foreign-and-temporary-residents": {
    "mode": "watch",
@@ -828,12 +873,13 @@
    "key": "medicare",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/income-you-must-declare/your-income-if-you-are-under-18-years-old": {
    "mode": "watch",
@@ -845,12 +891,13 @@
    "key": "minors",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.ato.gov.au/individuals-and-families/jobs-and-employment-types/working-as-an-employee/income-statements/access-your-income-statement": {
    "mode": "watch",
@@ -862,12 +909,13 @@
    "key": "incStmt",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.ato.gov.au/individuals-and-families/jobs-and-employment-types/working-as-an-employee/income-statements/income-statement-not-tax-ready": {
    "mode": "watch",
@@ -879,12 +927,13 @@
    "key": "notReady",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.ato.gov.au/individuals-and-families/jobs-and-employment-types/working-as-an-employee/receiving-cash-for-work-you-do": {
    "mode": "watch",
@@ -896,12 +945,13 @@
    "key": "cashAto",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.ato.gov.au/individuals-and-families/paying-the-ato/interest-and-penalties/penalties/penalties-for-making-false-or-misleading-statements": {
    "mode": "watch",
@@ -913,12 +963,13 @@
    "key": "penalty",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/temporary-residents-and-superannuation/departing-australia-superannuation-payment-dasp": {
    "mode": "watch",
@@ -930,12 +981,13 @@
    "key": "dasp",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/temporary-residents-and-superannuation/departing-australia-superannuation-payment-dasp/help-with-the-dasp-online-application-system": {
    "mode": "watch",
@@ -947,12 +999,13 @@
    "key": "daspHelp",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.ato.gov.au/individuals-and-families/tax-file-number/apply-for-a-tfn/foreign-passport-holders-permanent-migrants-and-temporary-visitors-tfn-application": {
    "mode": "watch",
@@ -964,12 +1017,13 @@
    "key": "tfn",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.ato.gov.au/individuals-and-families/your-tax-return/how-to-lodge-your-tax-return/lodge-your-tax-return-before-leaving-australia": {
    "mode": "watch",
@@ -981,12 +1035,13 @@
    "key": "early",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.ato.gov.au/individuals-and-families/your-tax-return/how-to-lodge-your-tax-return/lodge-your-tax-return-online-with-mytax": {
    "mode": "watch",
@@ -998,12 +1053,13 @@
    "key": "mytax",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.ato.gov.au/individuals-and-families/your-tax-return/how-to-lodge-your-tax-return/lodge-your-tax-return-with-a-registered-tax-agent": {
    "mode": "watch",
@@ -1015,12 +1071,13 @@
    "key": "agent",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/payments-from-super": {
    "mode": "watch",
@@ -1032,12 +1089,13 @@
    "key": "superRates",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee": {
    "mode": "watch",
@@ -1049,12 +1107,13 @@
    "key": "sg",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.ato.gov.au/tax-rates-and-codes/schedule-15-tax-table-for-working-holiday-makers": {
    "mode": "watch",
@@ -1066,12 +1125,13 @@
    "key": "sch15",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-foreign-residents": {
    "mode": "watch",
@@ -1083,12 +1143,13 @@
    "key": "foreignRates",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-working-holiday-makers": {
    "mode": "watch",
@@ -1100,12 +1161,13 @@
    "key": "whmRates",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.boca.gov.tw/": {
    "mode": "link",
@@ -1117,12 +1179,12 @@
    "key": "boca",
    "missing": 0,
    "http": 200,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "fail_days": 0,
    "gone_days": 0,
    "status": "ok",
    "why": "",
-   "ok_at": "2026-12-16T13:29:19Z",
+   "ok_at": "2026-12-16T13:54:02Z",
    "moved_days": 0,
    "told": []
   },
@@ -1136,16 +1198,18 @@
    "key": "waBond",
    "missing": 0,
    "http": 200,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "title": "Rental bonds - Consumer Protection - LGIRS",
    "fail_days": 0,
    "gone_days": 0,
    "status": "ok",
    "why": "",
-   "ok_at": "2026-12-16T13:29:19Z",
-   "moved_days": 1,
+   "ok_at": "2026-12-16T13:54:02Z",
+   "moved_days": 2,
    "moved_to": "https://www.consumerprotection.wa.gov.au//rental-bonds",
-   "told": [],
+   "told": [
+    "moved:https://www.consumerprotection.wa.gov.au//rental-bonds"
+   ],
    "hash": "146e47291753a768"
   },
   "https://www.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/bond/lodging-the-bond-with-the-rtba": {
@@ -1158,13 +1222,13 @@
    "key": "rtba",
    "missing": 0,
    "http": 200,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "title": "Lodging the bond with the RTBA - Consumer Affairs Victoria",
    "fail_days": 0,
    "gone_days": 0,
    "status": "ok",
    "why": "",
-   "ok_at": "2026-12-16T13:29:19Z",
+   "ok_at": "2026-12-16T13:54:02Z",
    "moved_days": 0,
    "told": [],
    "hash": "efb91f3f66c58edd"
@@ -1179,13 +1243,13 @@
    "key": "vicSublet",
    "missing": 0,
    "http": 200,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "title": "Sub-letting - Consumer Affairs Victoria",
    "fail_days": 0,
    "gone_days": 0,
    "status": "ok",
    "why": "",
-   "ok_at": "2026-12-16T13:29:19Z",
+   "ok_at": "2026-12-16T13:54:02Z",
    "moved_days": 0,
    "told": [],
    "hash": "170e6c38e75c1615"
@@ -1200,13 +1264,13 @@
    "key": "rcm",
    "missing": 0,
    "http": 200,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "title": "The Regulatory Compliance Mark (RCM) (General) – EESS",
    "fail_days": 0,
    "gone_days": 0,
    "status": "ok",
    "why": "",
-   "ok_at": "2026-12-16T13:29:19Z",
+   "ok_at": "2026-12-16T13:54:02Z",
    "moved_days": 0,
    "told": [],
    "hash": "5a282fec37499131"
@@ -1221,13 +1285,13 @@
    "key": "orr",
    "missing": 0,
    "http": 200,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "title": "トップページ｜在留届",
    "fail_days": 0,
    "gone_days": 0,
    "status": "ok",
    "why": "",
-   "ok_at": "2026-12-16T13:29:19Z",
+   "ok_at": "2026-12-16T13:54:02Z",
    "moved_days": 0,
    "told": [],
    "hash": "a46b39987d5ad497"
@@ -1240,13 +1304,14 @@
     "平台首頁"
    ],
    "missing": 0,
-   "http": 0,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "http": 403,
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
-   "why": "ReadTimeout",
-   "fail_days": 1,
+   "why": "HTTP 403",
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.fairwork.gov.au/pay-and-wages/minimum-wages": {
    "mode": "watch",
@@ -1258,12 +1323,13 @@
    "key": "minWage",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.fairwork.gov.au/pay-and-wages/minimum-wages/junior-pay-rates": {
    "mode": "watch",
@@ -1274,11 +1340,11 @@
    ],
    "key": "junior",
    "missing": 0,
-   "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "http": 0,
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
-   "why": "HTTP 403",
-   "fail_days": 1,
+   "why": "ReadTimeout",
+   "fail_days": 2,
    "gone_days": 0,
    "told": []
   },
@@ -1292,12 +1358,13 @@
    "key": "payTool",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.fairwork.gov.au/pay-and-wages/paying-wages/pay-slips": {
    "mode": "watch",
@@ -1309,12 +1376,13 @@
    "key": "payslip",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.fairwork.gov.au/tools-and-resources/fact-sheets/rights-and-obligations/visa-holders-and-migrant-workers-workplace-rights-and-entitlements": {
    "mode": "watch",
@@ -1325,13 +1393,14 @@
    ],
    "key": "fairwork",
    "missing": 0,
-   "http": 0,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "http": 403,
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
-   "why": "ReadTimeout",
-   "fail_days": 1,
+   "why": "HTTP 403",
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.mma.go.kr/contents.do?mc=usr0000186": {
    "mode": "link",
@@ -1343,12 +1412,12 @@
    "key": "mma",
    "missing": 0,
    "http": 200,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "fail_days": 0,
    "gone_days": 0,
    "status": "ok",
    "why": "",
-   "ok_at": "2026-12-16T13:29:19Z",
+   "ok_at": "2026-12-16T13:54:02Z",
    "moved_days": 0,
    "told": []
   },
@@ -1362,10 +1431,10 @@
    "key": "mvdis",
    "missing": 0,
    "http": 0,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "這個網站今天沒有回應",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
    "told": []
   },
@@ -1379,12 +1448,12 @@
    "key": "nhiRefund",
    "missing": 0,
    "http": 200,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "fail_days": 0,
    "gone_days": 0,
    "status": "ok",
    "why": "",
-   "ok_at": "2026-12-16T13:29:19Z",
+   "ok_at": "2026-12-16T13:54:02Z",
    "moved_days": 0,
    "told": []
   },
@@ -1398,12 +1467,12 @@
    "key": "nhi",
    "missing": 0,
    "http": 200,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "fail_days": 0,
    "gone_days": 0,
    "status": "ok",
    "why": "",
-   "ok_at": "2026-12-16T13:29:19Z",
+   "ok_at": "2026-12-16T13:54:02Z",
    "moved_days": 0,
    "told": []
   },
@@ -1417,13 +1486,13 @@
    "key": "npaIdp",
    "missing": 0,
    "http": 200,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "title": "日本在住で日本の運転免許証をお持ちの方｜警察庁Webサイト",
    "fail_days": 0,
    "gone_days": 0,
    "status": "ok",
    "why": "",
-   "ok_at": "2026-12-16T13:29:19Z",
+   "ok_at": "2026-12-16T13:54:02Z",
    "moved_days": 0,
    "told": [],
    "hash": "4b4c609b7141e6ab"
@@ -1437,12 +1506,12 @@
    ],
    "missing": 0,
    "http": 200,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "fail_days": 0,
    "gone_days": 0,
    "status": "ok",
    "why": "",
-   "ok_at": "2026-12-16T13:29:19Z",
+   "ok_at": "2026-12-16T13:54:02Z",
    "moved_days": 0,
    "told": []
   },
@@ -1456,13 +1525,16 @@
    "key": "nswDrive",
    "missing": 0,
    "http": 200,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "title": "Driving with an overseas or interstate licence in NSW | NSW Government",
-   "status": "unreadable",
-   "why": "讀到的內容太少（可能要瀏覽器執行程式才看得到）",
-   "fail_days": 1,
+   "status": "ok",
+   "why": "",
+   "fail_days": 0,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "ok_at": "2026-12-16T13:54:02Z",
+   "thin": true,
+   "moved_days": 0
   },
   "https://www.nsw.gov.au/housing-and-construction/renting-a-place-to-live/residential-rental-bonds/rental-bonds-online-for-tenants": {
    "mode": "watch",
@@ -1474,13 +1546,16 @@
    "key": "nswBond",
    "missing": 0,
    "http": 200,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "title": "Rental Bonds Online for tenants | NSW Government",
-   "status": "unreadable",
-   "why": "讀到的內容太少（可能要瀏覽器執行程式才看得到）",
-   "fail_days": 1,
+   "status": "ok",
+   "why": "",
+   "fail_days": 0,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "ok_at": "2026-12-16T13:54:02Z",
+   "thin": true,
+   "moved_days": 0
   },
   "https://www.nsw.gov.au/housing-and-construction/rules/residential-tenancy-agreements": {
    "mode": "watch",
@@ -1492,13 +1567,16 @@
    "key": "nswAgree",
    "missing": 0,
    "http": 200,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "title": "Residential tenancy agreements | NSW Government",
-   "status": "unreadable",
-   "why": "讀到的內容太少（可能要瀏覽器執行程式才看得到）",
-   "fail_days": 1,
+   "status": "ok",
+   "why": "",
+   "fail_days": 0,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "ok_at": "2026-12-16T13:54:02Z",
+   "thin": true,
+   "moved_days": 0
   },
   "https://www.nsw.gov.au/housing-and-construction/rules/sharing-a-residential-rental-property": {
    "mode": "watch",
@@ -1510,13 +1588,16 @@
    "key": "nswShare",
    "missing": 0,
    "http": 200,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "title": "Sharing a residential rental property | NSW Government",
-   "status": "unreadable",
-   "why": "讀到的內容太少（可能要瀏覽器執行程式才看得到）",
-   "fail_days": 1,
+   "status": "ok",
+   "why": "",
+   "fail_days": 0,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "ok_at": "2026-12-16T13:54:02Z",
+   "thin": true,
+   "moved_days": 0
   },
   "https://www.ntc.gov.au": {
    "mode": "link",
@@ -1527,12 +1608,13 @@
    ],
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.odc.gov.au/travellers/travelling-or-australia-medicines-and-medical-devices": {
    "mode": "watch",
@@ -1543,11 +1625,11 @@
    ],
    "key": "odc",
    "missing": 0,
-   "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "http": 0,
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
-   "why": "HTTP 403",
-   "fail_days": 1,
+   "why": "這個網站今天沒有回應",
+   "fail_days": 2,
    "gone_days": 0,
    "told": []
   },
@@ -1560,12 +1642,13 @@
    ],
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.qld.gov.au/transport/licensing/driver-licensing/overseas/driving": {
    "mode": "watch",
@@ -1577,13 +1660,13 @@
    "key": "qldDrive",
    "missing": 0,
    "http": 200,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "title": "Driving in Queensland on an interstate or overseas licence - qld.gov.au",
    "fail_days": 0,
    "gone_days": 0,
    "status": "ok",
    "why": "",
-   "ok_at": "2026-12-16T13:29:19Z",
+   "ok_at": "2026-12-16T13:54:02Z",
    "moved_days": 0,
    "told": [],
    "hash": "edf0e1a5fdd8c2c7"
@@ -1598,13 +1681,16 @@
    "key": "risOut",
    "missing": 0,
    "http": 200,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "title": "中華民國 內政部戶政司 全球資訊網 - 線上申辦出境遷出登記",
-   "status": "unreadable",
-   "why": "讀到的內容太少（可能要瀏覽器執行程式才看得到）",
-   "fail_days": 1,
+   "status": "ok",
+   "why": "",
+   "fail_days": 0,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "ok_at": "2026-12-16T13:54:02Z",
+   "thin": true,
+   "moved_days": 0
   },
   "https://www.rta.qld.gov.au/before-renting/types-of-tenancy-agreements/boarderslodgers": {
    "mode": "watch",
@@ -1616,13 +1702,13 @@
    "key": "rtaBoarder",
    "missing": 0,
    "http": 200,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "title": "Boarders and lodgers | Residential Tenancies Authority",
    "fail_days": 0,
    "gone_days": 0,
    "status": "ok",
    "why": "",
-   "ok_at": "2026-12-16T13:29:19Z",
+   "ok_at": "2026-12-16T13:54:02Z",
    "moved_days": 0,
    "told": [],
    "hash": "b6d45b19c8283e70"
@@ -1637,13 +1723,13 @@
    "key": "rtaOwner",
    "missing": 0,
    "http": 200,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "title": "Owner-occupiers renting out rooms | Residential Tenancies Authority",
    "fail_days": 0,
    "gone_days": 0,
    "status": "ok",
    "why": "",
-   "ok_at": "2026-12-16T13:29:19Z",
+   "ok_at": "2026-12-16T13:54:02Z",
    "moved_days": 0,
    "told": [],
    "hash": "770f45a8b01dfc06"
@@ -1658,13 +1744,13 @@
    "key": "rta",
    "missing": 0,
    "http": 200,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "title": "Rental bond | Residential Tenancies Authority",
    "fail_days": 0,
    "gone_days": 0,
    "status": "ok",
    "why": "",
-   "ok_at": "2026-12-16T13:29:19Z",
+   "ok_at": "2026-12-16T13:54:02Z",
    "moved_days": 0,
    "told": [],
    "hash": "6f16a1f0714db540"
@@ -1678,16 +1764,17 @@
    ],
    "missing": 0,
    "http": 200,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "title": "SA.GOV.AU - Driving and transport",
    "fail_days": 0,
    "gone_days": 0,
    "status": "ok",
    "why": "",
-   "ok_at": "2026-12-16T13:29:19Z",
+   "ok_at": "2026-12-16T13:54:02Z",
    "moved_days": 0,
    "told": [],
-   "hash": "1784139c433560f8"
+   "hash": "4ed56d3510e5299f",
+   "changed_at": "2026-12-16T13:54:02Z"
   },
   "https://www.sa.gov.au/topics/driving-and-transport/registration/vehicle-registration/check-registration-expiry": {
    "mode": "link",
@@ -1698,12 +1785,12 @@
    ],
    "missing": 0,
    "http": 200,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "fail_days": 0,
    "gone_days": 0,
    "status": "ok",
    "why": "",
-   "ok_at": "2026-12-16T13:29:19Z",
+   "ok_at": "2026-12-16T13:54:02Z",
    "moved_days": 0,
    "told": []
   },
@@ -1717,13 +1804,13 @@
    "key": "saBond",
    "missing": 0,
    "http": 200,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "title": "SA.GOV.AU - Rent and bond payments",
    "fail_days": 0,
    "gone_days": 0,
    "status": "ok",
    "why": "",
-   "ok_at": "2026-12-16T13:29:19Z",
+   "ok_at": "2026-12-16T13:54:02Z",
    "moved_days": 0,
    "told": [],
    "hash": "b67869b448eeb136"
@@ -1738,12 +1825,13 @@
    "key": "scam",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.service.nsw.gov.au/transaction/check-a-vehicle-registration": {
    "mode": "link",
@@ -1754,12 +1842,12 @@
    ],
    "missing": 0,
    "http": 200,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "fail_days": 0,
    "gone_days": 0,
    "status": "ok",
    "why": "",
-   "ok_at": "2026-12-16T13:29:19Z",
+   "ok_at": "2026-12-16T13:54:02Z",
    "moved_days": 0,
    "told": []
   },
@@ -1772,12 +1860,12 @@
    ],
    "missing": 0,
    "http": 200,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "fail_days": 0,
    "gone_days": 0,
    "status": "ok",
    "why": "",
-   "ok_at": "2026-12-16T13:29:19Z",
+   "ok_at": "2026-12-16T13:54:02Z",
    "moved_days": 0,
    "told": []
   },
@@ -1791,12 +1879,13 @@
    "key": "rhca",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.tga.gov.au/resources/consumer-information-and-resources/travelling-medicines-and-medical-devices/entering-australia": {
    "mode": "watch",
@@ -1808,12 +1897,13 @@
    "key": "meds",
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.thb.gov.tw/News_Download.aspx?n=561&sms=12823": {
    "mode": "link",
@@ -1825,12 +1915,12 @@
    "key": "thbIdp",
    "missing": 0,
    "http": 200,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "fail_days": 0,
    "gone_days": 0,
    "status": "ok",
    "why": "",
-   "ok_at": "2026-12-16T13:29:19Z",
+   "ok_at": "2026-12-16T13:54:02Z",
    "moved_days": 0,
    "told": []
   },
@@ -1843,12 +1933,13 @@
    ],
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.tpb.gov.au/": {
    "mode": "link",
@@ -1859,11 +1950,11 @@
    ],
    "key": "tpb",
    "missing": 0,
-   "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "http": 0,
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
-   "why": "HTTP 403",
-   "fail_days": 1,
+   "why": "ReadTimeout",
+   "fail_days": 2,
    "gone_days": 0,
    "told": []
   },
@@ -1876,11 +1967,11 @@
    ],
    "key": "tpbReg",
    "missing": 0,
-   "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "http": 0,
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
-   "why": "HTTP 403",
-   "fail_days": 1,
+   "why": "ReadTimeout",
+   "fail_days": 2,
    "gone_days": 0,
    "told": []
   },
@@ -1894,12 +1985,12 @@
    "key": "transperth",
    "missing": 0,
    "http": 200,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "fail_days": 0,
    "gone_days": 0,
    "status": "ok",
    "why": "",
-   "ok_at": "2026-12-16T13:29:19Z",
+   "ok_at": "2026-12-16T13:54:02Z",
    "moved_days": 0,
    "told": []
   },
@@ -1912,12 +2003,13 @@
    ],
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.transport.tas.gov.au/rego-status/search": {
    "mode": "link",
@@ -1928,12 +2020,13 @@
    ],
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.transport.wa.gov.au": {
    "mode": "link",
@@ -1944,12 +2037,12 @@
    ],
    "missing": 0,
    "http": 200,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "fail_days": 0,
    "gone_days": 0,
    "status": "ok",
    "why": "",
-   "ok_at": "2026-12-16T13:29:19Z",
+   "ok_at": "2026-12-16T13:54:02Z",
    "moved_days": 0,
    "told": []
   },
@@ -1962,15 +2055,17 @@
    ],
    "missing": 0,
    "http": 200,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "fail_days": 0,
    "gone_days": 0,
    "status": "ok",
    "why": "",
-   "ok_at": "2026-12-16T13:29:19Z",
-   "moved_days": 1,
+   "ok_at": "2026-12-16T13:54:02Z",
+   "moved_days": 2,
    "moved_to": "https://online.transport.wa.gov.au/webExternal/registration/?0",
-   "told": []
+   "told": [
+    "moved:https://online.transport.wa.gov.au/webExternal/registration/?0"
+   ]
   },
   "https://www.vicroads.vic.gov.au": {
    "mode": "link",
@@ -1980,15 +2075,16 @@
     "交通法規"
    ],
    "missing": 0,
-   "http": 200,
-   "checked_at": "2026-12-16T13:29:19Z",
-   "fail_days": 0,
+   "http": 403,
+   "checked_at": "2026-12-16T13:54:02Z",
+   "fail_days": 1,
    "gone_days": 0,
-   "status": "ok",
-   "why": "",
+   "status": "unreadable",
+   "why": "HTTP 403",
    "ok_at": "2026-12-16T13:29:19Z",
    "moved_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   },
   "https://www.vicroads.vic.gov.au/registration/buy-sell-or-transfer-a-vehicle/check-vehicle-registration/vehicle-registration-enquiry": {
    "mode": "link",
@@ -1999,12 +2095,13 @@
    ],
    "missing": 0,
    "http": 403,
-   "checked_at": "2026-12-16T13:29:19Z",
+   "checked_at": "2026-12-16T13:54:02Z",
    "status": "unreadable",
    "why": "HTTP 403",
-   "fail_days": 1,
+   "fail_days": 2,
    "gone_days": 0,
-   "told": []
+   "told": [],
+   "refused": true
   }
  }
 }
