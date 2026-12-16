@@ -17,9 +17,9 @@ const SITE = 'au-supermarket-specials.pages.dev';
 // 全站共用一個意見箱（2026-12-13 整合）：主網站的意見表單、各網站左下角「意見回饋」按鈕（feedback-widget.js）、
 // 打工度假指南 Q&A 提問都送到這裡，站長在 /admin.html 一起看。訊息開頭加【意見回饋｜網站名】分辨來源。
 const PARTNERS = ['au-working-holiday.pages.dev', 'workingholiday-qld.pages.dev', 'au-pharmacy-specials.pages.dev',
-    'au-deals-map.pages.dev', 'au-road-guide.pages.dev', 'au-birthday-deals.pages.dev', 'au-store-guide.pages.dev'];
+    'au-deals-map.pages.dev', 'au-road-guide.pages.dev', 'au-birthday-deals.pages.dev'];
 const SITE_NAMES = { hub: '平台主網站', qld: '全澳打工職缺', postcode: '集簽郵遞區號查詢', pharmacy: 'Chemist Warehouse 特價',
-    deals: '活動優惠地圖', road: '交通法規', birthday: '生日優惠', stores: '商店對照', sim: '預付卡比較', policy: '打工度假指南' };
+    deals: '活動優惠地圖', road: '交通法規', birthday: '生日優惠', sim: '預付卡比較', policy: '打工度假指南' };
 
 const json = (obj, status = 200, headers = {}) => new Response(JSON.stringify(obj), {
     status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...headers }

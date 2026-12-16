@@ -330,7 +330,7 @@
                     <a class="btn primary" id="oOn">這台裝置一鍵開啟（全部網站）</a>
                     <a class="btn" id="oOff">關閉站長模式</a>
                 </div>
-                <p class="note">清除瀏覽資料、換瀏覽器或用無痕模式後要再按一次。主網站的預付卡比較、打工度假指南、商店對照也一起包含在內。</p>
+                <p class="note">清除瀏覽資料、換瀏覽器或用無痕模式後要再按一次。主網站的預付卡比較、打工度假指南也一起包含在內。</p>
                 <details>
                     <summary>個別網站連結（只想設定某一個網站時用）</summary>
                     <div class="olinks" id="oLinks"></div>
@@ -801,7 +801,7 @@
     // 2026-12-14 站長模式（自己的瀏覽不計入流量）：連結依序經過各網站設定 ozwh-owner（做法在主網站 platform.js）
     (function ownerMode() {
         const ADMIN = location.origin + location.pathname;
-        const HOSTS = [['au-working-holiday.pages.dev', '主網站（含預付卡、指南、商店對照）'], ['workingholiday-qld.pages.dev', '打工度假職缺（含集簽郵遞區號）'], ['au-supermarket-specials.pages.dev', '超市特價資訊'], ['au-pharmacy-specials.pages.dev', 'Chemist Warehouse 特價'], ['au-deals-map.pages.dev', '活動與優惠地圖'], ['au-birthday-deals.pages.dev', '生日優惠指南'], ['au-road-guide.pages.dev', '道路交通規則指南']];
+        const HOSTS = [['au-working-holiday.pages.dev', '主網站（含預付卡、指南）'], ['workingholiday-qld.pages.dev', '打工度假職缺（含集簽郵遞區號）'], ['au-supermarket-specials.pages.dev', '超市特價資訊'], ['au-pharmacy-specials.pages.dev', 'Chemist Warehouse 特價'], ['au-deals-map.pages.dev', '活動與優惠地圖'], ['au-birthday-deals.pages.dev', '生日優惠指南'], ['au-road-guide.pages.dev', '道路交通規則指南']];
         const link = v => { const u = new URL('https://' + HOSTS[0][0] + '/'); u.searchParams.set('owner', v); u.searchParams.set('chain', HOSTS.slice(1).map(h => h[0]).join(',')); u.searchParams.set('back', ADMIN); return u.href; };
         document.getElementById('oOn').href = link('1');
         document.getElementById('oOff').href = link('0');
