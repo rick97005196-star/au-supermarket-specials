@@ -1,9 +1,11 @@
 {
  "_說明": "全站資料健康檢查（scripts/site_health.py，每 3 小時）。problems＝連續兩次檢查都看到、已通知的問題；pending＝這次看到的問題代號（下次還在才通知）；info＝已知、網站上已有說明的狀況。狀態有變才存檔，沒變每天存一次。",
- "checked_at": "2026-12-16T12:57:56Z",
- "saved_at": "2026-12-16T12:57:56Z",
+ "checked_at": "2026-12-16T13:29:19Z",
+ "saved_at": "2026-12-16T13:29:19Z",
  "problems": [],
- "pending": [],
+ "pending": [
+  "official:none"
+ ],
  "info": [
   "Woolworths 官網停擺中（2026-12-08 起），超市網站只能列型錄特價，網站上已有說明",
   "Coles 官網拒絕本站讀取中（2026-12-09 起），超市網站只能列型錄特價，網站上已有說明",
@@ -14,7 +16,7 @@
   {
    "name": "超市特價",
    "ok": true,
-   "detail": "ALDI 135、Coles 225、Woolworths 171 件；資料 0 小時前有變動；上次更新 0 小時前跑完"
+   "detail": "ALDI 135、Coles 225、Woolworths 171 件；資料變動：不到 1 小時前；自動更新跑完：不到 1 小時前"
   },
   {
    "name": "Chemist Warehouse",
@@ -40,6 +42,11 @@
    "name": "預付卡比較",
    "ok": true,
    "detail": "6 家，沒更新：Optus"
+  },
+  {
+   "name": "官方頁面監看",
+   "ok": false,
+   "detail": "還沒有結果"
   },
   {
    "name": "平台首頁",
