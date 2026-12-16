@@ -1,0 +1,84 @@
+name: 全站資料健康檢查
+
+# 2026-12-16：每 3 小時打開平台每個網站正在用的資料檔（超市、Chemist Warehouse、生日優惠、找優惠地圖、
+# 全澳打工職缺、預付卡比較）和主要頁面，檢查資料有沒有停止更新、件數有沒有突然變少、網站打不打得開
+# （scripts/site_health.py）。同一個問題連續兩次檢查都看到，才開 GitHub Issue「全站資料健康警報」
+# （GitHub 會寄信）；全部恢復自動關閉。結果在每次執行頁的摘要和 data/health.json。
+# 準時的 Cloudflare 定時器（cloudflare/update-timer，EXTRA）在布里斯本 1、4、7、10、13、16、19、22 點 27 分啟動；
+# GitHub 自己的排程只當備援（常晚好幾個小時或漏跑），定時器剛跑過就略過。
+on:
+  schedule:
+    - cron: '27 */3 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/site_health.py'
+      - '.github/workflows/site_health.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-health
+  cancel-in-progress: false
+
+jobs:
+  # GitHub's own schedule is only a backup (it often starts hours late, 9-16 Dec 2026). When the Cloudflare
+  # timer started this workflow in the last 170 minutes, the late scheduled run is skipped.
+  gate:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      actions: read
+    outputs:
+      skip: ${{ steps.g.outputs.skip }}
+    steps:
+      - id: g
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MINUTES: '170'
+        run: |
+          since=$(date -u -d "-${MINUTES} minutes" +%Y-%m-%dT%H:%M:%SZ)
+          wf=$(basename "${GITHUB_WORKFLOW_REF%%@*}")
+          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$wf/runs?event=workflow_dispatch&created=%3E%3D$since&per_page=1" --jq '.total_count' || echo 0)
+          if [ "${n:-0}" -gt 0 ] 2>/dev/null; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::準時定時器在 ${MINUTES} 分鐘內已經跑過這個工作，這次晚到的 GitHub 備援排程略過"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  check:
+    needs: gate
+    if: ${{ !cancelled() && needs.gate.outputs.skip != 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write     # data/health.json
+      issues: write       # the alert issue
+      actions: read       # when the supermarket update last ran
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: 檢查各網站資料
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/site_health.py
+      - name: 存檢查結果（狀態有變才存，沒變每天存一次）
+        run: |
+          git diff --quiet -- data/health.json && git ls-files --error-unmatch data/health.json >/dev/null 2>&1 && exit 0
+          [ -f data/health.json ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/health.json
+          git commit -m "全站資料健康檢查結果 [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin main && git push origin main && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
+          echo "::warning::檢查結果這次沒存到（下次檢查會再存）"
