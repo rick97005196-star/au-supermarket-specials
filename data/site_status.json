@@ -1,13 +1,16 @@
 {
  "coles": {
   "alerted": true,
-  "checked": "2026-12-16T12:27:52Z",
+  "checked": "2026-12-16T12:33:59Z",
   "down_since": "2026-12-09T03:09:31Z",
   "ok": false,
   "reason": "refused (HTTP 403)"
  },
  "woolworths": {
-  "checked": "2026-12-16T12:30:16Z",
-  "ok": true
+  "alerted": true,
+  "checked": "2026-12-16T12:34:23Z",
+  "down_since": "2026-12-08T07:39:00Z",
+  "ok": false,
+  "reason": "unavailable (website closed (HTTP 200 notice page instead of data))"
  }
 }
