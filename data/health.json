@@ -1,0 +1,81 @@
+{
+ "_說明": "全站資料健康檢查（scripts/site_health.py，每 3 小時）。problems＝連續兩次檢查都看到、已通知的問題；pending＝這次看到的問題代號（下次還在才通知）；info＝已知、網站上已有說明的狀況。狀態有變才存檔，沒變每天存一次。",
+ "checked_at": "2026-12-16T12:46:59Z",
+ "saved_at": "2026-12-16T12:46:59Z",
+ "problems": [],
+ "pending": [
+  "sim:stale:optus"
+ ],
+ "info": [
+  "Woolworths 官網停擺中（2026-12-08 起），超市網站只能列型錄特價，網站上已有說明",
+  "Coles 官網拒絕本站讀取中（2026-12-09 起），超市網站只能列型錄特價，網站上已有說明",
+  "超市網站暫停服務中（2026-12-16 起；件數恢復正常會自動重新開放）"
+ ],
+ "sites": [
+  {
+   "name": "超市特價",
+   "ok": true,
+   "detail": "ALDI 135、Coles 225、Woolworths 171 件；資料 0 小時前有變動；上次更新 0 小時前跑完"
+  },
+  {
+   "name": "Chemist Warehouse",
+   "ok": true,
+   "detail": "型錄特價 409 件（上期 0）、全部商品 26,083 件"
+  },
+  {
+   "name": "生日優惠",
+   "ok": true,
+   "detail": "116 筆"
+  },
+  {
+   "name": "找優惠地圖",
+   "ok": true,
+   "detail": "229 筆；資料日期 2026-12-16"
+  },
+  {
+   "name": "全澳打工職缺",
+   "ok": true,
+   "detail": "職缺 15 筆（2026-12-16）、Threads 貼文 130 則"
+  },
+  {
+   "name": "預付卡比較",
+   "ok": false,
+   "detail": "6 家，沒更新：Optus"
+  },
+  {
+   "name": "平台首頁",
+   "ok": true,
+   "detail": "正常"
+  },
+  {
+   "name": "打工度假指南",
+   "ok": true,
+   "detail": "正常"
+  },
+  {
+   "name": "交通法規",
+   "ok": true,
+   "detail": "正常"
+  },
+  {
+   "name": "生日優惠首頁",
+   "ok": true,
+   "detail": "正常"
+  },
+  {
+   "name": "找優惠首頁",
+   "ok": true,
+   "detail": "正常"
+  },
+  {
+   "name": "職缺首頁",
+   "ok": true,
+   "detail": "正常"
+  },
+  {
+   "name": "Chemist Warehouse 首頁",
+   "ok": true,
+   "detail": "正常"
+  }
+ ]
+}
