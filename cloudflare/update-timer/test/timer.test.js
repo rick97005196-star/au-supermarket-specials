@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { shouldRun, tick, brisbaneTime, REPO, WORKFLOW, catchUpSlot, CATCH_UP_URL } from '../src/timer.js';
+import { shouldRun, tick, brisbaneTime, REPO, WORKFLOW, catchUpSlot, CATCH_UP_URL, EXTRA, extraDue, tickExtra } from '../src/timer.js';
 
 const MIN = 60 * 1000;
 // Brisbane time -> UTC milliseconds
@@ -216,3 +216,65 @@ test('catch-up slots', () => {
   assert.equal(catchUpSlot(THU_0947, 'hourly'), true);
   assert.equal(catchUpSlot(THU_0947, ''), false);
 });
+
+// ---- the other scheduled jobs (EXTRA) ----
+test('the other jobs over a whole week: right times, all on minutes the timer fires', () => {
+  const runs = {};
+  for (let t = bne(2026, 12, 14, 0, 0); t < bne(2026, 12, 21, 0, 0); t += MIN) {
+    for (const x of extraDue(t)) {
+      assert.ok([1, 7, 17, 27, 37, 47, 57].includes(new Date(t).getUTCMinutes()), `${x.workflow} at a timer minute`);
+      (runs[x.workflow] = runs[x.workflow] || []).push(new Date(t + 10 * 3600 * 1000).toISOString().slice(0, 16));
+    }
+  }
+  assert.equal(runs['spot_check.yml'].length, 7);
+  assert.ok(runs['spot_check.yml'].every((x) => x.endsWith('T09:47')));
+  assert.equal(runs['chemist_watch.yml'].length, 7 * 12);
+  assert.equal(runs['chemist_site.yml'].length, 14);
+  assert.deepEqual(runs['regular_prices.yml'], [
+    '2026-12-17T13:37', '2026-12-17T19:37', '2026-12-18T13:37', '2026-12-18T19:37',
+    '2026-12-19T13:37', '2026-12-20T13:37',
+  ]);
+  for (const x of EXTRA) assert.notEqual(x.workflow, WORKFLOW, 'the specials update keeps its own plan');
+});
+
+test('every EXTRA workflow exists and can be started by hand (workflow_dispatch) with a backup gate', () => {
+  for (const x of EXTRA) {
+    const yml = readFileSync(new URL(`../../../.github/workflows/${x.workflow}`, import.meta.url), 'utf8');
+    assert.match(yml, /workflow_dispatch:/, `${x.workflow} accepts a start from the timer`);
+    assert.match(yml, /^\s+gate:/m, `${x.workflow} skips its late GitHub schedule when the timer already ran it`);
+  }
+});
+
+const SPOT = bne(2026, 12, 16, 9, 47);
+test('EXTRA: starts a due job on main', quiet(async () => {
+  const g = fakeGitHub([{ status: 200, body: { workflow_runs: [{ status: 'completed' }] } }, { status: 204 }]);
+  assert.deepEqual(await tickExtra(SPOT, env, g.fetchImpl), { 'spot_check.yml': 'started' });
+  assert.equal(g.calls[1].url, `https://api.github.com/repos/${REPO}/actions/workflows/spot_check.yml/dispatches`);
+  assert.deepEqual(JSON.parse(g.calls[1].init.body), { ref: 'main' });
+}));
+
+test('EXTRA: nothing due, GitHub not contacted', quiet(async () => {
+  const g = fakeGitHub([]);
+  assert.deepEqual(await tickExtra(bne(2026, 12, 16, 9, 17), env, g.fetchImpl), {});
+  assert.equal(g.calls.length, 0);
+}));
+
+test('EXTRA: already waiting is not added twice; no key starts nothing', quiet(async () => {
+  let g = fakeGitHub([{ status: 200, body: { workflow_runs: [{ status: 'queued', created_at: new Date(SPOT - 2 * MIN).toISOString() }] } }]);
+  assert.deepEqual(await tickExtra(SPOT, env, g.fetchImpl), { 'spot_check.yml': 'already queued' });
+  g = fakeGitHub([]);
+  assert.deepEqual(await tickExtra(SPOT, {}, g.fetchImpl), { 'spot_check.yml': 'no key' });
+  assert.equal(g.calls.length, 0);
+}));
+
+test('EXTRA: one job failing still tries the others, then reports the failure', quiet(async () => {
+  const t = bne(2026, 12, 17, 19, 37);                // Thu 19:37: chemist_site and regular_prices both due
+  assert.deepEqual(extraDue(t).map((x) => x.workflow), ['chemist_site.yml', 'regular_prices.yml']);
+  const g = fakeGitHub([
+    new Error('timeout'),                               // chemist_site queue check
+    { status: 200, body: { workflow_runs: [] } }, { status: 204 },   // regular_prices
+  ]);
+  await assert.rejects(tickExtra(t, env, g.fetchImpl), /chemist_site.yml: timeout/);
+  assert.equal(g.calls.length, 3);
+}));
+
