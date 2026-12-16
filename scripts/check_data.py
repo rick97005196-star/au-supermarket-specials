@@ -234,7 +234,25 @@ def pre():
     refill_window = (bne.weekday() == 2 and bne.hour < 12) or (bne.weekday() == 1 and bne.hour >= 23)
     coles_now = now_c.get(('Coles', 'current'), 0)
     if not refill_window and 0 < coles_now < 800:
-        problems.append(f"Coles 本週只有 {coles_now} 件（正常約 1,300 件），Coles 官網半價清單可能被擋或沒有更新")
+        low = f"Coles 本週只有 {coles_now} 件（正常約 1,300 件），Coles 官網半價清單可能被擋或沒有更新"
+        # Coles has refused the GitHub servers for days (HTTP 403 since 9 Dec 2026): that alert failed every
+        # update (~50 emails a day) although nothing can be done but wait. While the same refusal lasts
+        # (>= 6 hours), email once; the first normal answer from Coles resets it.
+        try:
+            sys.path.insert(0, ROOT)
+            from scrapers import site_status
+            once = site_status.alert_once('coles', 6)
+        except Exception as e:
+            print(f"[WARN] Coles refusal check skipped: {e}")
+            once = ''
+        if once == 'send':
+            since = (site_status.load().get('coles') or {}).get('down_since', '')
+            problems.append(f"{low}；Coles 官網從 {since}（UTC）起拒絕讀取，只能等它放行，網站已自動顯示說明"
+                            f"（這封在同一次拒絕期間只寄一次，Coles 恢復後會自動補上）")
+        elif once == 'quiet':
+            print(f"::notice::{low}（Coles 官網仍拒絕讀取，已寄過通知，這次不再寄信）")
+        else:
+            problems.append(low)
 
     # A supermarket website that has been down for a while (scrapers/site_status.py): the site shows a notice
     # by itself; the owner is told ONCE per outage (not on every update while it lasts). Never blocks.

@@ -90,3 +90,25 @@ def failing_since(site, hours, now=None, path=None, data=None):
     if not since or ((now or _now()) - since).total_seconds() < hours * 3600:
         return ''
     return s['down_since']
+
+
+def alert_once(site, hours, now=None, path=None, data=None):
+    """For a low-count alert caused by a website that keeps refusing us (Coles, 9 Dec 2026 onward):
+    returns 'send'  -> the website has refused us for `hours` or more and the owner has not been told yet
+                       (the caller emails once; this marks it as told and saves),
+            'quiet' -> already told during this same refusal: do not email again on every update,
+            ''      -> the website is not refusing us for that long: the caller alerts as usual.
+    The flag is cleared by the first normal answer (record(ok=True)), so a new refusal emails again."""
+    path = path or PATH
+    d = data if data is not None else load(path)
+    if not failing_since(site, hours, now=now, data=d):
+        return ''
+    s = d.get(site) or {}
+    if s.get('alerted'):
+        return 'quiet'
+    s['alerted'] = True
+    d[site] = s
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(d, f, ensure_ascii=False, indent=1, sort_keys=True)
+    return 'send'

@@ -71,6 +71,19 @@ def woolies_done(week):
     return {'week': week, 'items': {'a': {}}, 'last_full': 1,
             'groups': {slug: {'items': {'x': {}}, 'last_full': 1} for slug, *_ in WOOLIES_GROUPS}}
 
+    def test_coles_refusal_alerts_once(self):
+        t = self.t0
+        site_status.record('coles', False, 'refused (HTTP 403)', now=t, path=self.path)
+        self.assertEqual(site_status.alert_once('coles', 6, now=t + dt.timedelta(hours=1), path=self.path), '')
+        site_status.record('coles', False, 'refused (HTTP 403)', now=t + dt.timedelta(hours=7), path=self.path)
+        self.assertEqual(site_status.alert_once('coles', 6, now=t + dt.timedelta(hours=7), path=self.path), 'send')
+        site_status.record('coles', False, 'refused (HTTP 403)', now=t + dt.timedelta(hours=8), path=self.path)
+        self.assertEqual(site_status.alert_once('coles', 6, now=t + dt.timedelta(hours=8), path=self.path), 'quiet')
+        site_status.record('coles', True, now=t + dt.timedelta(hours=9), path=self.path)
+        self.assertEqual(site_status.alert_once('coles', 6, now=t + dt.timedelta(hours=9), path=self.path), '')
+        site_status.record('coles', False, 'refused (HTTP 403)', now=t + dt.timedelta(hours=10), path=self.path)
+        self.assertEqual(site_status.alert_once('coles', 6, now=t + dt.timedelta(hours=17), path=self.path), 'send')
+
 
 class CatchUp(unittest.TestCase):
     NOW = dt.datetime(2026, 12, 10, 3, 0)          # Thursday 13:00 Brisbane (naive UTC)
