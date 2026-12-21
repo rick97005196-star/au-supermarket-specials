@@ -1,25 +1,31 @@
 {
  "_說明": "全站資料健康檢查（scripts/site_health.py，每 3 小時）。problems＝連續兩次檢查都看到、已通知的問題；pending＝這次看到的問題代號（下次還在才通知）；info＝已知、網站上已有說明的狀況。狀態有變才存檔，沒變每天存一次。",
- "checked_at": "2026-12-21T12:27:31Z",
- "saved_at": "2026-12-21T12:27:31Z",
+ "checked_at": "2026-12-21T15:27:36Z",
+ "saved_at": "2026-12-21T15:27:36Z",
  "problems": [
-  "全澳打工職缺：Threads 徵人貼文已經 43 小時沒更新"
+  "全澳打工職缺：Threads 徵人貼文已經 46 小時沒更新"
  ],
  "pending": [
+  "deals:stale",
+  "sim:stale:aldi",
+  "sim:stale:boost",
+  "sim:stale:coles",
+  "sim:stale:lebara",
+  "sim:stale:telstra",
   "threads:stale"
  ],
  "info": [
   "Woolworths 官網停擺中（2026-12-08 起），超市網站只能列型錄特價，網站上已有說明",
   "Coles 官網拒絕本站讀取中（2026-12-09 起），超市網站只能列型錄特價，網站上已有說明",
   "超市網站暫停服務中（2026-12-16 起；件數恢復正常會自動重新開放）",
-  "預付卡比較：Optus 已經 22 天沒有更新成功（最後 2026-11-29），網站已先隱藏這家並附官網連結",
-  "預付卡比較：Vodafone 已經 5 天沒有更新成功（最後 2026-12-16），網站已先隱藏這家並附官網連結"
+  "預付卡比較：Optus 已經 23 天沒有更新成功（最後 2026-11-29），網站已先隱藏這家並附官網連結",
+  "預付卡比較：Vodafone 已經 6 天沒有更新成功（最後 2026-12-16），網站已先隱藏這家並附官網連結"
  ],
  "sites": [
   {
    "name": "超市特價",
    "ok": true,
-   "detail": "ALDI 103、Coles 103、Woolworths 163 件；資料變動：1 小時前；自動更新跑完：不到 1 小時前"
+   "detail": "ALDI 103、Coles 103、Woolworths 163 件；資料變動：不到 1 小時前；自動更新跑完：不到 1 小時前"
   },
   {
    "name": "Chemist Warehouse",
@@ -33,18 +39,18 @@
   },
   {
    "name": "找優惠地圖",
-   "ok": true,
+   "ok": false,
    "detail": "220 筆；資料日期 2026-12-20"
   },
   {
    "name": "全澳打工職缺",
    "ok": false,
-   "detail": "職缺 17 筆（2026-12-21）、Threads 貼文 157 則"
+   "detail": "職缺 14 筆（2026-12-21）、Threads 貼文 157 則"
   },
   {
    "name": "預付卡比較",
-   "ok": true,
-   "detail": "7 家，沒更新：Optus、Vodafone"
+   "ok": false,
+   "detail": "7 家，沒更新：Telstra、Boost Mobile、ALDImobile、Optus、Vodafone、Lebara、Coles Mobile"
   },
   {
    "name": "官方頁面監看",
