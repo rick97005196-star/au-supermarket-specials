@@ -2,14 +2,14 @@
   "current": {
     "total": 369,
     "by_store": {
-      "ALDI": 103,
       "Coles": 103,
-      "Woolworths": 163
+      "Woolworths": 163,
+      "ALDI": 103
     },
     "by_category": {
       "bakery": 148,
       "dairy_eggs": 259,
-      "drinks": 224,
+      "drinks": 223,
       "frozen": 139,
       "health_vitamins": 401,
       "household": 187,
@@ -25,13 +25,13 @@
     "date_range": "Wed 16 Dec 2026 - Tue 22 Dec 2026",
     "everyday_count": 43,
     "everyday_by_store": {
-      "ALDI": 25,
       "Coles": 6,
-      "Woolworths": 12
+      "Woolworths": 12,
+      "ALDI": 25
     },
-    "regular_count": 2463,
+    "regular_count": 2462,
     "regular_by_store": {
-      "ALDI": 2463
+      "ALDI": 2462
     }
   },
   "next": {
@@ -42,7 +42,7 @@
     "by_category": {
       "bakery": 123,
       "dairy_eggs": 245,
-      "drinks": 183,
+      "drinks": 182,
       "frozen": 115,
       "health_vitamins": 119,
       "household": 155,
@@ -60,32 +60,32 @@
     "everyday_by_store": {
       "ALDI": 25
     },
-    "regular_count": 2441,
+    "regular_count": 2440,
     "regular_by_store": {
-      "ALDI": 2441
+      "ALDI": 2440
     }
   },
-  "last_updated": "2026-12-21 04:49:39",
+  "last_updated": "2026-12-21 05:55:54",
   "base_region": "QLD",
   "regions": {
     "QLD": {
       "current": {
         "total": 369,
         "by_store": {
-          "ALDI": 103,
           "Coles": 103,
-          "Woolworths": 163
+          "Woolworths": 163,
+          "ALDI": 103
         },
         "half_price_count": 120,
         "everyday_count": 43,
         "everyday_by_store": {
-          "ALDI": 25,
           "Coles": 6,
-          "Woolworths": 12
+          "Woolworths": 12,
+          "ALDI": 25
         },
-        "regular_count": 2463,
+        "regular_count": 2462,
         "regular_by_store": {
-          "ALDI": 2463
+          "ALDI": 2462
         }
       },
       "next": {
@@ -98,9 +98,9 @@
         "everyday_by_store": {
           "ALDI": 25
         },
-        "regular_count": 2441,
+        "regular_count": 2440,
         "regular_by_store": {
-          "ALDI": 2441
+          "ALDI": 2440
         }
       }
     },
@@ -108,20 +108,20 @@
       "current": {
         "total": 404,
         "by_store": {
-          "ALDI": 103,
           "Coles": 103,
-          "Woolworths": 198
+          "Woolworths": 198,
+          "ALDI": 103
         },
         "half_price_count": 146,
         "everyday_count": 51,
         "everyday_by_store": {
-          "ALDI": 25,
           "Coles": 6,
-          "Woolworths": 20
+          "Woolworths": 20,
+          "ALDI": 25
         },
-        "regular_count": 2463,
+        "regular_count": 2462,
         "regular_by_store": {
-          "ALDI": 2463
+          "ALDI": 2462
         }
       },
       "next": {
@@ -134,9 +134,9 @@
         "everyday_by_store": {
           "ALDI": 25
         },
-        "regular_count": 2441,
+        "regular_count": 2440,
         "regular_by_store": {
-          "ALDI": 2441
+          "ALDI": 2440
         }
       }
     },
@@ -144,20 +144,20 @@
       "current": {
         "total": 404,
         "by_store": {
-          "ALDI": 103,
           "Coles": 103,
-          "Woolworths": 198
+          "Woolworths": 198,
+          "ALDI": 103
         },
         "half_price_count": 146,
         "everyday_count": 51,
         "everyday_by_store": {
-          "ALDI": 25,
           "Coles": 6,
-          "Woolworths": 20
+          "Woolworths": 20,
+          "ALDI": 25
         },
-        "regular_count": 2463,
+        "regular_count": 2462,
         "regular_by_store": {
-          "ALDI": 2463
+          "ALDI": 2462
         }
       },
       "next": {
@@ -170,9 +170,9 @@
         "everyday_by_store": {
           "ALDI": 25
         },
-        "regular_count": 2441,
+        "regular_count": 2440,
         "regular_by_store": {
-          "ALDI": 2441
+          "ALDI": 2440
         }
       }
     },
@@ -180,20 +180,20 @@
       "current": {
         "total": 403,
         "by_store": {
-          "ALDI": 103,
           "Coles": 103,
-          "Woolworths": 197
+          "Woolworths": 197,
+          "ALDI": 103
         },
         "half_price_count": 145,
         "everyday_count": 51,
         "everyday_by_store": {
-          "ALDI": 25,
           "Coles": 6,
-          "Woolworths": 20
+          "Woolworths": 20,
+          "ALDI": 25
         },
-        "regular_count": 2463,
+        "regular_count": 2462,
         "regular_by_store": {
-          "ALDI": 2463
+          "ALDI": 2462
         }
       },
       "next": {
@@ -206,9 +206,9 @@
         "everyday_by_store": {
           "ALDI": 25
         },
-        "regular_count": 2441,
+        "regular_count": 2440,
         "regular_by_store": {
-          "ALDI": 2441
+          "ALDI": 2440
         }
       }
     },
@@ -216,20 +216,20 @@
       "current": {
         "total": 388,
         "by_store": {
-          "ALDI": 103,
           "Coles": 103,
-          "Woolworths": 182
+          "Woolworths": 182,
+          "ALDI": 103
         },
         "half_price_count": 133,
         "everyday_count": 51,
         "everyday_by_store": {
-          "ALDI": 25,
           "Coles": 6,
-          "Woolworths": 20
+          "Woolworths": 20,
+          "ALDI": 25
         },
-        "regular_count": 2463,
+        "regular_count": 2462,
         "regular_by_store": {
-          "ALDI": 2463
+          "ALDI": 2462
         }
       },
       "next": {
@@ -242,9 +242,9 @@
         "everyday_by_store": {
           "ALDI": 25
         },
-        "regular_count": 2441,
+        "regular_count": 2440,
         "regular_by_store": {
-          "ALDI": 2441
+          "ALDI": 2440
         }
       }
     },
@@ -252,20 +252,20 @@
       "current": {
         "total": 405,
         "by_store": {
-          "ALDI": 103,
           "Coles": 103,
-          "Woolworths": 199
+          "Woolworths": 199,
+          "ALDI": 103
         },
         "half_price_count": 145,
         "everyday_count": 51,
         "everyday_by_store": {
-          "ALDI": 25,
           "Coles": 6,
-          "Woolworths": 20
+          "Woolworths": 20,
+          "ALDI": 25
         },
-        "regular_count": 2463,
+        "regular_count": 2462,
         "regular_by_store": {
-          "ALDI": 2463
+          "ALDI": 2462
         }
       },
       "next": {
@@ -278,9 +278,9 @@
         "everyday_by_store": {
           "ALDI": 25
         },
-        "regular_count": 2441,
+        "regular_count": 2440,
         "regular_by_store": {
-          "ALDI": 2441
+          "ALDI": 2440
         }
       }
     },
@@ -288,20 +288,20 @@
       "current": {
         "total": 404,
         "by_store": {
-          "ALDI": 103,
           "Coles": 104,
-          "Woolworths": 197
+          "Woolworths": 197,
+          "ALDI": 103
         },
         "half_price_count": 143,
         "everyday_count": 51,
         "everyday_by_store": {
-          "ALDI": 25,
           "Coles": 5,
-          "Woolworths": 21
+          "Woolworths": 21,
+          "ALDI": 25
         },
-        "regular_count": 2463,
+        "regular_count": 2462,
         "regular_by_store": {
-          "ALDI": 2463
+          "ALDI": 2462
         }
       },
       "next": {
@@ -314,9 +314,9 @@
         "everyday_by_store": {
           "ALDI": 25
         },
-        "regular_count": 2441,
+        "regular_count": 2440,
         "regular_by_store": {
-          "ALDI": 2441
+          "ALDI": 2440
         }
       }
     },
@@ -324,20 +324,20 @@
       "current": {
         "total": 402,
         "by_store": {
-          "ALDI": 103,
           "Coles": 103,
-          "Woolworths": 196
+          "Woolworths": 196,
+          "ALDI": 103
         },
         "half_price_count": 141,
         "everyday_count": 51,
         "everyday_by_store": {
-          "ALDI": 25,
           "Coles": 6,
-          "Woolworths": 20
+          "Woolworths": 20,
+          "ALDI": 25
         },
-        "regular_count": 2463,
+        "regular_count": 2462,
         "regular_by_store": {
-          "ALDI": 2463
+          "ALDI": 2462
         }
       },
       "next": {
@@ -350,9 +350,9 @@
         "everyday_by_store": {
           "ALDI": 25
         },
-        "regular_count": 2441,
+        "regular_count": 2440,
         "regular_by_store": {
-          "ALDI": 2441
+          "ALDI": 2440
         }
       }
     }
@@ -372,5 +372,5 @@
       "since": "2026-12-09T03:09:31Z"
     }
   ],
-  "data_updated_at": "2026-12-21T04:49:52Z"
+  "data_updated_at": "2026-12-21T05:56:02Z"
 }
