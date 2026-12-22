@@ -89,6 +89,8 @@ def on(day):
 tmp = tempfile.mkdtemp()
 cr.LIST = os.path.join(tmp, 'regular-coles.json')
 cr.PROGRESS = os.path.join(tmp, 'coles_regular_progress.json')
+import scrapers.site_status as _ss  # noqa: E402
+_ss.PATH = os.path.join(tmp, 'site_status.json')   # the real record may say the website is down: these tests read
 cr.SHELF = os.path.join(tmp, 'coles_shelf_prices.json')
 cr.FOOD = ['bakery', 'pantry']
 cr.MIN_ROWS = 1

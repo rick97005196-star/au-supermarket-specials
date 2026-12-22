@@ -151,7 +151,8 @@ def clear_store_period(store: str, period: str) -> int:
     return n
 
 
-def save_specials(store: str, items: List[Dict[str, Any]], period: str = 'current', date_range: str = '', allow_fewer: bool = False):
+def save_specials(store: str, items: List[Dict[str, Any]], period: str = 'current', date_range: str = '', allow_fewer: bool = False,
+                  today=None):
     """Replace specials for a given store and period (current / next) with the newly scraped list."""
     with get_db() as conn:
         cursor = conn.cursor()
@@ -165,6 +166,13 @@ def save_specials(store: str, items: List[Dict[str, Any]], period: str = 'curren
             row = cursor.fetchone()
             old_start, new_start = _range_start(row[0] if row else ''), _range_start(date_range)
             new_week = bool(old_start and new_start and old_start != new_start)
+            # ...unless the saved week is still on today and the "new week" is far smaller: that is not a new
+            # week but another catalogue taking its place (21 Dec 2026: Coles' 4-day Christmas catalogue, 109
+            # specials, replaced the weekly one, 260 specials, three days before it ended). Keep the saved week.
+            if new_week and len(items) < existing_count * 0.6:
+                old_dates = _range_dates(row[0])
+                if old_dates and old_dates[0] <= (today or _brisbane_today()) <= old_dates[1]:
+                    new_week = False
         # A failed scrape must never wipe good data (this emptied Coles once, when it had < 400 items):
         #  - no date range found = the catalogue page failed to load -> keep what we have
         #  - same week but far fewer items than before -> probably a partial failure -> keep
@@ -303,6 +311,11 @@ def save_specials(store: str, items: List[Dict[str, Any]], period: str = 'curren
         )
         conn.commit()
     return len(rows)
+
+def _brisbane_today():
+    from datetime import datetime as _d, timedelta as _t
+    return (_d.utcnow() + _t(hours=10)).date()
+
 
 def _range_dates(date_range: str):
     """(start, end) dates of 'Wed 7 Oct 2026 - Tue 13 Oct 2026', or None."""

@@ -69,8 +69,15 @@ def woolies_reasons(mem, week):
 COLES_SLOW_AFTER_HOURS = 6     # Coles refusing us for this long: knock once an hour, not every 20 minutes
 
 
-def decide(coles_mem, woolies_mem, woolies_down, now=None, coles_refused=False):
-    """(needed, pace, why)."""
+LONG_AFTER_HOURS = 48          # a website down / refusing us for this long: no extra updates at all for it
+
+
+def decide(coles_mem, woolies_mem, woolies_down, now=None, coles_refused=False, coles_long=False, woolies_long=False):
+    """(needed, pace, why).
+    coles_long / woolies_long: that website has been refusing us / down for LONG_AFTER_HOURS or more. Extra
+    hourly updates then only knock on a closed door (22 Dec 2026: Coles refused for 13 days, Woolworths down
+    for 14, and ~24 extra updates a day changed nothing). When nothing else is waiting, catch-up mode is off:
+    the normal plan still looks several times a day, and the first normal answer turns catch-up on again."""
     from scrapers.coles_web import coles_week_start
     from scrapers.woolies_scraper import woolies_week_start, woolies_switching
     now = now or datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
@@ -81,6 +88,10 @@ def decide(coles_mem, woolies_mem, woolies_down, now=None, coles_refused=False):
     if woolies and woolies_down:
         woolies = [f"{woolies[0]}（官網目前無法使用，每小時看一次是否恢復）"] + woolies[1:]
     why = coles + woolies
+    waiting = (coles and not (coles_refused and coles_long)) or (woolies and not (woolies_down and woolies_long))
+    if why and not waiting:
+        return False, '', [w.replace('每小時試一次', '已超過 2 天，改照一般排程每天試幾次')
+                            .replace('每小時看一次是否恢復', '已超過 2 天，改照一般排程每天看幾次') for w in why]
     pace = 'fast' if ((coles and not coles_refused) or (woolies and not woolies_down)) else 'hourly'
     return bool(why), pace, why
 
@@ -89,7 +100,9 @@ def main():
     from scrapers import site_status
     down = bool(site_status.outage('woolworths'))
     refused = bool(site_status.failing_since('coles', COLES_SLOW_AFTER_HOURS))
-    needed, pace, why = decide(_load('coles_web.json'), _load('woolies_web.json'), down, coles_refused=refused)
+    needed, pace, why = decide(_load('coles_web.json'), _load('woolies_web.json'), down, coles_refused=refused,
+                               coles_long=bool(site_status.failing_since('coles', LONG_AFTER_HOURS)),
+                               woolies_long=bool(site_status.failing_since('woolworths', LONG_AFTER_HOURS)))
     now = datetime.datetime.now(datetime.timezone.utc)
     out = {'needed': needed, 'pace': pace if needed else '', 'why': why, 'updated': now.strftime('%Y-%m-%dT%H:%M:%SZ')}
     # the same answer as last time: keep its time (no new commit just for the clock), unless it is getting old

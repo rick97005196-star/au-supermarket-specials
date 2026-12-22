@@ -200,6 +200,17 @@ def main():
         print("This week's Woolworths regular prices are already read - nothing to do")
         return 0
 
+    # Woolworths' website down (8 Dec 2026 onward: cyber incident, back only in 2027): do not knock, keep the
+    # saved list (static/data/regular-woolworths.json and regular.json stay as they are) and do not fail - one
+    # shop being down must not look like a broken update. The specials update keeps looking; its first normal
+    # answer clears the record and the next run here reads the week by itself.
+    from scrapers import site_status
+    since = site_status.skip_reading('woolworths')
+    if since:
+        print(f"::notice::Woolworths 官網從 {since}（UTC）起無法使用：這次不讀，保留已存的平常價清單"
+              f"（{load_json(LIST).get('updated_at') or '無'}），官網恢復後自動補讀")
+        return 0
+
     from curl_cffi import requests as cffi
     s = cffi.Session(impersonate='chrome')
     polite('woolworths', lambda: s.get(HOME, timeout=20))     # session cookies first
@@ -209,8 +220,13 @@ def main():
     except (ValueError, AttributeError):
         cats = None
     if not cats:
-        print(f"::error::No department list from Woolworths ({'refused' if r is None else r.status_code})"
-              " - nothing changed")
+        from scrapers.woolies_scraper import closed_page
+        code = 'refused' if r is None else r.status_code
+        if r is None or code in (403, 429, 502, 503, 504) or closed_page(r):
+            # the website is down or refused us: not a fault of this reader, the saved list stays
+            print(f"::warning::Woolworths 官網沒有回應分類清單（{code}）：這次不讀，保留已存的平常價清單，下次再試")
+            return 0
+        print(f"::error::No department list from Woolworths ({code}) - nothing changed")
         return 1
     deps = {c.get('Description'): c for c in cats if c.get('NodeId') and c.get('UrlFriendlyName')}
     for name in FOOD:

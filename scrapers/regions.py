@@ -323,6 +323,42 @@ def _needs_download(entry, cat, now):
     return False
 
 
+def current_set(cats, picked=None, today=None):
+    """Every catalogue that is on today, the main one first.
+
+    Why: on 21 Dec 2026 Coles put a 4-day Christmas catalogue (21-24 Dec, 109 specials) beside its weekly one
+    (16-24 Dec, 260 specials). Only the newest was read, so the weekly catalogue's specials left the site while
+    they were still on in the shops. Now all catalogues that cover today are read and merged.
+
+    The main one gives the week its dates: the newest catalogue that runs 6 days or more (the weekly one), so
+    a short extra catalogue never changes the week and a long seasonal one never hides the Wednesday change.
+    Without readable dates only `picked` (the scraper's own choice) is used."""
+    today = today or _brisbane_today()
+    on = []
+    for c in cats or []:
+        d = _range_dates(c.get('date_range'))
+        if d and d[0] <= today <= d[1]:
+            on.append((d, c))
+    if not on:
+        return [picked] if picked is not None else []
+    weekly = [x for x in on if (x[0][1] - x[0][0]).days >= 5] or on
+    main = max(weekly, key=lambda x: (x[0][0], x[1]['id']))
+    rest = sorted((x for x in on if x[1]['id'] != main[1]['id']), key=lambda x: -x[1]['id'])
+    return [main[1]] + [x[1] for x in rest]
+
+
+def _union(lists):
+    """Items of several catalogues; the first list wins when two carry the same product."""
+    out, seen = [], set()
+    for items in lists:
+        for it in items or []:
+            k = (it.get('title') or '').strip().lower()
+            if k and k not in seen:
+                seen.add(k)
+                out.append(it)
+    return out
+
+
 def scrape_all_regions(store, discover_fn, scrape_items_fn, pick_fn, max_pages=50, workers=1):
     """Read every state's catalogues (each catalogue downloaded completely once, then reused) and
     merge them. Returns {'current': {'items', 'date_range'}, 'next': {...}}."""
@@ -381,11 +417,14 @@ def scrape_all_regions(store, discover_fn, scrape_items_fn, pick_fn, max_pages=5
                 print(f"::warning::{store} {region}: no catalogue found - this state will show the {BASE_REGION} specials")
                 continue
         cur, nxt = pick_fn(cats)
-        chosen[region] = {'current': cur, 'next': nxt}
-        for c in (cur, nxt):
+        on_now = current_set(cats, cur)
+        cur = on_now[0] if on_now else cur
+        chosen[region] = {'current': cur, 'next': nxt, 'also': on_now[1:]}
+        for c in [cur, nxt] + on_now[1:]:
             if c is not None:
                 catalogues.setdefault(c['id'], c)
-        print(f"{store} {region}: current {cur and cur['id']} ({cur and cur['date_range']}), next {nxt and nxt['id']}")
+        also = ''.join(f" + {c['id']} ({c['date_range']})" for c in on_now[1:])
+        print(f"{store} {region}: current {cur and cur['id']} ({cur and cur['date_range']}){also}, next {nxt and nxt['id']}")
     if full:
         meta['full_discovery'] = now
     _save_memory(memory)
@@ -456,7 +495,15 @@ def scrape_all_regions(store, discover_fn, scrape_items_fn, pick_fn, max_pages=5
             if cat is None or (cat.get('date_range') or '').split('-')[0].strip() != base_start:
                 continue
             if cat['id'] in items_by_id:
-                per_region[region] = items_by_id[cat['id']]
+                group = [cat] + ([c for c in (sel.get('also') or []) if c['id'] in items_by_id]
+                                 if period == 'current' else [])
+                if len(group) > 1:
+                    # the same product in two catalogues: the catalogue that started last has today's price
+                    group.sort(key=lambda c: ((_range_dates(c.get('date_range')) or (datetime.date.min,))[0], c['id']),
+                               reverse=True)
+                    per_region[region] = _union([items_by_id[c['id']] for c in group])
+                else:
+                    per_region[region] = items_by_id[cat['id']]
         if not per_region.get(BASE_REGION):
             continue
         res[period]['date_range'] = base_cat['date_range']

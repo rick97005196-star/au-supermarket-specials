@@ -144,6 +144,8 @@ sys.modules['curl_cffi'] = types.SimpleNamespace(requests=types.SimpleNamespace(
 wr.OUT = os.path.join(tmp, 'regular.json')
 wr.LIST = os.path.join(tmp, 'regular-woolworths.json')
 wr.PROGRESS = os.path.join(tmp, 'regular_progress.json')
+import scrapers.site_status as _ss  # noqa: E402
+_ss.PATH = os.path.join(tmp, 'site_status.json')   # the real record may say the website is down: these tests read
 wr.FOOD = ['Fruit & Veg', 'Bakery']
 wr.MIN_ROWS = 1
 with open(wr.OUT, 'w', encoding='utf-8') as f:
@@ -168,7 +170,10 @@ for why, seq in [('no department list', (Found({}), None)), ('the first page ref
                  ('a block page', (Found({}), DEPS, Broken()))]:
     before = files()
     wr.polite = answers(*seq)
-    check(wr.main() == 1 and files() == before, f'read nothing, changed nothing: {why}')
+    # the website refusing the department list is not this reader's fault: nothing changes and the run does not
+    # fail (22 Dec 2026: Woolworths down for two weeks made every run red, the saved list was fine all along)
+    check(wr.main() == (0 if why == 'no department list' else 1) and files() == before,
+          f'read nothing, changed nothing: {why}')
 
 wr.polite = answers(Found({}), DEPS, page(40, bread), page(1, base))     # page 2, then Bakery (w123 again)
 check(wr.main() == 0, 'the run that finishes the week succeeds')

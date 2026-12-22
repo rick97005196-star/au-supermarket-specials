@@ -96,6 +96,19 @@ def pick_catalogues(catalogues, today=None) -> Tuple[Optional[dict], Optional[di
     return cur, nxt
 
 
+def catalogues_on_now(catalogues, today=None) -> List[tuple]:
+    """Every catalogue that is on today, the one that started last first (the same one pick_catalogues gives).
+    Two can be on at once (a short extra catalogue beside the main one); all of them are read, so the
+    products of the older one do not leave the site while it is still on in the shops."""
+    today = today or _today()
+    now = []
+    for c in catalogues or []:
+        s, e = _date(c.get('start')), _date(c.get('finish'))
+        if s and e and s <= today <= e and c.get('nid_1'):
+            now.append((s, e, c))
+    return sorted(now, key=lambda x: x[0], reverse=True)
+
+
 def _money(s) -> float:
     return float(s.replace(',', ''))
 
@@ -231,12 +244,31 @@ def scrape_chemist_warehouse() -> Dict[str, Dict[str, Any]]:
         return out
     out['listed'] = True
     cur, nxt = pick_catalogues(cats)
-    for period, picked in (('current', cur), ('next', nxt)):
-        if not picked:
-            print(f" Chemist Warehouse: no {period} catalogue listed")
-            continue
-        items, rng = read_catalogue(picked[2])
-        out[period] = {'items': items, 'date_range': rng, 'read_failed': not items}
+    on_now = catalogues_on_now(cats)
+    listed = '；'.join(f"{c.get('title')} {c.get('start')}～{c.get('finish')}" for c in cats if isinstance(c, dict))
+    print(f"::notice::Chemist Warehouse 官方型錄清單共 {len(cats)} 本（{listed or '無'}），今天有效 {len(on_now)} 本")
+    if not cur:
+        print(" Chemist Warehouse: no current catalogue listed")
+    else:
+        items, rng, failed, seen = [], '', False, set()
+        for i, picked in enumerate(on_now):
+            got, r = read_catalogue(picked[2])
+            if i == 0:
+                rng = r            # the newest catalogue gives the dates shown
+            failed = failed or not got
+            for it in got:         # the same product in two catalogues: the newer catalogue's price
+                if it['title'].lower() not in seen:
+                    seen.add(it['title'].lower())
+                    items.append(it)
+        if len(on_now) > 1:
+            print(f" Chemist Warehouse: {len(on_now)} catalogues are on today, {len(items)} products together")
+        # one of several unread: nothing is saved this time (the saved catalogue stays), read again next update
+        out['current'] = {'items': [] if failed else items, 'date_range': rng, 'read_failed': failed}
+    if not nxt:
+        print(" Chemist Warehouse: no next catalogue listed")
+    else:
+        items, rng = read_catalogue(nxt[2])
+        out['next'] = {'items': items, 'date_range': rng, 'read_failed': not items}
     return out
 
 
