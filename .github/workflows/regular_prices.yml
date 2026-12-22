@@ -7,6 +7,9 @@ name: 超市平常價（每週）
 #                                  specials update reads the Coles website often)
 #                                  Coles shows its bot check here after 5 pages; Rick's computer can read the week instead
 #                                  (tools/COLES_LOCAL.md) - a week it began is left to it
+# Each store is its own job (22 Dec 2026): one store's website being down or refusing us never stops the other
+# store's read, save or going online. A store whose website is known to be down is skipped without a request and
+# without a failure; its saved list stays as it is (scrapers/site_status.py skip_reading).
 # A run reads each store for a limited time and goes on from data/regular_progress.json and
 # data/coles_regular_progress.json; a store whose week is read does nothing. A list is written only when its whole
 # week is read. A run that saves a new list puts the website online itself right after the save (GitHub starts no
@@ -56,11 +59,23 @@ jobs:
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
 
+  # One job per store, side by side: a store that fails or is skipped does not touch the other one.
   regular-prices:
     needs: gate
     if: ${{ !cancelled() && needs.gate.outputs.skip != 'true' }}
     runs-on: ubuntu-24.04   # fixed version: "latest" switches to Ubuntu 26 from 19 Oct 2026
     timeout-minutes: 110   # reading stops itself by 85 minutes; the rest is for saving and putting it online
+    strategy:
+      fail-fast: false     # the other store goes on when one fails
+      matrix:
+        include:
+          - store: Woolworths
+            reader: scrapers/woolies_regular.py     # at most 55 minutes; goes on where the last run stopped
+            files: static/data/regular.json static/data/regular-woolworths.json data/regular_progress.json
+          - store: Coles
+            reader: scrapers/coles_regular.py       # at most 30 minutes, Thursday to Sunday only
+            files: static/data/regular-coles.json data/coles_regular_progress.json data/coles_shelf_prices.json
+    name: ${{ matrix.store }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -73,31 +88,28 @@ jobs:
         with:
           node-version: '22'
       - run: pip install -r requirements.txt
-      - name: Read Woolworths regular prices
-        # at most 55 minutes; goes on where the last run stopped, and does nothing when the week is done
-        run: python scrapers/woolies_regular.py
-      - name: Read Coles regular prices
-        # also after a failed Woolworths read; at most 30 minutes, Thursday to Sunday only
-        if: ${{ !cancelled() }}
-        run: python scrapers/coles_regular.py
+      - name: Read ${{ matrix.store }} regular prices
+        run: python ${{ matrix.reader }}
       - name: Save
         id: save
-        # also after a failed read: what was read before a store stopped answering is kept
+        # also after a failed read: what was read before the store stopped answering is kept
         if: ${{ !cancelled() }}
+        env:
+          FILES: ${{ matrix.files }}
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action Bot"
-          for f in static/data/regular.json static/data/regular-woolworths.json static/data/regular-coles.json \
-                   data/regular_progress.json data/coles_regular_progress.json data/coles_shelf_prices.json; do
+          for f in $FILES; do
             if [ -e "$f" ]; then git add "$f"; fi
           done
           git diff --staged --quiet && exit 0
           # only a new price list changes the website; progress files alone do not
           site=$(git diff --staged --quiet -- static/data && echo false || echo true)
-          git commit -m "Weekly regular prices [skip ci]"
-          for i in 1 2 3; do
+          git commit -m "Weekly regular prices (${{ matrix.store }}) [skip ci]"
+          # the other store's job may save at the same moment: take its commit in and try again
+          for i in 1 2 3 4 5; do
             git pull --rebase origin main && git push origin HEAD:main && { echo "online=$site" >> "$GITHUB_OUTPUT"; exit 0; }
-            sleep 20
+            sleep $((15 + RANDOM % 20))
           done
           exit 1
       - name: Put the new regular prices online

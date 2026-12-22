@@ -824,14 +824,31 @@ function sanitizeProduct(it) {
 // Woolworths regular prices (static/data/regular.json, read each week from Wednesday by scrapers/woolies_regular.py) for
 // Coles / ALDI products Woolworths has no special for. Only for the price compare (the full lists that are listed as
 // products come from ensureRegularList); a file not refreshed for over two weeks is ignored.
-function regularPrices(reg) {
-    if (!reg || !Array.isArray(reg.items) || !(Date.now() - Date.parse(reg.updated_at) < 15 * 864e5)) return [];
+// Exception (22 Dec 2026): while that supermarket's own website is down (stats.json notices: website_down, e.g.
+// Woolworths from 8 Dec 2026 until 2027) its last list cannot be refreshed. It is then kept for up to
+// OLD_LIST_DAYS and every price from it is shown with the day it was read (it._recent), never as today's price.
+const OLD_LIST_DAYS = 75;
+function siteDown(store, stats) {
+    const s = stats || globalStats;
+    return !!(s && Array.isArray(s.notices) && s.notices.some(n => n && n.kind === 'website_down' && n.store === store));
+}
+// 'fresh' (read in the last 15 days), 'old' (older, kept only because the website is down) or '' (not used)
+function listAge(f, store, stats) {
+    if (!f || !Array.isArray(f.items)) return '';
+    const age = Date.now() - Date.parse(f.updated_at);
+    if (age < 15 * 864e5) return 'fresh';
+    return age < OLD_LIST_DAYS * 864e5 && /^\d{4}-\d{2}-\d{2}$/.test(f.updated_at) && siteDown(store, stats) ? 'old' : '';
+}
+function regularPrices(reg, stats) {
+    const age = listAge(reg, 'Woolworths', stats);
+    if (!age) return [];
     return reg.items.map(sanitizeProduct).filter(it => it && it.price > 0)
-        .map(it => Object.assign(it, { period: 'current', _regular: true }));
+        .map(it => Object.assign(it, { period: 'current', _regular: true }, age === 'old' ? { _recent: reg.updated_at } : null));
 }
 
 async function getStaticSpecials(force) {
-    const withNext = force || currentPeriod === 'next' || nextWeekDue(globalStats || await fetchStaticJson('stats.json'));
+    const stats = globalStats || await fetchStaticJson('stats.json');
+    const withNext = force || currentPeriod === 'next' || nextWeekDue(stats);
     if (!rawSpecials || (withNext && !rawHasNext)) {
         const [data, reg, next] = await Promise.all([fetchStaticJson('specials.json'), fetchStaticJson('regular.json'),
                                                      withNext ? fetchStaticJson('specials-next.json') : null]);
@@ -842,7 +859,7 @@ async function getStaticSpecials(force) {
             const all = Array.isArray(next) ? data.filter(x => x && x.period !== 'next').concat(next) : data;
             rawHasNext = Array.isArray(next) || data.some(x => x && x.period === 'next');
             rawSpecials = all.map(sanitizeProduct).filter(x => x && x.store !== CW_STORE);   // 小黃屋: own site
-            staticRegular = regularPrices(reg);
+            staticRegular = regularPrices(reg, stats);
             weekRoll = null;
             rawSpecials = rollWeek(rawSpecials);
             if (weekRoll && globalStats) updateStatsDisplay();
@@ -889,8 +906,10 @@ async function ensureRegularList() {
     }
     const catIdx = typeof catalogueIndex === 'function' ? catalogueIndex(catalogue) : new Map();
     regularLists = [];
+    const stats = globalStats || await fetchStaticJson('stats.json');
     [[files[0], 'Woolworths'], [isFreshList(files[1]) ? files[1] : files[2], 'Coles']].forEach(([f, store]) => {
-        if (!isFreshList(f)) return;
+        const age = listAge(f, store, stats);
+        if (!age) return;
         const recent = f.kind === 'recent';
         for (const row of f.items) {
             if (!Array.isArray(row)) continue;
@@ -899,6 +918,7 @@ async function ensureRegularList() {
             if (!it) continue;
             // "shelf": a Coles shelf price read this week (shown as 一般價), otherwise the week of its last special
             if (recent && row[8] !== 'shelf') it._recent = /^\d{4}-\d{2}-\d{2}$/.test(row[8]) ? row[8] : '-';
+            if (age === 'old') it._recent = f.updated_at;      // the website is down: the day this list was read
             if (store === 'Coles') it.id = 'c' + it.id;
             if (it.price > 0 && !onSpecial.has(String(it.id)) && !(catIdx.size && catalogueCovered(catIdx, it))) regularLists.push(it);
         }
@@ -2879,7 +2899,7 @@ function renderSameProducts(item) {
         const each = _perItemPrice(it), up = unitPriceOf(it);
         const pd = String(it.price_display || '').replace(/\s+/g, ' ').trim();
         // ALDI's listed items are its Special Buys and Super Savers, apart from its everyday low prices
-        const status = it._regular ? t('cmp3_regular_weekly') : isEverydayPrice(it) ? t('everyday_badge')
+        const status = it._regular ? (it._recent ? t('cmp3_regular_asof', { date: recentWeek(it._recent) }) : t('cmp3_regular_weekly')) : isEverydayPrice(it) ? t('everyday_badge')
             : isRegularPrice(it) ? regularLabel(it) : (it.save_amount > 0 || isPlainSpecial(it) || it.store === 'ALDI') ? t('special_badge') : t('cmp3_regular');
         const cheapest = high - low > 0.05 && each - low < 0.005;
         return `

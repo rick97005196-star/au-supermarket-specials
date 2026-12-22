@@ -130,6 +130,16 @@ def main(argv=()):
         print("This week's Coles regular prices are being read on Rick's computer - nothing to do here")
         return 0
 
+    if not local:
+        # Coles has refused the cloud for hours (9 Dec 2026 onward: HTTP 403 on every first page): do not knock,
+        # the progress (category and page) stays, and the run goes on from there once the specials update gets
+        # a normal answer again. Never around the refusal.
+        from scrapers import site_status
+        since = site_status.skip_reading('coles')
+        if since:
+            print(f"::notice::Coles 官網從 {since}（UTC）起拒絕讀取：這次不讀，進度保留在 "
+                  f"{prog.get('dep') or FOOD[0]} 第 {prog.get('page') or 1} 頁，官網放行後自動接著讀")
+            return 0
     pages, _ = read_pages(prog, FOOD, read_page, LOCAL_BUDGET if local else TIME_BUDGET)
     if not pages:
         print("::warning::Coles answered no page - nothing changed")

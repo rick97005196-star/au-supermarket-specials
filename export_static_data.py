@@ -261,9 +261,10 @@ except Exception as _e:
 try:
     with open('data/catch_up.json', encoding='utf-8') as _f:
         _cu = json.load(_f)
-    if _cu.get('needed') and any(w.startswith('Coles') for w in _cu.get('why') or []):
-        # refused for long (9-13 Dec 2026: days): "complete within a day" would not be true - say what is shown
-        _cref = _ss.failing_since('coles', 6)
+    # refused for long (9-13 Dec 2026: days): "complete within a day" would not be true - say what is shown.
+    # After 2 days of refusal catch-up mode is off (no extra updates), but the notice stays while it refuses us.
+    _cref = _ss.failing_since('coles', 6)
+    if (_cu.get('needed') or _cref) and any(w.startswith('Coles') for w in _cu.get('why') or []):
         stats['notices'].append({'store': 'Coles', 'kind': 'refused', 'since': _cref} if _cref
                                 else {'store': 'Coles', 'kind': 'filling'})
 except Exception:

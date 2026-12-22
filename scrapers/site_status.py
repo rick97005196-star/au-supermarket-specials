@@ -138,3 +138,16 @@ def alert_once(site, hours, now=None, path=None, data=None):
     with open(path, 'w', encoding='utf-8') as f:
         json.dump(d, f, ensure_ascii=False, indent=1, sort_keys=True)
     return 'send'
+
+
+def skip_reading(site, hours=6, fresh_hours=6, now=None, path=None, data=None):
+    """For the weekly regular-price readers: the start time (ISO, UTC) when the specials update has found this
+    website down or refusing us for `hours` or more AND looked again within the last `fresh_hours`; else ''.
+    Then the reader does not knock at all this run: the saved list stays, nothing fails, and the first normal
+    answer the specials update gets (it looks at least every few hours) lets the reader go on by itself."""
+    d = data if data is not None else load(path)
+    since = failing_since(site, hours, now=now, data=d)
+    checked = _parse((d.get(site) or {}).get('checked') or '')
+    if not since or not checked or ((now or _now()) - checked).total_seconds() > fresh_hours * 3600:
+        return ''
+    return since
