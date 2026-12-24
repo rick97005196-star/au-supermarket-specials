@@ -1,10 +1,10 @@
 {
  "_說明": "全站資料健康檢查（scripts/site_health.py，每 3 小時）。problems＝連續兩次檢查都看到、已通知的問題；pending＝這次看到的問題代號（下次還在才通知）；info＝已知、網站上已有說明的狀況。狀態有變才存檔，沒變每天存一次。",
- "checked_at": "2026-12-24T06:27:31Z",
- "saved_at": "2026-12-24T06:27:31Z",
+ "checked_at": "2026-12-24T09:27:35Z",
+ "saved_at": "2026-12-24T09:27:35Z",
  "problems": [
   "全澳打工職缺：職缺已經 3 天沒更新（最後 2026-12-21；每天清晨的雲端更新可能沒跑）",
-  "全澳打工職缺：Threads 徵人貼文已經 83 小時沒更新"
+  "全澳打工職缺：Threads 徵人貼文已經 86 小時沒更新"
  ],
  "pending": [
   "jobs:stale",
@@ -26,7 +26,7 @@
   {
    "name": "超市特價",
    "ok": true,
-   "detail": "ALDI 101、Coles 231、Woolworths 101 件；資料變動：6 小時前；自動更新跑完：不到 1 小時前"
+   "detail": "ALDI 101、Coles 231、Woolworths 101 件；資料變動：9 小時前；自動更新跑完：3 小時前"
   },
   {
    "name": "Chemist Warehouse",
