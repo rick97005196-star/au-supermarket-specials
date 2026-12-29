@@ -68,14 +68,14 @@
   ],
   "QLD": [
    {
-    "date_range": "Fri 25 Dec 2026 - Tue 29 Dec 2026",
-    "id": 69558,
-    "url": "https://www.salefinder.com.au/coles-catalogue/coles-catalogue-qld-metro/69558/list"
-   },
-   {
     "date_range": "Wed 30 Dec 2026 - Tue 5 Jan 2027",
     "id": 69684,
     "url": "https://www.salefinder.com.au/coles-catalogue/coles-catalogue-qld-metro/69684/list"
+   },
+   {
+    "date_range": "Fri 25 Dec 2026 - Tue 29 Dec 2026",
+    "id": 69558,
+    "url": "https://www.salefinder.com.au/coles-catalogue/coles-catalogue-qld-metro/69558/list"
    },
    {
     "date_range": "Wed 16 Dec 2026 - Thu 24 Dec 2026",
@@ -180,6 +180,11 @@
  "Woolworths": {
   "ACT": [
    {
+    "date_range": "Wed 30 Dec 2026 - Tue 5 Jan 2027",
+    "id": 69678,
+    "url": "https://www.salefinder.com.au/woolworths-catalogue/weekly-catalogue-nsw/69678/list"
+   },
+   {
     "date_range": "Wed 23 Dec 2026 - Tue 29 Dec 2026",
     "id": 69587,
     "url": "https://www.salefinder.com.au/woolworths-catalogue/weekly-catalogue-nsw/69587/list"
@@ -191,6 +196,11 @@
    }
   ],
   "NSW": [
+   {
+    "date_range": "Wed 30 Dec 2026 - Tue 5 Jan 2027",
+    "id": 69678,
+    "url": "https://www.salefinder.com.au/woolworths-catalogue/weekly-catalogue-nsw/69678/list"
+   },
    {
     "date_range": "Wed 23 Dec 2026 - Tue 29 Dec 2026",
     "id": 69587,
@@ -204,6 +214,11 @@
   ],
   "NT": [
    {
+    "date_range": "Wed 30 Dec 2026 - Tue 5 Jan 2027",
+    "id": 69680,
+    "url": "https://www.salefinder.com.au/woolworths-catalogue/weekly-catalogue-nt/69680/list"
+   },
+   {
     "date_range": "Wed 23 Dec 2026 - Tue 29 Dec 2026",
     "id": 69589,
     "url": "https://www.salefinder.com.au/woolworths-catalogue/weekly-catalogue-nt/69589/list"
@@ -215,6 +230,11 @@
    }
   ],
   "QLD": [
+   {
+    "date_range": "Wed 30 Dec 2026 - Tue 5 Jan 2027",
+    "id": 69637,
+    "url": "https://www.salefinder.com.au/woolworths-catalogue/weekly-catalogue-qld/69637/list"
+   },
    {
     "date_range": "Wed 23 Dec 2026 - Tue 29 Dec 2026",
     "id": 69522,
@@ -228,6 +248,11 @@
   ],
   "SA": [
    {
+    "date_range": "Wed 30 Dec 2026 - Tue 5 Jan 2027",
+    "id": 69677,
+    "url": "https://www.salefinder.com.au/woolworths-catalogue/weekly-catalogue-sa/69677/list"
+   },
+   {
     "date_range": "Wed 23 Dec 2026 - Tue 29 Dec 2026",
     "id": 69571,
     "url": "https://www.salefinder.com.au/woolworths-catalogue/weekly-catalogue-sa/69571/list"
@@ -239,6 +264,11 @@
    }
   ],
   "TAS": [
+   {
+    "date_range": "Wed 30 Dec 2026 - Tue 5 Jan 2027",
+    "id": 69679,
+    "url": "https://www.salefinder.com.au/woolworths-catalogue/weekly-catalogue-tas/69679/list"
+   },
    {
     "date_range": "Wed 23 Dec 2026 - Tue 29 Dec 2026",
     "id": 69588,
@@ -252,6 +282,11 @@
   ],
   "VIC": [
    {
+    "date_range": "Wed 30 Dec 2026 - Tue 5 Jan 2027",
+    "id": 69675,
+    "url": "https://www.salefinder.com.au/woolworths-catalogue/weekly-catalogue-vic/69675/list"
+   },
+   {
     "date_range": "Wed 23 Dec 2026 - Tue 29 Dec 2026",
     "id": 69569,
     "url": "https://www.salefinder.com.au/woolworths-catalogue/weekly-catalogue-vic/69569/list"
@@ -263,6 +298,11 @@
    }
   ],
   "WA": [
+   {
+    "date_range": "Wed 30 Dec 2026 - Tue 5 Jan 2027",
+    "id": 69676,
+    "url": "https://www.salefinder.com.au/woolworths-catalogue/weekly-catalogue-wa/69676/list"
+   },
    {
     "date_range": "Wed 23 Dec 2026 - Tue 29 Dec 2026",
     "id": 69570,
@@ -280,7 +320,7 @@
    "full_discovery": 1798532275.8976307
   },
   "Woolworths": {
-   "full_discovery": 1798532326.2935588
+   "full_discovery": 1798550262.2258193
   }
  }
 }
