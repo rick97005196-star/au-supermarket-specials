@@ -3977,8 +3977,17 @@ function parseWeekRange(text) {
     }
     m = [...text.matchAll(/(\d{1,2})\/(\d{1,2})/g)];
     if (m.length >= 2) {
-        const ys = year, ye = Number(m[1][1]) < Number(m[0][1]) ? year + 1 : year;
-        return { start: iso(ys, m[0][1], m[0][2]), end: iso(ye, m[1][1], m[1][2]) };
+        // No year is written: the week is the one closest to today. On 31 Dec '(01/06 - 01/12)' is next January,
+        // on 1 Jan '(12/30 - 01/05)' started last December (a fixed "this year" was wrong around New Year).
+        const t = Date.parse(_brisbaneToday() + 'T00:00:00Z');
+        const wrap = Number(m[1][1]) < Number(m[0][1]) ? 1 : 0;      // the week runs over New Year
+        let best = null;
+        for (const ys of [year - 1, year, year + 1]) {
+            const r = { start: iso(ys, m[0][1], m[0][2]), end: iso(ys + wrap, m[1][1], m[1][2]) };
+            const gap = Math.min(Math.abs(Date.parse(r.start + 'T00:00:00Z') - t), Math.abs(Date.parse(r.end + 'T00:00:00Z') - t));
+            if (!best || gap < best.gap) best = { r, gap };
+        }
+        return best.r;
     }
     return null;
 }
