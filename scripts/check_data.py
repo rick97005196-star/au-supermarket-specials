@@ -84,24 +84,94 @@ def fingerprint(items, stats, translations):
     return h.hexdigest()
 
 
-def range_end(date_range):
+def _nearest_year(month, day, today):
+    """A date written without its year ('01/05', '5 Jan') is the one closest to today: on 31 Dec 2026, '01/05'
+    is 5 Jan 2027 - not 5 Jan 2026 (that mistake took every ALDI product off the site on 30 Dec 2026)."""
+    best = None
+    for y in (today.year - 1, today.year, today.year + 1):
+        try:
+            d = dt.date(y, month, day)
+        except ValueError:      # 29 Feb in a year that has none
+            continue
+        if best is None or abs((d - today).days) < abs((best - today).days):
+            best = d
+    return best
+
+
+def range_end(date_range, today=None):
+    """Last day of 'Wed 30 Dec 2026 - Tue 5 Jan 2027' or of ALDI's '(12/30 - 01/05)'; None when unreadable.
+    A date without a year is taken as the one closest to today (see _nearest_year)."""
+    today = today or today_au()
     m = re.findall(r'(\d{1,2})\s+([A-Za-z]{3})[a-z]*\s*(\d{4})?', date_range or '')
     if len(m) >= 2:
         d, mon, yr = m[1]
         try:
-            return dt.datetime.strptime(f"{d} {mon} {yr or dt.date.today().year}", "%d %b %Y").date()
+            if yr:
+                return dt.datetime.strptime(f"{d} {mon} {yr}", "%d %b %Y").date()
+            return _nearest_year(dt.datetime.strptime(f"1 {mon} 2000", "%d %b %Y").month, int(d), today)
         except ValueError:
             return None
     m = re.findall(r'(\d{1,2})/(\d{1,2})', date_range or '')  # ALDI "(09/23 - 09/29)"
     if len(m) >= 2:
-        mo, d = int(m[1][0]), int(m[1][1])
-        today = dt.date.today()
         try:
-            end = dt.date(today.year, mo, d)
-            return end if (end - today).days < 200 else dt.date(today.year - 1, mo, d)
+            return _nearest_year(int(m[1][0]), int(m[1][1]), today)
         except ValueError:
             return None
     return None
+
+
+ALERT_STATE = os.path.join(ROOT, 'data', 'alert_state.json')
+ALERT_REMIND_HOURS = 72    # a problem that keeps the site from updating is told again after 3 days
+ALERT_FORGET_HOURS = 6     # a problem not seen for this long is over: if it comes back it is told again
+
+
+def alert_key(text):
+    """The same problem keeps the same key while only its numbers change ('2584 件' -> '2590 件')."""
+    return re.sub(r'\d+(?:[.,:/-]\d+)*', '#', text or '')[:160]
+
+
+def alerts_to_send(problems, block=False, now=None, path=None):
+    """Each problem is told to the owner ONCE while it lasts (the run is marked failed -> one email), instead of
+    on every update (30 Dec 2026: one ALDI problem sent 37 emails in a day). Later updates with the same problem
+    only write a notice on the run page. Told again: when it went away for 6 hours and came back, or - only when
+    the site is being held back - every 3 days. Returns (to send now, already told); saves data/alert_state.json."""
+    path = path or ALERT_STATE
+    now = now or dt.datetime.now(dt.timezone.utc)
+    try:
+        state = load(path)
+        if not isinstance(state, dict):
+            state = {}
+    except (OSError, ValueError):
+        state = {}
+
+    def age(iso):
+        try:
+            return (now - dt.datetime.fromisoformat(iso)).total_seconds() / 3600
+        except (TypeError, ValueError):
+            return 1e9
+
+    stamp = now.isoformat(timespec='seconds')
+    send, quiet, seen = [], [], set()
+    for p in problems:
+        k = alert_key(p)
+        if k in seen:
+            continue
+        seen.add(k)
+        e = state.get(k)
+        if e and age(e.get('seen')) > ALERT_FORGET_HOURS:
+            e = None            # it was over; this is a new occurrence
+        if e is None or (block and age(e.get('sent')) >= ALERT_REMIND_HOURS):
+            e = {'first': (e or {}).get('first') or stamp, 'sent': stamp}
+            send.append(p)
+        else:
+            quiet.append(p)
+        e['seen'], e['text'] = stamp, p[:200]
+        state[k] = e
+    state = {k: e for k, e in state.items() if k in seen or age(e.get('seen')) <= ALERT_FORGET_HOURS}
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(state, f, ensure_ascii=False, indent=1, sort_keys=True)
+    return send, quiet
 
 
 def today_au():
@@ -136,7 +206,7 @@ def item_check():
         for it in items:
             st = it.get('store')
             totals[st] = totals.get(st, 0) + 1
-            why = item_problems(it, today, range_end)
+            why = item_problems(it, today, lambda r: range_end(r, today))
             if why:
                 # Everyday Market products from the saved catalogue are expected (the scraper skips them from now
                 # on): they are removed but do not count as "the data looks broken"
@@ -207,7 +277,7 @@ def pre():
         key = (store, 'current')
         n, p = now_c.get(key, 0), prev_c.get(key, 0)
         if store in NO_BLOCK_STORES:
-            prev_end = range_end(prev_r.get(key))
+            prev_end = range_end(prev_r.get(key), today)
             if p >= 20 and n == 0 and prev_end and prev_end < today:
                 print(f"::notice::{store} 這一檔型錄已結束（{prev_r.get(key)}），下一檔還沒公布，暫時 0 件")
             elif p >= 20 and (n == 0 or (now_r.get(key) == prev_r.get(key) and n < p * 0.5)):
@@ -225,7 +295,7 @@ def pre():
     # Layer 3: data that is getting old = the scraper is probably broken
     for store in STORES:
         rng = now_r.get((store, 'current'))
-        end = range_end(rng)
+        end = range_end(rng, today)
         if end and (today - end).days >= 2:   # a day of grace for the Wednesday switch-over
             problems.append(f"{store} 本週特價的檔期已過期（{rng}），可能是超市網站改版導致抓不到新資料")
     # Coles website half-price list: after the Wednesday reset it should be refilled by noon.
@@ -351,9 +421,16 @@ def pre():
     print("本週件數:", {f"{s}/{p}": n for (s, p), n in sorted(now_c.items())})
     out('changed', 'true' if changed and not block else 'false')
     out('block', 'true' if block else 'false')
-    out('alert', ' | '.join(problems))
-    for p in problems:
+    try:
+        send, told = alerts_to_send(problems, block)
+    except Exception as e:      # the reminder memory must never hide a problem
+        print(f"[WARN] alert memory skipped: {e}")
+        send, told = problems, []
+    out('alert', ' | '.join(send))
+    for p in send:
         print(f"::warning::{p}")
+    for p in told:
+        print(f"::notice::（同一個問題已通知過，這次不再寄信）{p}")
 
 
 def post():

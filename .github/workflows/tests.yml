@@ -65,6 +65,8 @@ jobs:
         run: python tests/test_check_timer.py
       - name: Per-product rules (item_rules.py)
         run: python tests/test_item_rules.py
+      - name: Week over New Year (跨年檔期) and one email per problem (同一個問題只通知一次)
+        run: python tests/test_year_end.py
       - name: Unknown-product placement test
         run: python tests/test_category_hints.py
       - name: Visitor-interest order test
