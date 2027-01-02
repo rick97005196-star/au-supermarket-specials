@@ -49,6 +49,8 @@ TIME_BUDGET = 55 * 60        # seconds a run reads; the whole week is about 630 
 # one regular price in the list file (a list, not a dict: the file stays about half the size)
 ROW = ('id', 'title', 'price', 'price_display', 'unit_price', 'image_url', 'product_url', 'category')
 MIN_ROWS = 5000              # a full week has about 15,000; fewer means the pages changed - keep last week's
+BROWSE_MIN_ROWS = 3000       # browse.woolworths.com.au has 9 food depts (~5,500+ plain regular items, no liquor)
+DROP_FLOOR = 0.4             # anti-wipeout: refuse >60% drop relative to previous saved list of same source
 
 
 def is_fresh(updated_at, today):
@@ -127,14 +129,18 @@ def browse(s, dep, n):
     return rows, bool(prods) and n < math.ceil(int(data.get('TotalRecordCount') or 0) / PAGE_SIZE)
 
 
-def read_pages(prog, names, read_page, budget):
-    """Reads the departments in `names` page by page from where `prog` stopped, for at most `budget` seconds.
+def read_pages(prog, names, read_page, budget, *, max_pages=None, on_checkpoint=None, checkpoint_every=5):
+    """Reads the departments in `names` page by page from where `prog` stopped, for at most `budget` seconds
+    (and at most `max_pages` pages when set).
     read_page(name, n) gives (rows, more pages?), or None when the shop stops answering.
-    Updates prog (dep, page, rows, done); returns (pages read, refused?)."""
+    Updates prog (dep, page, last_completed_dep, last_completed_page, rows, done); returns (pages read, refused?)."""
     rows = {r[0]: r for r in prog.get('rows') or []}
     i, n = (names.index(prog['dep']), prog.get('page') or 1) if prog.get('dep') in names else (0, 1)
     start, pages, refused = time.monotonic(), 0, False
     while i < len(names):
+        if max_pages is not None and pages >= max_pages:
+            print(f"Batch limit reached after {pages} pages - next run resumes at {names[i]} page {n}")
+            break
         if time.monotonic() - start > budget:
             print(f"Time is up after {pages} pages - the rest waits for the next run")
             break
@@ -146,9 +152,20 @@ def read_pages(prog, names, read_page, budget):
         for r in page_rows:
             rows.setdefault(r[0], r)
         pages += 1
+        completed_dep, completed_page = names[i], n
         if pages % 50 == 0:
             print(f"  {pages} pages, {len(rows)} regular prices so far ({names[i]} page {n})", flush=True)
         i, n = (i, n + 1) if more else (i + 1, 1)
+        prog.update(
+            dep=names[i] if i < len(names) else None,
+            page=n,
+            last_completed_dep=completed_dep,
+            last_completed_page=completed_page,
+            rows=list(rows.values()),
+            done=i >= len(names),
+        )
+        if on_checkpoint and checkpoint_every and pages % checkpoint_every == 0 and not prog['done']:
+            on_checkpoint(prog)
     prog.update(dep=names[i] if i < len(names) else None, page=n, rows=list(rows.values()), done=i >= len(names))
     return pages, refused
 
@@ -179,34 +196,130 @@ def keep_for_compare(rows):
     return sorted(match('keep', items), key=lambda x: x['id'])
 
 
+def _anti_wipeout_ok(new_rows, existing_path, min_rows, *, source_name=''):
+    """Site-wide anti-wipeout guard: never overwrite valid regular-price data with 0 or an abnormal collapse."""
+    if not new_rows or len(new_rows) < min_rows:
+        return False, f"only {len(new_rows)} regular prices (minimum {min_rows})"
+    old = load_json(existing_path)
+    old_items = old.get('items') if isinstance(old, dict) else None
+    if isinstance(old_items, list) and len(old_items) >= min_rows:
+        # Compare strictly against same source (switching main -> browse legitimately has no liquor dept)
+        old_src = old.get('source') or 'www.woolworths.com.au'
+        new_src = source_name or 'www.woolworths.com.au'
+        if old_src == new_src and len(new_rows) < len(old_items) * DROP_FLOOR:
+            return False, f"abnormal drop from {len(old_items)} to {len(new_rows)} ({new_src})"
+    return True, ''
+
+
 def rematch():
     lst = load_json(LIST)
     kept = keep_for_compare(lst.get('items') or [])
     if not kept:
         print("::warning::No saved Woolworths regular price matches this week's specials - regular.json is kept")
         return 0
-    # the list's own date: the website drops regular prices older than 15 days by it
-    save_json(OUT, {'updated_at': lst['updated_at'], 'items': kept})
+    # the list's own date & pricing basis: the website drops regular prices older than 15 days by it
+    payload = {'updated_at': lst['updated_at'], 'items': kept}
+    for k in ('price_basis', 'price_state', 'source'):
+        if lst.get(k):
+            payload[k] = lst[k]
+    save_json(OUT, payload)
     print(f"{len(kept)} of the {len(lst['items'])} saved Woolworths regular prices are kept for the price compare")
     return 0
 
 
-def main():
+def _run_browse(prog, today, *, state='QLD', max_pages=None, dry_run=False):
+    """Read QLD indicative state regular prices from https://browse.woolworths.com.au/."""
+    from scrapers import woolies_browse as wb
+    st = (state or wb.DEFAULT_STATE).strip().upper()
+    updated = today.isoformat()
+    dep_map = dict(wb.BROWSE_FOOD)
+    names = [slug for slug, _ in wb.BROWSE_FOOD]
+
+    if prog.get('source') != wb.SOURCE_NAME or prog.get('price_state') != st:
+        prog = {'started': updated, 'source': wb.SOURCE_NAME, 'price_state': st, 'price_basis': wb.PRICE_BASIS}
+
+    s = wb.make_session()
+    pages, refused = read_pages(
+        prog,
+        names,
+        lambda slug, n: wb.browse_regular_page(
+            s, slug, dep_map[slug], n, state=st, updated_at=updated, row_fields=ROW, requester=polite
+        ),
+        TIME_BUDGET,
+        max_pages=max_pages,
+        on_checkpoint=(None if dry_run else lambda p: save_json(PROGRESS, p)),
+    )
+    if not pages:
+        print(f"::warning::Woolworths browse ({st}) answered no regular-price page - keeping existing list")
+        return 0
+    if dry_run:
+        print(f"[dry-run] Woolworths browse ({st}) regular prices: read {pages} pages, "
+              f"{len(prog['rows'])} plain regular items (next: {prog.get('dep')} page {prog.get('page')}, "
+              f"basis={wb.PRICE_BASIS}, state={st}, updated_at={updated}); nothing written")
+        return 0
+    if not prog['done']:
+        save_json(PROGRESS, prog)
+        print(f"Read {pages} browse ({st}) pages, {len(prog['rows'])} regular prices so far; next run starts at "
+              f"{prog['dep']} page {prog['page']} - requests {summary()}")
+        return 1 if refused else 0
+
+    rows = sorted(prog['rows'], key=lambda row: row[0])
+    min_rows = min(MIN_ROWS, BROWSE_MIN_ROWS)
+    ok, why = _anti_wipeout_ok(rows, LIST, min_rows, source_name=wb.SOURCE_NAME)
+    if not ok:
+        print(f"::error::Anti-wipeout guard (Woolworths browse {st}): {why} - keeping previous list & updated_at")
+        return 1
+    kept = keep_for_compare(rows)
+    meta = {'price_basis': wb.PRICE_BASIS, 'price_state': st, 'source': wb.SOURCE_NAME}
+    save_json(LIST, {'updated_at': updated, 'store': 'Woolworths', **meta, 'items': rows})
+    if kept:
+        save_json(OUT, {'updated_at': updated, **meta, 'items': kept})
+    save_json(PROGRESS, {'started': prog['started'], 'done': True, **meta})
+    if not kept:
+        print(f"::warning::None of the {len(rows)} browse ({st}) regular prices matched a Coles / ALDI special"
+              " - regular-woolworths.json updated, regular.json keeps previous copy")
+    else:
+        print(f"Saved {len(rows)} Woolworths browse ({st}, indicative state pricing) regular prices, "
+              f"{len(kept)} for price compare - requests {summary()}")
+    return 0
+
+
+def main(argv=()):
+    args = list(argv)
+    dry_run = '--dry-run' in args
+    max_pages = None
+    source_mode = os.environ.get('WOOLIES_SOURCE', 'auto').strip().lower()
+    browse_state = os.environ.get('WOOLIES_BROWSE_STATE', 'QLD').strip().upper()
+    for i, a in enumerate(args):
+        if a == '--max-pages' and i + 1 < len(args) and args[i + 1].isdigit():
+            max_pages = int(args[i + 1])
+        elif a == '--source' and i + 1 < len(args):
+            source_mode = args[i + 1].strip().lower()
+        elif a == '--state' and i + 1 < len(args):
+            browse_state = args[i + 1].strip().upper()
+    if dry_run and max_pages is None:
+        max_pages = 2
+
     today = _brisbane_today()
     prog = load_json(PROGRESS)
     if not is_fresh(prog.get('started'), today):        # a new week (specials change on Wednesday): start over
         prog = {'started': today.isoformat()}
-    if prog.get('done'):
+    if prog.get('done') and not dry_run:
         print("This week's Woolworths regular prices are already read - nothing to do")
         return 0
 
-    # Woolworths' website down (8 Dec 2026 onward: cyber incident, back only in 2027): do not knock, keep the
-    # saved list (static/data/regular-woolworths.json and regular.json stay as they are) and do not fail - one
-    # shop being down must not look like a broken update. The specials update keeps looking; its first normal
-    # answer clears the record and the next run here reads the week by itself.
     from scrapers import site_status
+    if source_mode == 'browse':
+        return _run_browse(prog, today, state=browse_state, max_pages=max_pages, dry_run=dry_run)
+
+    # Woolworths' main website down (8 Dec 2026 onward: cyber incident): when in 'auto' mode, switch to the
+    # temporary no-login browse site (browse.woolworths.com.au, QLD indicative state pricing) unless browse is
+    # ALSO known unavailable; in that case skip without a request and keep the saved list.
     since = site_status.skip_reading('woolworths')
     if since:
+        if source_mode == 'auto' and not site_status.skip_reading('woolworths_browse'):
+            print(f"::notice::Woolworths 主站自 {since}（UTC）起無法使用：暫改從 browse.woolworths.com.au（{browse_state} 州參考價）讀取平常價")
+            return _run_browse(prog, today, state=browse_state, max_pages=max_pages, dry_run=dry_run)
         print(f"::notice::Woolworths 官網從 {since}（UTC）起無法使用：這次不讀，保留已存的平常價清單"
               f"（{load_json(LIST).get('updated_at') or '無'}），官網恢復後自動補讀")
         return 0
@@ -223,6 +336,9 @@ def main():
         from scrapers.woolies_scraper import closed_page
         code = 'refused' if r is None else r.status_code
         if r is None or code in (403, 429, 502, 503, 504) or closed_page(r):
+            if source_mode == 'auto' and not site_status.skip_reading('woolworths_browse'):
+                print(f"::notice::Woolworths 主站分類清單無法讀取（{code}）：暫改用 browse.woolworths.com.au（{browse_state} 州參考價）")
+                return _run_browse(prog, today, state=browse_state, max_pages=max_pages, dry_run=dry_run)
             # the website is down or refused us: not a fault of this reader, the saved list stays
             print(f"::warning::Woolworths 官網沒有回應分類清單（{code}）：這次不讀，保留已存的平常價清單，下次再試")
             return 0
@@ -234,10 +350,16 @@ def main():
             print(f"::warning::Woolworths has no department called {name!r} any more - it is skipped")
     names = [name for name in FOOD if name in deps]
 
-    pages, refused = read_pages(prog, names, lambda name, n: browse(s, deps[name], n), TIME_BUDGET)
+    if prog.get('source') and prog.get('source') != 'www.woolworths.com.au':
+        prog = {'started': today.isoformat()}
+
+    pages, refused = read_pages(prog, names, lambda name, n: browse(s, deps[name], n), TIME_BUDGET, max_pages=max_pages)
     if not pages:
         print("::error::Woolworths answered no page - nothing changed")
         return 1
+    if dry_run:
+        print(f"[dry-run] Woolworths main regular prices: read {pages} pages, {len(prog['rows'])} items; nothing written")
+        return 0
     if not prog['done']:
         save_json(PROGRESS, prog)
         print(f"Read {pages} pages, {len(prog['rows'])} regular prices so far; next run starts at "
@@ -245,8 +367,9 @@ def main():
         return 1 if refused else 0
 
     rows = sorted(prog['rows'], key=lambda row: row[0])
-    if len(rows) < MIN_ROWS:
-        print(f"::error::Only {len(rows)} regular prices in the whole week (a full week has about 15,000) -"
+    ok, why = _anti_wipeout_ok(rows, LIST, MIN_ROWS, source_name='www.woolworths.com.au')
+    if not ok:
+        print(f"::error::Only {len(rows)} regular prices in the whole week ({why}) -"
               " Woolworths may have changed its pages; last week's lists are kept")
         return 1
     kept = keep_for_compare(rows)
@@ -265,4 +388,4 @@ def main():
 
 
 if __name__ == '__main__':
-    sys.exit(rematch() if sys.argv[1:] == ['--match'] else main())
+    sys.exit(rematch() if sys.argv[1:] == ['--match'] else main(sys.argv[1:]))

@@ -301,10 +301,12 @@ def scrape_coles_all_weeks(max_pages: int = 50) -> Dict[str, Dict[str, Any]]:
     res = scrape_all_regions('Coles', discover_coles_catalogues, scrape_coles_catalogue_items,
                              pick_current_and_next, max_pages=max_pages)
 
-    # The printed catalogue only shows ~300 highlights; coles.com.au lists every in-store Half Price
-    # special (~1,200). Add those (online-only deals are excluded inside scrape_coles_web_half_price).
+    # The printed catalogue (Salefinder) is always read first and kept as the public weekly catalogue
+    # fallback whenever coles.com.au triggers Error 16 / HTTP 403 / bot-check.
+    cat_count = len(res['current']['items'])
     try:
-        from scrapers.coles_web import scrape_coles_web_half_price
+        from scrapers.coles_web import scrape_coles_web_half_price, last_block_reason
+        from scrapers.polite import is_blocked
         if res['current']['items']:
             web = scrape_coles_web_half_price()
             existing = {it['title'].lower() for it in res['current']['items']}
@@ -318,6 +320,8 @@ def scrape_coles_all_weeks(max_pages: int = 50) -> Dict[str, Dict[str, Any]]:
                 elif it.get('store_category') and not by_title.get(it['title'].lower(), {}).get('store_category'):
                     by_title[it['title'].lower()]['store_category'] = it['store_category']   # catalogue copy learns the aisle
             print(f"Merged {added} Coles website in-store Half Price specials into Coles current week.")
+            if is_blocked('coles'):
+                print(f"::notice::Coles 官網觸發封鎖（{last_block_reason() or '403 / bot-check'}），已立即停止官網抓取並保留公開每週型錄（Salefinder）共 {cat_count} 筆特價作為備援。")
     except Exception as e:
         print(f"Error merging Coles website half price specials: {e}")
 

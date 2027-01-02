@@ -138,6 +138,11 @@ def check_super(stats, flag, run_hours, now):
         since = str(n.get('since') or '')[:10]
         if n.get('store') == 'Woolworths' and n.get('kind') == 'website_down':
             info.append(f'Woolworths 官網停擺中（{since} 起），超市網站只能列型錄特價，網站上已有說明')
+        elif n.get('store') == 'Woolworths' and n.get('kind') == 'indicative_state':
+            st_code = n.get('state') or 'QLD'
+            upd = n.get('updated_at') or ''
+            info.append(f'Woolworths 官網網購暫停（{since} 起），目前改用瀏覽頁 {st_code} 州參考價'
+                        + (f'（更新：{upd}）' if upd else '') + '，網站上已有說明')
         elif n.get('store') == 'Coles' and n.get('kind') == 'refused':
             info.append(f'Coles 官網拒絕本站讀取中（{since} 起），超市網站只能列型錄特價，網站上已有說明')
         elif n.get('store') == 'Coles' and n.get('kind') == 'filling':

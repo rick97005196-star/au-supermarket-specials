@@ -64,10 +64,14 @@ def _saved_items(store, period):
     """The specials already saved for a store and period, in the form the scrapers return."""
     import json
     from database import get_db
-    cols = ('title', 'price', 'price_display', 'was_price', 'save_amount', 'discount_desc', 'unit_price', 'image_url',
-            'category', 'product_url', 'regions', 'region_prices', 'sale_from', 'store_category')
-    out = []
     with get_db() as conn:
+        have_cols = {r[1] for r in conn.execute("PRAGMA table_info(specials)").fetchall()}
+        cols = ['title', 'price', 'price_display', 'was_price', 'save_amount', 'discount_desc', 'unit_price', 'image_url',
+                'category', 'product_url', 'regions', 'region_prices', 'sale_from', 'store_category']
+        for opt in ('price_basis', 'price_state', 'price_updated_at'):
+            if opt in have_cols:
+                cols.append(opt)
+        out = []
         for r in conn.execute(f"SELECT {', '.join(cols)} FROM specials WHERE store = ? AND period = ?", (store, period)):
             d = dict(r)
             d['regions'] = [x for x in (d.get('regions') or '').split(',') if x]
@@ -329,8 +333,8 @@ def update_all_stores(max_catalogue_pages: int = 50) -> Dict[str, Any]:
     try:
         from scrapers.polite import summary
         counts, blocked = summary()
-        names = {'salefinder': '型錄網站', 'woolworths': 'Woolworths', 'coles': 'Coles 官網', 'aldi': 'ALDI',
-                 'chemistwarehouse': 'Chemist Warehouse 型錄'}
+        names = {'salefinder': '型錄網站', 'woolworths': 'Woolworths', 'woolworths_browse': 'Woolworths 瀏覽頁(QLD)',
+                 'coles': 'Coles 官網', 'aldi': 'ALDI', 'chemistwarehouse': 'Chemist Warehouse 型錄'}
         txt = '、'.join(f"{names.get(k, k)} {v} 次" for k, v in counts.items()) or '0 次'
         print(f"::notice::本次更新對各網站的請求：{txt}" + (f"（被拒絕而停止：{'、'.join(names.get(k, k) for k in blocked)}）" if blocked else ''))
     except Exception:

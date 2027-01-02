@@ -830,7 +830,17 @@ function sanitizeProduct(it) {
 const OLD_LIST_DAYS = 75;
 function siteDown(store, stats) {
     const s = stats || globalStats;
-    return !!(s && Array.isArray(s.notices) && s.notices.some(n => n && n.kind === 'website_down' && n.store === store));
+    return !!(s && Array.isArray(s.notices) && s.notices.some(n => n && (n.kind === 'website_down' || n.kind === 'indicative_state') && n.store === store));
+}
+function isIndicativeStatePrice(it) {
+    return !!(it && (it.price_basis === 'indicative_state' || /browse\.woolworths\.com\.au/i.test(it.product_url || '')));
+}
+function indicativeMeta(it) {
+    if (!isIndicativeStatePrice(it)) return null;
+    const sp = globalStats && globalStats.store_pricing && globalStats.store_pricing[it.store];
+    const state = it.price_state || (sp && sp.price_state) || 'QLD';
+    const updated = it.price_updated_at || (sp && sp.updated_at) || '';
+    return { state, updated };
 }
 // 'fresh' (read in the last 15 days), 'old' (older, kept only because the website is down) or '' (not used)
 function listAge(f, store, stats) {
@@ -842,8 +852,11 @@ function listAge(f, store, stats) {
 function regularPrices(reg, stats) {
     const age = listAge(reg, 'Woolworths', stats);
     if (!age) return [];
+    const indMeta = reg.price_basis === 'indicative_state'
+        ? { price_basis: reg.price_basis, price_state: reg.price_state || 'QLD', price_updated_at: reg.updated_at || '' }
+        : null;
     return reg.items.map(sanitizeProduct).filter(it => it && it.price > 0)
-        .map(it => Object.assign(it, { period: 'current', _regular: true }, age === 'old' ? { _recent: reg.updated_at } : null));
+        .map(it => Object.assign(it, { period: 'current', _regular: true }, indMeta, age === 'old' ? { _recent: reg.updated_at } : null));
 }
 
 async function getStaticSpecials(force) {
@@ -899,7 +912,8 @@ async function ensureRegularList() {
     const catalogue = [];                        // this week's catalogue specials (SaleFinder, no product number)
     for (const it of rawSpecials || []) {
         if (it.period !== 'current') continue;
-        const w = /woolworths\.com\.au\/shop\/productdetails\/(\d+)/i.exec(it.product_url || '');
+        const w = /woolworths\.com\.au\/shop\/productdetails\/(\d+)/i.exec(it.product_url || '')
+            || /browse\.woolworths\.com\.au\/products\/[^?#]*-(\d+)(?:[?#]|$)/i.exec(it.product_url || '');
         const c = /coles\.com\.au\/product\/[^?#]*-(\d+)(?:[?#]|$)/i.exec(it.product_url || '');
         if (w) onSpecial.add('w' + w[1]); else if (c) onSpecial.add('c' + c[1]);
         else if (/salefinder\.com\.au/i.test(it.product_url || '')) catalogue.push(it);
@@ -911,10 +925,13 @@ async function ensureRegularList() {
         const age = listAge(f, store, stats);
         if (!age) return;
         const recent = f.kind === 'recent';
+        const indMeta = f.price_basis === 'indicative_state'
+            ? { price_basis: f.price_basis, price_state: f.price_state || 'QLD', price_updated_at: f.updated_at || '' }
+            : null;
         for (const row of f.items) {
             if (!Array.isArray(row)) continue;
             const it = sanitizeProduct(Object.assign(Object.fromEntries(REGULAR_ROW.map((k, j) => [k, row[j]])),
-                { store, was_price: 0, save_amount: 0, discount_desc: 'Regular Price', period: 'current' }));
+                { store, was_price: 0, save_amount: 0, discount_desc: 'Regular Price', period: 'current' }, indMeta));
             if (!it) continue;
             // "shelf": a Coles shelf price read this week (shown as 一般價), otherwise the week of its last special
             if (recent && row[8] !== 'shelf') it._recent = /^\d{4}-\d{2}-\d{2}$/.test(row[8]) ? row[8] : '-';
@@ -1096,7 +1113,15 @@ function renderStoreNotices() {
     };
     const lines = [];
     notes.forEach(n => {
-        if (n.kind === 'website_down' && n.store === 'Woolworths') lines.push(t('notice_woolies_down', { date: fmtDate(n.since) }));
+        if (n.kind === 'indicative_state' && n.store === 'Woolworths') {
+            const upd = n.updated_at || (globalStats && globalStats.data_updated_at ? globalStats.data_updated_at.slice(0, 10) : '');
+            lines.push(t('notice_woolies_indicative', {
+                date: fmtDate(n.since) || '12月8日',
+                state: n.state || 'QLD',
+                updated: upd,
+            }));
+        }
+        else if (n.kind === 'website_down' && n.store === 'Woolworths') lines.push(t('notice_woolies_down', { date: fmtDate(n.since) }));
         else if (n.kind === 'filling' && n.store === 'Coles') lines.push(t('notice_coles_filling'));
         else if (n.kind === 'refused' && n.store === 'Coles') lines.push(t('notice_coles_refused', { date: fmtDate(n.since) }));
     });
@@ -2899,8 +2924,16 @@ function renderSameProducts(item) {
         const each = _perItemPrice(it), up = unitPriceOf(it);
         const pd = String(it.price_display || '').replace(/\s+/g, ' ').trim();
         // ALDI's listed items are its Special Buys and Super Savers, apart from its everyday low prices
-        const status = it._regular ? (it._recent ? t('cmp3_regular_asof', { date: recentWeek(it._recent) }) : t('cmp3_regular_weekly')) : isEverydayPrice(it) ? t('everyday_badge')
-            : isRegularPrice(it) ? regularLabel(it) : (it.save_amount > 0 || isPlainSpecial(it) || it.store === 'ALDI') ? t('special_badge') : t('cmp3_regular');
+        const ind = indicativeMeta(it);
+        const indDate = ind && ind.updated ? recentWeek(ind.updated) || ind.updated : '';
+        const status = it._regular
+            ? (it._recent ? t('cmp3_regular_asof', { date: recentWeek(it._recent) })
+                : ind ? t('cmp3_regular_indicative', { state: ind.state, date: indDate }) : t('cmp3_regular_weekly'))
+            : isEverydayPrice(it) ? t('everyday_badge')
+            : isRegularPrice(it) ? (ind ? t('cmp3_regular_indicative', { state: ind.state, date: indDate }) : regularLabel(it))
+            : (it.save_amount > 0 || isPlainSpecial(it) || it.store === 'ALDI')
+                ? (ind ? t('cmp3_special_indicative', { state: ind.state, date: indDate }) : t('special_badge'))
+                : t('cmp3_regular');
         const cheapest = high - low > 0.05 && each - low < 0.005;
         return `
             <div class="aldi-cmp-row ${isThis ? 'is-this' : ''}" ${isThis || it._regular ? '' : 'role="button" tabindex="0"'} data-cmp-store="${st}">
@@ -3161,6 +3194,7 @@ function createProductCardElement(item) {
                         ${isRegularPrice(item) ? `<span class="p-regular">${regularLabel(item)}</span>` : ''}
                     </div>`}
                     ${plainUnit ? `<div class="p-unit num mt-0.5 truncate" title="${escAttr(unitPriceClean || plainUnit)}">${plainUnit}</div>` : ''}
+                    ${(() => { const ind = indicativeMeta(item); if (!ind) return ''; const d = recentWeek(ind.updated) || ind.updated; return `<div class="p-indicative num" title="${escAttr(t('indicative_modal_note', { state: ind.state, date: ind.updated || d }))}">${escHTML(d ? t('indicative_badge_date', { state: ind.state, date: d }) : t('indicative_badge', { state: ind.state }))}</div>`; })()}
                 </div>
                 <div class="p-qty"></div>
             </div>
@@ -3457,6 +3491,7 @@ function buildStoreSearchUrl(store, queryTerm, fallbackUrl = '') {
     if (store === 'Coles') {
         return `https://www.coles.com.au/search?q=${q}`;
     } else if (store === 'Woolworths') {
+        if (siteDown('Woolworths')) return `https://browse.woolworths.com.au/search?q=${q}`;
         return `https://www.woolworths.com.au/shop/search/products?searchTerm=${q}`;
     } else if (store === 'ALDI') {
         if (fallbackUrl && fallbackUrl.includes('aldi.com.au')) {
@@ -3508,7 +3543,8 @@ function getOfficialStoreUrl(item) {
     if (item.product_url) {
         if (item.product_url.includes('aldi.com.au') || 
             item.product_url.includes('coles.com.au/product') || 
-            item.product_url.includes('woolworths.com.au/shop/productdetails')) {
+            item.product_url.includes('woolworths.com.au/shop/productdetails') ||
+            item.product_url.includes('browse.woolworths.com.au/products/')) {
             return item.product_url;
         }
     }
@@ -3680,6 +3716,19 @@ function openProductModal(item) {
         saveBadge.classList.remove('hidden');
     } else {
         saveBadge.classList.add('hidden');
+    }
+
+    const indNote = document.getElementById('modalIndicativeNote');
+    if (indNote) {
+        const ind = indicativeMeta(item);
+        if (ind) {
+            const dt = ind.updated || (globalStats && globalStats.data_updated_at ? globalStats.data_updated_at.slice(0, 10) : '');
+            indNote.textContent = t('indicative_modal_note', { state: ind.state, date: dt });
+            indNote.classList.remove('hidden');
+        } else {
+            indNote.textContent = '';
+            indNote.classList.add('hidden');
+        }
     }
 
     // Unit price (ALDI: as $/kg or $/L, the number to judge ALDI by)

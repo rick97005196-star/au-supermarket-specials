@@ -121,7 +121,8 @@ def load_retailer_ranks(files=RANK_FILES):
                 mem = json.load(f)
         except Exception:
             continue
-        lists = [mem.get('items') or {}, (mem.get('more') or {}).get('items') or {}]
+        lists = [mem.get('items') or {}, (mem.get('more') or {}).get('items') or {},
+                 (mem.get('browse') or {}).get('items') or {}]
         lists += [g.get('items') or {} for g in (mem.get('groups') or {}).values()]
         for lst in lists:
             for it in lst.values():

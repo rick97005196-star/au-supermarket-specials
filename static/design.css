@@ -1499,6 +1499,10 @@ html:root .p-was .p-save, html:root .p-everyday, html:root .p-regular {
 html:root .p-was .p-save { color: var(--sale); background: var(--sale-soft); }
 html:root .p-everyday, html:root .tag.is-sale.is-everyday { color: var(--fresh); background: color-mix(in srgb, var(--fresh) 12%, transparent); }
 html:root .p-regular, html:root .tag.is-sale.is-regular { color: var(--ink-3); background: color-mix(in srgb, var(--ink-3) 14%, transparent); }
+html:root .p-indicative { display: inline-block; margin-top: 3px; padding: 1px 6px; border-radius: 4px; font-size: 12px; font-weight: 500; line-height: 1.35; color: #92400e; background: color-mix(in srgb, #f59e0b 14%, transparent); max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+html.dark .p-indicative { color: #fcd34d; background: color-mix(in srgb, #f59e0b 18%, transparent); }
+html:root .modal-indicative { margin: 4px 0 0; padding: 6px 10px; border-radius: 8px; font-size: 12px; line-height: 1.45; color: #92400e; background: color-mix(in srgb, #f59e0b 12%, transparent); border: 1px solid color-mix(in srgb, #d97706 28%, transparent); }
+html.dark .modal-indicative { color: #fcd34d; border-color: color-mix(in srgb, #f59e0b 35%, transparent); }
 .price-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .type-key { display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 2px; }
 .type-key.key-sp { background: var(--sale); }

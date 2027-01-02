@@ -192,6 +192,15 @@ def main(argv, today=None):
     learned = remember(mem, specials, today)
     rows = recent_rows(mem, specials, today, shelf_rows(load(PROGRESS), today, load(SHELF)))
     save(MEMORY, {'updated_at': today.isoformat(), 'items': mem})
+    # Anti-wipeout: never overwrite a populated regular-coles-recent.json with 0 or an abnormal >60% collapse
+    old_list = load(LIST)
+    old_items = (old_list or {}).get('items') if isinstance(old_list, dict) else None
+    if isinstance(old_items, list) and old_items and (
+        len(rows) == 0 or (len(old_items) >= 50 and len(rows) < len(old_items) * 0.4)
+    ):
+        print(f"::warning::Anti-wipeout guard (Coles recent): kept {len(old_items)} saved items "
+              f"(new count {len(rows)}, updated_at={old_list.get('updated_at')})")
+        return 0
     save(LIST, {'updated_at': today.isoformat(), 'store': 'Coles', 'kind': 'recent', 'items': rows})
     print(f'Coles recent regular prices: {learned} learned this time, {len(mem)} remembered, '
           f'{len(rows)} listed (not on special this week)')

@@ -813,48 +813,174 @@ def woolies_groups_remembered():
     return out
 
 
+def woolies_browse_remembered(state=None, max_pages=None):
+    """Temporary fallback when www.woolworths.com.au online shopping is closed:
+    reads QLD indicative state pricing specials & offers from https://browse.woolworths.com.au/collections/specials
+    and caches them in data/woolies_web.json under 'browse' (separate from main-site 'items'/'groups', so
+    restoring main-site store-accurate pricing later is automatic)."""
+    import json, time as _time
+    from scrapers.woolies_browse import DEFAULT_STATE, PRICE_BASIS, SOURCE_NAME, scrape_woolies_browse_specials
+    from scrapers.regions import _brisbane_today
+
+    st = (state or os.environ.get('WOOLIES_BROWSE_STATE') or DEFAULT_STATE).strip().upper()
+    week = woolies_week_start()
+    try:
+        with open(WOOLIES_MEMORY, encoding='utf-8') as f:
+            mem = json.load(f)
+    except Exception:
+        mem = {}
+    if not isinstance(mem, dict) or mem.get('week') != week:
+        prev_browse = (mem.get('browse') or {}).get('items') or {} if isinstance(mem, dict) else {}
+        mem = {'week': week, 'items': {}, 'last_full': 0}
+    else:
+        prev_browse = (mem.get('browse') or {}).get('items') or {}
+
+    browse = mem.get('browse') if isinstance(mem.get('browse'), dict) else {}
+    if browse.get('state') != st:
+        browse = {'state': st, 'source': SOURCE_NAME, 'price_basis': PRICE_BASIS, 'items': {}, 'last_full': 0}
+
+    now = _time.time()
+    if browse.get('items') and now - float(browse.get('last_full') or 0) < WOOLIES_REFRESH_HOURS * 3600:
+        print(f"Woolies browse ({st}): read completely {int((now - browse['last_full']) / 60)} min ago - "
+              f"using saved list ({len(browse['items'])} specials, indicative state pricing {browse.get('updated_at') or ''})")
+        return list(browse['items'].values())
+
+    switching = woolies_switching() and not browse.get('items')
+    if switching and prev_browse:
+        probe = scrape_woolies_browse_specials(state=st, max_pages=1)
+        if still_last_week(probe, prev_browse):
+            print(f"Woolies browse ({st}): Wednesday before 6am, browse site still lists last week - not kept this run")
+            return []
+
+    fresh = scrape_woolies_browse_specials(state=st, max_pages=max_pages)
+    complete = getattr(fresh, 'complete', False) and len(fresh) >= 50
+    if switching and prev_browse and (not complete or still_last_week(fresh, prev_browse)):
+        print(f"Woolies browse ({st}): Wednesday before 6am, {len(fresh)} read - still last week or incomplete, not kept")
+        return []
+
+    updated = getattr(fresh, 'updated_at', '') or _brisbane_today().isoformat()
+    old_items = browse.get('items') or {}
+    if complete:
+        # Anti-wipeout: if browse suddenly drops below 40% of this week's saved browse list, keep previous
+        if len(old_items) >= 100 and len(fresh) < len(old_items) * 0.4:
+            print(f"::warning::Woolies browse ({st}): abnormal drop ({len(fresh)} vs {len(old_items)} saved) - keeping previous list")
+        else:
+            browse['items'] = {it['title'].lower(): it for it in fresh}
+            browse['last_full'] = now
+            browse['updated_at'] = updated
+            browse['state'] = st
+            browse['source'] = SOURCE_NAME
+            browse['price_basis'] = PRICE_BASIS
+            print(f"Woolies browse ({st}): read completely ({len(fresh)} specials, indicative state pricing {updated}) and saved")
+    elif fresh:
+        for it in fresh:
+            browse.setdefault('items', {})[it['title'].lower()] = it
+        browse['updated_at'] = updated
+        browse['state'] = st
+        browse['source'] = SOURCE_NAME
+        browse['price_basis'] = PRICE_BASIS
+        print(f"Woolies browse ({st}): partial read ({len(fresh)} read) - {len(browse['items'])} specials kept for this week")
+    else:
+        print(f"::warning::Woolies browse ({st}): 0 items read - keeping {len(old_items)} previously saved items")
+
+    mem['browse'] = browse
+    os.makedirs(os.path.dirname(WOOLIES_MEMORY), exist_ok=True)
+    with open(WOOLIES_MEMORY, 'w', encoding='utf-8') as f:
+        json.dump(mem, f, ensure_ascii=False, indent=0, sort_keys=True)
+    return list((browse.get('items') or {}).values())
+
+
+def _current_week_date_range():
+    """Fallback Wed-Tue date range string when Salefinder catalogue is unavailable but browse.woolworths.com.au succeeded."""
+    import datetime as _dt
+    from scrapers.regions import _brisbane_today
+    today = _brisbane_today()
+    wed = today - _dt.timedelta(days=(today.weekday() - 2) % 7)
+    tue = wed + _dt.timedelta(days=6)
+    f = lambda d: f"{d.strftime('%a')} {d.day} {d.strftime('%b %Y')}"
+    return f"{f(wed)} - {f(tue)}"
+
+
 def scrape_woolies_all_weeks(max_pages: int = 50) -> Dict[str, Dict[str, Any]]:
-    """Scrapes Woolworths specials for both current week and next week (if available)."""
+    """Scrapes Woolworths specials for both current week and next week (if available).
+    Source mode controlled by WOOLIES_SOURCE env var:
+      * 'auto' (default): try www.woolworths.com.au; while online shopping is closed/unavailable,
+        automatically fall back to https://browse.woolworths.com.au/ (QLD indicative state pricing)
+        and automatically return to exact store prices once www.woolworths.com.au recovers.
+      * 'browse': always use browse.woolworths.com.au (QLD indicative state pricing).
+      * 'main':   only use www.woolworths.com.au (legacy behavior).
+    """
     from scrapers.regions import scrape_all_regions
+    from scrapers import polite, site_status
+    source_mode = os.environ.get('WOOLIES_SOURCE', 'auto').strip().lower()
+    browse_state = os.environ.get('WOOLIES_BROWSE_STATE', 'QLD').strip().upper()
+
     print("Scraping Woolworths (Current & Next Week, all states)...")
     res = scrape_all_regions('Woolworths', discover_woolies_catalogues, scrape_woolies_catalogue_items,
                              pick_current_and_next, max_pages=max_pages)
 
-    # Merge online Half Price specials (Kinder Bueno, snacks, confectionery, etc.)
-    try:
-        online_half = woolies_half_price_remembered()
-        existing_titles = {it['title'].lower() for it in res['current']['items']}
-        added = 0
-        by_title = {it['title'].lower(): it for it in res['current']['items']}
-        for oh in online_half:
-            if oh['title'].lower() not in existing_titles:
-                res['current']['items'].append(oh)
-                existing_titles.add(oh['title'].lower())
-                added += 1
-            elif oh.get('store_category') and not by_title.get(oh['title'].lower(), {}).get('store_category'):
-                by_title[oh['title'].lower()]['store_category'] = oh['store_category']   # catalogue copy learns the aisle
-        print(f"Merged {added} online Half Price specials into Woolworths current week specials.")
-    except Exception as e:
-        print(f"Error merging online half price specials: {e}")
+    main_added = 0
+    if source_mode != 'browse':
+        # Merge online Half Price specials from main www.woolworths.com.au
+        try:
+            online_half = woolies_half_price_remembered()
+            existing_titles = {it['title'].lower() for it in res['current']['items']}
+            added = 0
+            by_title = {it['title'].lower(): it for it in res['current']['items']}
+            for oh in online_half:
+                if oh['title'].lower() not in existing_titles:
+                    res['current']['items'].append(oh)
+                    existing_titles.add(oh['title'].lower())
+                    added += 1
+                elif oh.get('store_category') and not by_title.get(oh['title'].lower(), {}).get('store_category'):
+                    by_title[oh['title'].lower()]['store_category'] = oh['store_category']   # catalogue copy learns the aisle
+            main_added += added
+            print(f"Merged {added} online Half Price specials into Woolworths current week specials.")
+        except Exception as e:
+            print(f"Error merging online half price specials: {e}")
 
-    # Then the other specials lists (seasonal, lower shelf price, multi-buys, everyday low prices):
-    # a product already listed (catalogue or Half Price) keeps that entry
-    try:
-        existing_titles = {it['title'].lower() for it in res['current']['items']}
-        added = 0
-        for it in woolies_groups_remembered():
-            if it['title'].lower() not in existing_titles:
-                res['current']['items'].append(it)
-                existing_titles.add(it['title'].lower())
-                added += 1
-        print(f"Merged {added} more Woolworths specials (seasonal, lower shelf price, multi-buys, everyday low prices, price cuts).")
-    except Exception as e:
-        print(f"Error merging the other Woolworths specials lists: {e}")
+        # Then the other specials lists (seasonal, lower shelf price, multi-buys, everyday low prices):
+        # a product already listed (catalogue or Half Price) keeps that entry
+        try:
+            existing_titles = {it['title'].lower() for it in res['current']['items']}
+            added = 0
+            for it in woolies_groups_remembered():
+                if it['title'].lower() not in existing_titles:
+                    res['current']['items'].append(it)
+                    existing_titles.add(it['title'].lower())
+                    added += 1
+            main_added += added
+            print(f"Merged {added} more Woolworths specials (seasonal, lower shelf price, multi-buys, everyday low prices, price cuts).")
+        except Exception as e:
+            print(f"Error merging the other Woolworths specials lists: {e}")
 
-    # Did the Woolworths website answer this update? (scrapers/site_status.py: a notice on the site
-    # when it has been down for a while, e.g. the 8 Dec 2026 shutdown after a cyber incident)
+    # Temporary browse.woolworths.com.au (QLD indicative state pricing) when main site is closed/unavailable
+    use_browse = (
+        source_mode == 'browse'
+        or (source_mode == 'auto' and main_added == 0 and (polite.is_blocked('woolworths') or bool(site_status.outage('woolworths'))))
+    )
+    if use_browse:
+        try:
+            browse_items = woolies_browse_remembered(state=browse_state)
+            existing_titles = {it['title'].lower() for it in res['current']['items']}
+            by_title = {it['title'].lower(): it for it in res['current']['items']}
+            added = 0
+            for bi in browse_items:
+                k = bi['title'].lower()
+                if k not in existing_titles:
+                    res['current']['items'].append(dict(bi))
+                    existing_titles.add(k)
+                    added += 1
+                elif bi.get('store_category') and not by_title.get(k, {}).get('store_category'):
+                    by_title[k]['store_category'] = bi['store_category']
+            if browse_items and not res['current'].get('date_range'):
+                res['current']['date_range'] = _current_week_date_range()
+            print(f"Merged {added} Woolworths browse ({browse_state}, indicative state pricing) specials into current week.")
+        except Exception as e:
+            print(f"Error merging Woolworths browse ({browse_state}) specials: {e}")
+
+    # Did the Woolworths websites answer this update? (scrapers/site_status.py)
     try:
-        from scrapers import polite, site_status
         asked, blocked = polite.summary()
         if 'woolworths' in blocked:
             kind = site_status.reason_of(blocked['woolworths'])
@@ -862,6 +988,11 @@ def scrape_woolies_all_weeks(max_pages: int = 50) -> Dict[str, Dict[str, Any]]:
                                since=site_status.known_start('woolworths', blocked['woolworths']))
         elif asked.get('woolworths'):
             site_status.record('woolworths', True)
+        if 'woolworths_browse' in blocked:
+            kind = site_status.reason_of(blocked['woolworths_browse'])
+            site_status.record('woolworths_browse', False, f"{kind} ({blocked['woolworths_browse']})")
+        elif asked.get('woolworths_browse'):
+            site_status.record('woolworths_browse', True)
     except Exception as e:
         print(f"Woolworths website status not saved: {e}")
 

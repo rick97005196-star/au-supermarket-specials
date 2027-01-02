@@ -10,15 +10,24 @@ Polite downloading, shared by every scraper.
     the refusal - the next scheduled update simply tries again later, and the data already saved is
     used in the meantime.
 """
+import os
 import random
 import threading
 import time
 
+def _env_float(name, default):
+    try:
+        v = float(os.environ.get(name, ''))
+        return v if v >= 0 else default
+    except ValueError:
+        return default
+
 # seconds between two requests to the same site: (minimum, extra random part)
 PACE = {
     'salefinder': (2.0, 1.5),     # catalogue site (Coles & Woolworths printed catalogues)
-    'woolworths': (2.0, 1.5),     # Woolworths half-price list
-    'coles': (6.0, 3.0),          # coles.com.au half-price list (strict bot protection)
+    'woolworths': (2.0, 1.5),     # Woolworths main website
+    'woolworths_browse': (1.5, 1.0),  # browse.woolworths.com.au (QLD indicative state pricing)
+    'coles': (_env_float('COLES_PACE_MIN', 6.0), _env_float('COLES_PACE_EXTRA', 4.0)),  # coles.com.au (6-10s polite random pause)
     'aldi': (1.5, 1.0),
     'chemistwarehouse': (3.0, 2.0),   # Chemist Warehouse catalogue viewer (2-3 requests per update)
 }
