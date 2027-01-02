@@ -58,7 +58,12 @@ def coles_reasons(mem, week):
 def woolies_reasons(mem, week):
     """What is still missing from this week's Woolworths website lists."""
     from scrapers.woolies_scraper import WOOLIES_GROUPS
-    if mem.get('week') != week or not mem.get('items') or not mem.get('last_full'):
+    if mem.get('week') != week:
+        return ['Woolworths 半價清單這週還沒讀完']
+    browse = mem.get('browse') or {}
+    if browse.get('items') and browse.get('last_full'):
+        return []   # temporary browse.woolworths.com.au (QLD indicative state pricing) read completely this week
+    if not mem.get('items') or not mem.get('last_full'):
         return ['Woolworths 半價清單這週還沒讀完']
     groups = mem.get('groups') or {}
     missing = [name for slug, gid, name, kind in WOOLIES_GROUPS

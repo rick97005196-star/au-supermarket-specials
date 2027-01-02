@@ -61,6 +61,13 @@ def init_db():
         # that no category rule recognises (see categories.py)
         if 'store_category' not in columns:
             cursor.execute("ALTER TABLE specials ADD COLUMN store_category TEXT DEFAULT ''")
+        # Indicative state pricing metadata (e.g. Woolworths temporary browse.woolworths.com.au QLD)
+        if 'price_basis' not in columns:
+            cursor.execute("ALTER TABLE specials ADD COLUMN price_basis TEXT DEFAULT ''")
+        if 'price_state' not in columns:
+            cursor.execute("ALTER TABLE specials ADD COLUMN price_state TEXT DEFAULT ''")
+        if 'price_updated_at' not in columns:
+            cursor.execute("ALTER TABLE specials ADD COLUMN price_updated_at TEXT DEFAULT ''")
 
         cursor.execute("PRAGMA table_info(shopping_list)")
         sl_columns = [row[1] for row in cursor.fetchall()]
@@ -187,6 +194,11 @@ def save_specials(store: str, items: List[Dict[str, Any]], period: str = 'curren
         if allow_fewer:    # Wednesday before 6am: the website lists are not in yet, compare with the rest only
             cursor.execute('SELECT price, was_price, save_amount, discount_desc FROM specials WHERE store = ? AND period = ?', (store, period))
             base = sum(1 for r in cursor.fetchall() if not is_half_price(*r))
+        # Site-wide anti-wipeout guard (raw items check): never wipe existing valid data with 0 or an abnormal collapse
+        if existing_count > 0 and len(items) == 0:
+            msg = f"Anti-wipeout guard: {store} ({period}) kept {existing_count} existing items (new scrape returned 0 items)"
+            print(f"::warning::{msg}" if os.environ.get('GITHUB_ACTIONS') else f"⚠️ {msg}")
+            return existing_count
         if existing_count >= 20 and not new_week and (
             (not date_range and had_dated) or len(items) < base * 0.6
         ):
@@ -197,14 +209,12 @@ def save_specials(store: str, items: List[Dict[str, Any]], period: str = 'curren
             print(f"⚠️ Anti-wipeout guard triggered: {store} ({period}) has {existing_count} existing items, but scraper only found {len(items)}. Preserving existing database!")
             return existing_count
 
-        cursor.execute('DELETE FROM specials WHERE store = ? AND period = ?', (store, period))
-        
         insert_sql = '''
             INSERT INTO specials (
                 store, period, date_range, title, price, price_display, was_price, save_amount,
                 discount_desc, unit_price, image_url, category, product_url, is_popular, popularity_score, updated_at,
-                regions, region_prices, sale_from, store_category
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                regions, region_prices, sale_from, store_category, price_basis, price_state, price_updated_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         '''
         now = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
         rows = []
@@ -285,8 +295,32 @@ def save_specials(store: str, items: List[Dict[str, Any]], period: str = 'curren
                 ','.join(item.get('regions') or []),
                 json.dumps(item['region_prices'], ensure_ascii=False, separators=(',', ':')) if item.get('region_prices') else '',
                 item.get('sale_from') or '',
-                aisle
+                aisle,
+                (item.get('price_basis') or '').strip(),
+                (item.get('price_state') or '').strip(),
+                (item.get('price_updated_at') or '').strip(),
             ))
+
+        # Post-validation anti-wipeout guard BEFORE DELETE: if all or most scraped items failed validation
+        # (e.g. broken HTML -> $0 prices), preserve existing valid rows & original timestamps!
+        if existing_count > 0 and len(rows) == 0:
+            msg = f"Anti-wipeout guard (post-validation): {store} ({period}) kept {existing_count} existing items (0 valid rows after filtering {len(items)} items)"
+            print(f"::warning::{msg}" if os.environ.get('GITHUB_ACTIONS') else f"⚠️ {msg}")
+            return existing_count
+        if existing_count >= 20 and not new_week and len(rows) < base * 0.6:
+            msg = f"Anti-wipeout guard (post-validation): {store} ({period}) kept {existing_count} existing items (only {len(rows)} valid rows vs base {base})"
+            print(f"::warning::{msg}" if os.environ.get('GITHUB_ACTIONS') else f"⚠️ {msg}")
+            return existing_count
+        if existing_count > 400 and len(rows) < 300 and not new_week:
+            msg = f"Anti-wipeout guard (post-validation): {store} ({period}) kept {existing_count} existing items (only {len(rows)} valid rows)"
+            print(f"::warning::{msg}" if os.environ.get('GITHUB_ACTIONS') else f"⚠️ {msg}")
+            return existing_count
+        if existing_count >= 20 and new_week and len(rows) < 20:
+            msg = f"Anti-wipeout guard (new week post-validation): {store} ({period}) kept {existing_count} existing items (only {len(rows)} valid rows)"
+            print(f"::warning::{msg}" if os.environ.get('GITHUB_ACTIONS') else f"⚠️ {msg}")
+            return existing_count
+
+        cursor.execute('DELETE FROM specials WHERE store = ? AND period = ?', (store, period))
         cursor.executemany(insert_sql, rows)
         
         # Update metadata timestamp and date range

@@ -164,6 +164,44 @@ GOOD_REFRESH_HOURS = 24
 
 _read_any = []             # pages were read from the website in this update (site status)
 _session = []              # ONE browser identity for the whole update, shared by both lists
+_last_block = []           # most recent block reason (Error 16 / HTTP 403 / bot-check)
+
+_ERROR16_RE = re.compile(
+    r'error\s*16\b|blocked\s+by\s+our\s+security\s+service',
+    re.I,
+)
+_IMPERVA_RE = re.compile(r'incapsula\s+incident\s+id|_incapsula_resource', re.I)
+_INCIDENT_RE = re.compile(r'incident\s*id[^0-9a-z]*([0-9a-z-]+)', re.I)
+_BOT_CHECK_RE = re.compile(r'pardon\s+our\s+interruption|access\s+denied|request\s+unsuccessful', re.I)
+
+
+def last_block_reason():
+    return _last_block[-1] if _last_block else ''
+
+
+def detect_coles_block(status_code, text, url=''):
+    """Detect Imperva/Incapsula Error 16, HTTP 403, or bot-check pages on coles.com.au.
+    Returns a clear human-readable reason string, or None when the response looks valid.
+    Never flags a valid Coles Next.js page containing __NEXT_DATA__ on HTTP 200."""
+    body = text or ''
+    has_next = bool(NEXT_DATA.search(body))
+    if status_code == 200 and has_next:
+        return None
+    inc = _INCIDENT_RE.search(body)
+    inc_note = f" [incident {inc.group(1)}]" if inc else ''
+    if status_code == 403:
+        if _ERROR16_RE.search(body):
+            return f"Error 16 / HTTP 403 (Imperva security/region block{inc_note})"
+        return f"HTTP 403 (access blocked{inc_note})"
+    if _ERROR16_RE.search(body):
+        return f"Error 16 (Imperva security/region block, HTTP {status_code}{inc_note})"
+    if _BOT_CHECK_RE.search(body):
+        return f"bot-check page (Pardon Our Interruption / Imperva, HTTP {status_code}{inc_note})"
+    if _IMPERVA_RE.search(body):
+        return f"Imperva/Incapsula block (HTTP {status_code}{inc_note})"
+    if status_code == 200 and not has_next:
+        return f"bot-check page (no __NEXT_DATA__, HTTP 200{inc_note})"
+    return f"HTTP {status_code}"
 
 
 def _with_aisle(items):
@@ -179,25 +217,37 @@ def _switching():
 
 
 def _get(url):
-    """One page of a website list, or None when refused or shown the bot check."""
+    """One page of a website list, or None when refused or shown Error 16 / bot check.
+    On Error 16 / 403 / bot-check, stops immediately (zero retries) and writes a clear log."""
     from curl_cffi import requests as cffi
-    from scrapers.polite import request, mark_blocked
+    from scrapers.polite import request, mark_blocked, is_blocked
+    if is_blocked('coles'):
+        return None
     if not _session:
         _session.append(cffi.Session(impersonate='chrome'))
-    r = request('coles', lambda: _session[0].get(url, timeout=20))
-    if r is None or r.status_code != 200:
+    r = request('coles', lambda: _session[0].get(url, timeout=20), retries=0)
+    if r is None:
+        reason = 'unreachable or already blocked'
+        _last_block.append(reason)
+        print(f"::warning::Coles request stopped ({reason}): {url}")
         return None
-    m = NEXT_DATA.search(r.text or '')
+    body = r.text or ''
+    block_reason = detect_coles_block(r.status_code, body, str(getattr(r, 'url', url)))
+    if block_reason:
+        title = re.search(r'<title[^>]*>(.*?)</title>', body, re.S | re.I)
+        title_txt = re.sub(r'\s+', ' ', title.group(1)).strip()[:80] if title else ''
+        _last_block.append(block_reason)
+        print(f"::warning::Coles 觸發封鎖（{block_reason}），立即停止抓取不再重試 | "
+              f"status={r.status_code} bytes={len(body)} title='{title_txt}' url={url}")
+        mark_blocked('coles', block_reason)
+        return None
+    m = NEXT_DATA.search(body)
     if not m:
-        # what did the page say? A bot check ("Pardon Our Interruption") or a changed website (no product data)?
-        title = re.search(r'<title[^>]*>(.*?)</title>', r.text or '', re.S | re.I)
-        print(f"Coles website page without product data: status {r.status_code}, {len(r.text or '')} bytes, "
-              f"title '{(title.group(1).strip() if title else '')[:80]}', final address {str(getattr(r, 'url', ''))[:120]}")
-        mark_blocked('coles', 'bot-check page')         # "Pardon Our Interruption": stop here
         return None
     try:
         return json.loads(m.group(1))['props']['pageProps'].get('searchResults')
-    except Exception:
+    except Exception as e:
+        print(f"::warning::Coles __NEXT_DATA__ parse failed at {url}: {e}")
         return None
 
 

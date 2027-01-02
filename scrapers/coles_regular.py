@@ -34,7 +34,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from categories import classify_product  # noqa: E402
-from scrapers.coles_web import _get, _product  # noqa: E402
+from scrapers.coles_web import _get, _product, last_block_reason  # noqa: E402
 from scrapers.polite import summary  # noqa: E402
 from scrapers.regions import _brisbane_today, REGULAR_DESC  # noqa: E402
 from scrapers.woolies_regular import ROW, is_fresh, load_json, read_pages, save_json  # noqa: E402
@@ -49,7 +49,9 @@ FOOD = ['meat-seafood', 'fruit-vegetables', 'dairy-eggs-fridge', 'bakery', 'deli
 READ_DAYS = (3, 4, 5, 6)     # Thursday to Sunday
 TIME_BUDGET = 30 * 60        # seconds a run reads; the whole week is about 390 pages, 50 minutes
 MIN_ROWS = 5000              # a full week has about 10,000; fewer means the pages changed - keep last week's
+DROP_FLOOR = 0.4             # anti-wipeout: refuse >60% abnormal drop vs previous valid regular-coles.json
 LOCAL_BUDGET = 80 * 60       # on Rick's computer: the whole week in one sitting
+CHECKPOINT_EVERY = 5         # persist progress every N pages so crashes/blocks never restart from page 1
 TEST_PAGES = 10
 
 
@@ -70,7 +72,8 @@ def read_page(token, n):
     """Page n of one category as (rows, more pages?), or None when Coles stops answering."""
     data = _get(BROWSE.format(token, n))
     if data is None:
-        print(f"::warning::Coles stopped answering at {token} page {n} (bot check?) - the next run goes on from here")
+        why = last_block_reason() or 'bot check / 403'
+        print(f"::warning::Coles 在分類 {token} 第 {n} 頁觸發封鎖或停止回應（{why}）- 已立即停止，下次從此斷點接續")
         return None
     results = data.get('results') or []
     rows = []
@@ -107,30 +110,70 @@ def try_pages():
     return 1
 
 
+def _anti_wipeout_ok(rows):
+    """Never overwrite an existing valid regular-coles.json with 0 or an abnormal >60% collapse."""
+    if not rows or len(rows) < MIN_ROWS:
+        return False, f"only {len(rows)} regular prices (minimum {MIN_ROWS})"
+    old = load_json(LIST)
+    old_items = old.get('items') if isinstance(old, dict) else None
+    if isinstance(old_items, list) and len(old_items) >= MIN_ROWS and len(rows) < len(old_items) * DROP_FLOOR:
+        return False, f"abnormal drop from {len(old_items)} to {len(rows)}"
+    return True, ''
+
+
+def _parse_int_arg(argv, flag, default=None):
+    for i, a in enumerate(argv):
+        if a == flag and i + 1 < len(argv) and str(argv[i + 1]).isdigit():
+            return int(argv[i + 1])
+    return default
+
+
+def _parse_str_arg(argv, flag, default=None):
+    for i, a in enumerate(argv):
+        if a == flag and i + 1 < len(argv):
+            return str(argv[i + 1])
+    return default
+
+
 def main(argv=()):
-    local = '--local' in argv           # on Rick's computer: any day, the whole week in one sitting
-    if '--test' in argv:
+    args = list(argv)
+    local = '--local' in args           # on Rick's AU computer: any day, resumes from checkpoint
+    dry_run = '--dry-run' in args
+    reset = '--reset' in args
+    if '--test' in args:
         return try_pages()
+
+    env_batch = os.environ.get('COLES_BATCH_PAGES', '').strip()
+    max_pages = _parse_int_arg(args, '--max-pages', int(env_batch) if env_batch.isdigit() else None)
+    only_cat = _parse_str_arg(args, '--category')
+    start_page = _parse_int_arg(args, '--start-page')
+    if dry_run and max_pages is None:
+        max_pages = 2
+
     today = _brisbane_today()
-    if not local and today.weekday() not in READ_DAYS:
+    if not local and not dry_run and today.weekday() not in READ_DAYS:
         print("Coles regular prices are read Thursday to Sunday - nothing to do today")
         return 0
-    prog = load_json(PROGRESS)
+    prog = {} if reset else load_json(PROGRESS)
     if not is_fresh(prog.get('started'), today):        # a new week (specials change on Wednesday): start over
         last = prog
         prog = {'started': today.isoformat()}
-        # in the cloud a week is never finished (bot check after a few pages): go on where last week stopped,
-        # so the cloud does not read the same first pages every week
-        if not local and last.get('by') != 'local' and not last.get('done') and last.get('dep') in FOOD:
+        # Carry unfinished checkpoint (e.g. dairy-eggs-fridge page 42) into the next week so neither cloud nor
+        # local AU batches ever throw away partial progress and restart from page 1!
+        carry_ok = not last.get('done') and last.get('dep') in FOOD and (local or last.get('by') != 'local')
+        if carry_ok:
             prog.update(dep=last['dep'], page=last.get('page') or 1, carried=True)
-    if prog.get('done'):
+            if last.get('last_completed_page') is not None:
+                prog['last_completed_dep'] = last.get('last_completed_dep') or last['dep']
+                prog['last_completed_page'] = last['last_completed_page']
+    if prog.get('done') and not dry_run:
         print("This week's Coles regular prices are already read - nothing to do")
         return 0
-    if prog.get('by') == 'local' and not local:
+    if prog.get('by') == 'local' and not local and not dry_run:
         print("This week's Coles regular prices are being read on Rick's computer - nothing to do here")
         return 0
 
-    if not local:
+    if not local and not dry_run:
         # Coles has refused the cloud for hours (9 Dec 2026 onward: HTTP 403 on every first page): do not knock,
         # the progress (category and page) stays, and the run goes on from there once the specials update gets
         # a normal answer again. Never around the refusal.
@@ -140,7 +183,56 @@ def main(argv=()):
             print(f"::notice::Coles 官網從 {since}（UTC）起拒絕讀取：這次不讀，進度保留在 "
                   f"{prog.get('dep') or FOOD[0]} 第 {prog.get('page') or 1} 頁，官網放行後自動接著讀")
             return 0
-    pages, _ = read_pages(prog, FOOD, read_page, LOCAL_BUDGET if local else TIME_BUDGET)
+
+    # Dry-run or targeted single-category resume
+    categories = FOOD
+    if only_cat:
+        if only_cat not in FOOD:
+            print(f"::error::Unknown Coles category {only_cat!r} (valid: {', '.join(FOOD)})")
+            return 1
+        categories = [only_cat]
+        prog = dict(prog, dep=only_cat, page=start_page or (prog.get('page') if prog.get('dep') == only_cat else 1))
+    elif start_page is not None:
+        prog = dict(prog, page=start_page)
+
+    resume_dep = prog.get('dep') or categories[0]
+    resume_page = prog.get('page') or 1
+    env_label = 'dry-run' if dry_run else ('local' if local else 'cloud')
+    print(f"Coles regular ({env_label}): starting at {resume_dep} page {resume_page}"
+          + (f" (max {max_pages} pages)" if max_pages else ''))
+
+    def _checkpoint(p):
+        if not dry_run:
+            if local:
+                p['by'] = 'local'
+            save_json(PROGRESS, p)
+
+    pages, refused = read_pages(
+        prog,
+        categories,
+        read_page,
+        LOCAL_BUDGET if local else TIME_BUDGET,
+        max_pages=max_pages,
+        on_checkpoint=_checkpoint,
+        checkpoint_every=CHECKPOINT_EVERY,
+    )
+    if refused and not dry_run:
+        prog['last_blocked'] = {
+            'at': today.isoformat(),
+            'dep': prog.get('dep') or resume_dep,
+            'page': prog.get('page') or resume_page,
+            'reason': last_block_reason() or 'blocked',
+        }
+    elif pages and 'last_blocked' in prog:
+        prog.pop('last_blocked', None)
+
+    if dry_run:
+        blocked_why = last_block_reason() if refused else 'none'
+        print(f"[dry-run] Coles regular: read {pages} pages from {resume_dep} page {resume_page}, "
+              f"collected {len(prog.get('rows') or [])} regular items "
+              f"(next: {prog.get('dep')} page {prog.get('page')}, blocked={refused} [{blocked_why}]); nothing written")
+        return 0 if pages else 1
+
     if not pages:
         print("::warning::Coles answered no page - nothing changed")
         return 0
@@ -156,15 +248,15 @@ def main(argv=()):
         return 0
 
     rows = sorted(prog['rows'], key=lambda row: row[0])
-    if prog.get('carried') and not local and len(rows) < MIN_ROWS:
-        # the cloud reached the last category in a week that began part-way: start again at the first one
+    if prog.get('carried') and len(rows) < MIN_ROWS:
+        # reached the last category in a week that began part-way: wrap around to the first category
         prog.update(done=False, dep=FOOD[0], page=1)
         save_json(PROGRESS, prog)
-        print(f"The cloud reached the end of the shop - the next run starts again at {FOOD[0]}")
+        print(f"Reached the end of the shop after resuming mid-way - the next run continues from {FOOD[0]} page 1")
         return 0
-    if len(rows) < MIN_ROWS:
-        print(f"::error::Only {len(rows)} regular prices in the whole week (a full week has about 10,000) -"
-              " Coles may have changed its pages; last week's list is kept")
+    ok, why = _anti_wipeout_ok(rows)
+    if not ok:
+        print(f"::error::Anti-wipeout guard (Coles regular): {why} - Coles may have changed its pages; last week's list is kept")
         return 1
     save_json(LIST, {'updated_at': today.isoformat(), 'store': 'Coles', 'items': rows})
     save_json(PROGRESS, {'started': prog['started'], 'done': True, **({'by': 'local'} if local else {})})

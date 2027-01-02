@@ -11,13 +11,16 @@ conn = sqlite3.connect('data/specials.db')
 conn.row_factory = sqlite3.Row
 c = conn.cursor()
 
-# the supermarket's own aisle (older databases do not have it yet)
+# the supermarket's own aisle and indicative-state pricing fields (older databases do not have them yet)
 _cols = {r[1] for r in c.execute("PRAGMA table_info(specials)").fetchall()}
 _aisle_col = "store_category" if 'store_category' in _cols else "'' AS store_category"
+_basis_col = "price_basis" if 'price_basis' in _cols else "'' AS price_basis"
+_state_col = "price_state" if 'price_state' in _cols else "'' AS price_state"
+_pupd_col = "price_updated_at" if 'price_updated_at' in _cols else "'' AS price_updated_at"
 c.execute(f"""
     SELECT id, store, period, date_range, category, title, price, price_display,
            unit_price, was_price, save_amount, discount_desc, image_url, product_url,
-           regions, region_prices, sale_from, {_aisle_col}
+           regions, region_prices, sale_from, {_aisle_col}, {_basis_col}, {_state_col}, {_pupd_col}
     FROM specials
     WHERE price > 0 AND ((save_amount > 0 OR was_price > price) OR store = 'ALDI' OR discount_desc LIKE ? OR discount_desc IN (?, ?))
     ORDER BY id ASC
@@ -33,6 +36,10 @@ for it in items:
     sf = it.pop('sale_from', '') or ''
     if sf:
         it['sf'] = sf          # ALDI: on sale from this date (YYYY-MM-DD)
+    for _pk in ('price_basis', 'price_state', 'price_updated_at'):
+        _pv = (it.pop(_pk, '') or '').strip()
+        if _pv:
+            it[_pk] = _pv
     rg = it.pop('regions', '') or ''
     rp = it.pop('region_prices', '') or ''
     if rg:
@@ -202,8 +209,31 @@ print(f"Price history: {_rec} prices recorded, {_ph} products with a 60-day comp
 
 # Two files: every visitor downloads this week's (mostly on mobile data); next week's only when it is
 # looked at or starts. Compact JSON. specials-next.json is always written, also empty, so an old one never stays.
+# Site-wide anti-wipeout guard on static/data/specials.json: never overwrite a supermarket's valid current-week
+# data with 0 items or an abnormal >60% same-week collapse.
+_current = [it for it in items if it.get('period') != 'next']
 _next = [it for it in items if it.get('period') == 'next']
-for _name, _part in (('specials.json', [it for it in items if it.get('period') != 'next']), ('specials-next.json', _next)):
+_prev_cur_path = 'static/data/specials.json'
+if os.path.exists(_prev_cur_path):
+    try:
+        with open(_prev_cur_path, 'r', encoding='utf-8') as _pf:
+            _prev_cur = json.load(_pf)
+        if isinstance(_prev_cur, list) and _prev_cur:
+            for _st in ('Woolworths', 'Coles', 'ALDI'):
+                _old_s = [x for x in _prev_cur if isinstance(x, dict) and x.get('store') == _st]
+                _new_s = [x for x in _current if x.get('store') == _st]
+                if not _old_s:
+                    continue
+                _old_rng = next((x.get('date_range') for x in _old_s if x.get('date_range')), '')
+                _new_rng = next((x.get('date_range') for x in _new_s if x.get('date_range')), '')
+                _same_wk = bool(_old_rng and _new_rng and _old_rng == _new_rng)
+                if len(_new_s) == 0 or (len(_old_s) >= 20 and _same_wk and len(_new_s) < len(_old_s) * 0.4):
+                    print(f"::warning::Export anti-wipeout guard: {_st} kept {len(_old_s)} previous items (export had {len(_new_s)})")
+                    _current = [x for x in _current if x.get('store') != _st] + _old_s
+    except Exception as _e:
+        print(f"[WARN] Export anti-wipeout check skipped: {_e}")
+items = _current + _next
+for _name, _part in (('specials.json', _current), ('specials-next.json', _next)):
     with open('static/data/' + _name, 'w', encoding='utf-8') as f:
         json.dump(_part, f, ensure_ascii=False, separators=(',', ':'))
     print(f"Exported {len(_part)} specials to static/data/{_name} (with translations)")
@@ -251,10 +281,28 @@ stats['next_ranges'] = sorted({it['date_range'] for it in _next if it.get('date_
 #  * this week's Coles website lists are still being read (scripts/catch_up.py, written just before this),
 #    or the Coles website has refused us for hours (only the catalogue and the pages read so far are shown)
 stats['notices'] = []
+stats['store_pricing'] = {}
 try:
     from scrapers import site_status as _ss
     _since = _ss.outage('woolworths')
-    if _since:
+    _w_ind = [it for it in _current if it.get('store') == 'Woolworths' and it.get('price_basis') == 'indicative_state']
+    if _w_ind:
+        _w_state = _w_ind[0].get('price_state') or 'QLD'
+        _w_upd = max((it.get('price_updated_at') or '' for it in _w_ind), default='')
+        stats['store_pricing']['Woolworths'] = {
+            'price_basis': 'indicative_state',
+            'price_state': _w_state,
+            'updated_at': _w_upd,
+            'source': 'browse.woolworths.com.au',
+        }
+        stats['notices'].append({
+            'store': 'Woolworths',
+            'kind': 'indicative_state',
+            'state': _w_state,
+            'since': _since or '',
+            'updated_at': _w_upd,
+        })
+    elif _since:
         stats['notices'].append({'store': 'Woolworths', 'kind': 'website_down', 'since': _since})
 except Exception as _e:
     print(f"[WARN] website status not read: {_e}")

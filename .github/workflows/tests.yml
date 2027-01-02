@@ -25,6 +25,8 @@ on:
       - 'scrapers/regions.py'
       - 'scrapers/coles_scraper.py'
       - 'scrapers/woolies_scraper.py'
+      - 'scrapers/woolies_browse.py'
+      - 'scrapers/polite.py'
       - 'scrapers/site_status.py'
       - 'scrapers/coles_web.py'
       - 'scripts/catch_up.py'
@@ -93,6 +95,8 @@ jobs:
         run: |
           pip install -q requests beautifulsoup4   # the Woolworths reader imports them
           python tests/test_woolies_groups.py
+      - name: Woolworths browse QLD, Coles Error 16/resume & anti-wipeout test
+        run: python tests/test_woolies_browse_and_coles_guard.py
       - name: Two catalogues at once, save guard, regular-price readers when a website is down
         run: python tests/test_catalogue_merge.py
       - name: Chemist Warehouse (小黃屋) catalogue test
