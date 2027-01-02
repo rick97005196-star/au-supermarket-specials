@@ -801,7 +801,7 @@ function wasLabel(it) { return it && it.store === CW_STORE && /off RRP/i.test(it
 // ---------- Safety: product text comes from scraped websites + machine translation ----------
 // Every text field is cleaned once when loaded, so no "<…>" from a shop's website can ever run as
 // code on this site, and only real https links/images are used.
-const _ALLOWED_LINK = /^https:\/\/(?:www\.)?(?:coles\.com\.au|woolworths\.com\.au|aldi\.com\.au|salefinder\.com\.au|chemistwarehouse\.com\.au)\//i;
+const _ALLOWED_LINK = /^https:\/\/(?:(?:www\.)?(?:coles\.com\.au|woolworths\.com\.au|aldi\.com\.au|salefinder\.com\.au|chemistwarehouse\.com\.au)|browse\.woolworths\.com\.au)\//i;
 function escHTML(v) {
     return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
